@@ -918,19 +918,19 @@ def build_print_css(*, book_title: str, page_abbrev: str) -> str:
 body { font-family: 'DejaVu Serif', 'DejaVu Sans', 'Cartesian Noto Color Emoji', serif; font-size: __BODY_FONT_SIZE_PT__pt; line-height: __BODY_LINE_HEIGHT_RATIO__; color: var(--color-text-primary); }
 h1, h2, h3 { font-family: 'DejaVu Sans', sans-serif; color: var(--navy-900); break-after: avoid; }
 h1 { font-size: 18pt; line-height: 1.1; margin: 0 0 5.5pt; string-set: chaptitle content(); }
-h2 { font-size: 13pt; margin: 12pt 0 5pt; padding-top: 4pt; border-top: 1px solid var(--color-border-default); }
-h3 { font-size: 10.5pt; margin: 8.5pt 0 3.5pt; }
+h2 { font-size: 13pt; margin: 9pt 0 3.5pt; padding-top: 2.5pt; border-top: 1px solid var(--color-border-default); }
+h3 { font-size: 10.5pt; margin: 6pt 0 2.5pt; }
 p { margin: 0 0 4.5pt; orphans: 3; widows: 3; }
 ul, ol { margin: 0 0 4.5pt; padding-left: 18pt; }
 li { margin-bottom: 3pt; }
 li > ul, li > ol { margin-top: 3pt; margin-bottom: 0; }
 a { color: var(--color-brand-blue); text-decoration: none; }
-table { width: 100%; border-collapse: collapse; margin: 10pt 0; font-size: 9.3pt; }
+table { width: 100%; border-collapse: collapse; margin: 6pt 0; font-size: 9.3pt; }
 table:not(.compare-table) th, table:not(.compare-table) td { padding: 4pt 7pt; border-bottom: 1px solid var(--color-border-default); text-align: left; vertical-align: top; }
 table:not(.compare-table) th { font-family: 'DejaVu Sans', sans-serif; font-size: 8.5pt; color: var(--color-text-muted); background: var(--color-bg-surface); }
 code, pre { font-family: 'DejaVu Sans Mono', monospace; }
 code.inline { background: var(--color-bg-surface); padding: 1px 4px; border-radius: 3px; font-size: 9.2pt; }
-.code-block { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin: 10pt 0; break-inside: avoid; overflow: hidden; }
+.code-block { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin: 5pt 0; break-inside: avoid; overflow: hidden; }
 /* Only code blocks long enough to be classified `code-block--splittable`
    (scripts/book_shared.py's classify_splittable_code_blocks(), applied
    during canonical page normalization — see book_pipeline/model.py) may
@@ -942,15 +942,15 @@ code.inline { background: var(--color-bg-surface); padding: 1px 4px; border-radi
    simply stops at the bottom of the first fragment and resumes at the top
    of the next, with no duplicated border in the middle. */
 .code-block--splittable { break-inside: auto; overflow: visible; }
-.code-block .code-label { background: var(--navy-900); color: #cbd5ff; font-size: 8.6pt; padding: 5pt 9pt; font-family: 'DejaVu Sans Mono', monospace; letter-spacing: .02em; }
+.code-block .code-label { background: var(--navy-900); color: #cbd5ff; font-size: 7.8pt; padding: 2pt 7pt; break-after: avoid; font-family: 'DejaVu Sans Mono', monospace; letter-spacing: .02em; }
 .code-block .copy-btn { display: none; }
-.code-block pre { margin: 0; padding: 7pt 8.5pt; font-size: 8.8pt; line-height: 1.32; white-space: pre-wrap; word-break: break-word; }
+.code-block pre { margin: 0; padding: 3.5pt 7pt; font-size: 8.4pt; line-height: 1.22; white-space: pre-wrap; word-break: break-word; }
 .tok-kw { color: #7c3aed; font-weight: 600; }
 .tok-str { color: #059669; }
 .tok-com { color: #6b7280; font-style: italic; }
 .tok-num { color: #d97706; }
 .tok-fn { color: #2563eb; }
-.callout { border: 1px solid var(--color-border-default); border-left: 3.5pt solid var(--color-brand-blue); border-radius: var(--radius-md); padding: 4pt 10pt; margin: 5pt 0; background: var(--color-bg-surface); break-inside: avoid; }
+.callout { border: 1px solid var(--color-border-default); border-left: 3.5pt solid var(--color-brand-blue); border-radius: var(--radius-md); padding: 2.5pt 8pt; margin: 4pt 0; background: var(--color-bg-surface); break-inside: avoid; }
 /* The web layout is a flex row with a ~24px icon emblem beside the text;
    print never declared a size for that icon, so its SVG rendered at an
    unconstrained default size and pushed the actual title/body text far down
@@ -991,21 +991,25 @@ div[style^="display:flex;gap:"][style*="flex-wrap:wrap"] > div:last-child { brea
    640x1252) cannot be fragmented and overflowed the page bottom, running
    over the folio. Clamp its box height; the SVG's default
    preserveAspectRatio scales the drawing down to fit. */
-figure svg[data-diagram] { max-height: 180mm; }
-figure img { width: auto !important; max-width: 100% !important; height: auto !important; max-height: 72mm; margin-left: auto; margin-right: auto; }
-.callout-title { font-weight: 700; font-family: 'DejaVu Sans', sans-serif; font-size: 9pt; margin-bottom: 2pt; }
-.callout-body { font-size: 9.7pt; }
+figure svg[data-diagram] { max-height: 120mm; max-width: 112mm; margin-left: auto; margin-right: auto; display: block; }
+/* Inline-styled web figure wrappers carry 24px margins and 20px padding
+   meant for a wide screen; on a 130mm print column that is structural
+   whitespace only (M03-I02 Step 2B). */
+figure[style] { margin: 6pt 0 !important; padding: 6pt !important; }
+figure img { width: auto !important; max-width: 100% !important; height: auto !important; max-height: 50mm; margin-left: auto; margin-right: auto; }
+.callout-title { font-weight: 700; font-family: 'DejaVu Sans', sans-serif; font-size: 9pt; margin-bottom: 2pt; break-after: avoid; }
+.callout-body { font-size: 9.2pt; }
 .callout-info { background: var(--callout-info-bg); border-left-color: var(--callout-info-border); }
 .callout-tip { background: var(--callout-tip-bg); border-left-color: var(--callout-tip-border); }
 .callout-warning { background: var(--callout-warning-bg); border-left-color: var(--callout-warning-border); }
 .callout-security { background: var(--callout-security-bg); border-left-color: var(--callout-security-border); }
 .callout-debug { background: var(--callout-debug-bg); border-left-color: var(--callout-debug-border); }
-.exercise { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); padding: 4pt 10pt; margin: 5pt 0; break-inside: avoid; }
+.exercise { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); padding: 2.5pt 8pt; margin: 4pt 0; break-inside: avoid; }
 .exercise-stars { color: var(--amber-500); font-size: 8.5pt; }
 .exercise-title { font-family: 'DejaVu Sans', sans-serif; font-weight: 700; font-size: 9.5pt; }
-.summary-box { background: var(--color-bg-surface); border-radius: var(--radius-lg); padding: 5pt 12pt; margin: 6pt 0; break-inside: avoid; }
+.summary-box { background: var(--color-bg-surface); border-radius: var(--radius-lg); padding: 3pt 9pt; margin: 4pt 0; break-inside: avoid; }
 .summary-box ul { margin: 4pt 0 0 16pt; }
-.cvm { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin: 8pt 0; break-inside: avoid; overflow: hidden; }
+.cvm { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin: 5pt 0; break-inside: avoid; overflow: hidden; }
 .cvm-header { background: var(--color-bg-surface); font-weight: 700; font-family: 'DejaVu Sans', sans-serif; padding: 5pt 9pt; font-size: 8.8pt; }
 .cvm-grid { display: table; width: 100%; }
 .cvm-col { display: table-cell; width: 50%; padding: 7pt 9pt; vertical-align: top; }
@@ -1029,12 +1033,12 @@ figure img { width: auto !important; max-width: 100% !important; height: auto !i
 .chapter-hero h1 { font-size: 23pt; margin-bottom: 6pt; }
 .chapter-hero p { font-size: 10.5pt; color: var(--color-text-muted); max-width: 90%; padding-top: 6pt; border-top: 1px dotted var(--color-border-default); }
 .chapter-meta { display: none; }
-.chapter-figure { margin: 10pt auto; break-inside: avoid; }
+.chapter-figure { margin: 6pt auto; break-inside: avoid; }
 .chapter-figure img, .chapter-figure svg { width: 100%; height: auto; border-radius: var(--radius-md); border: 1px solid var(--color-border-default); display: block; }
 .chapter-figure figcaption, p.figcaption { text-align: center; font-size: 8.5pt; color: var(--color-text-muted); margin-top: 5pt; font-family: 'DejaVu Sans', sans-serif; }
 .chapter-figure--narrow { max-width: 70mm; }
-.chapter-figure--medium { max-width: 95mm; }
-.chapter-figure--wide { max-width: 112mm; }
+.chapter-figure--medium { max-width: 80mm; }
+.chapter-figure--wide { max-width: 95mm; }
 .chapter-figure-imgbox { display: flex; align-items: center; justify-content: center; background: var(--color-bg-surface); border-radius: var(--radius-md); border: 1px solid var(--color-border-default); padding: 8pt; }
 .chapter-figure-imgbox img { max-width: 100%; height: auto; width: auto; }
 .chapter-figure-pair { display: block; margin: 10pt 0; }
@@ -1082,7 +1086,7 @@ figure img { width: auto !important; max-width: 100% !important; height: auto !i
 }
 
 /* ---------- Notebook / practice reference card (print-safe: visible, real URL) ---------- */
-.notebook-card { border: 1px solid var(--color-border-default); border-left: 3.5pt solid var(--blue-300); border-radius: var(--radius-md); padding: 6pt 10pt; margin: 8pt 0; break-inside: avoid; background: var(--color-bg-surface); }
+.notebook-card { border: 1px solid var(--color-border-default); border-left: 3.5pt solid var(--blue-300); border-radius: var(--radius-md); padding: 3pt 8pt; margin: 4pt 0; break-inside: avoid; background: var(--color-bg-surface); }
 .notebook-card .nc-title { font-family: 'DejaVu Sans', sans-serif; font-weight: 700; font-size: 9.3pt; color: var(--color-text-primary); }
 .notebook-card .nc-sub { font-size: 8.5pt; color: var(--color-text-muted); margin-bottom: 3pt; }
 .notebook-card .nc-btn { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.3pt; }
@@ -1100,13 +1104,13 @@ figure img { width: auto !important; max-width: 100% !important; height: auto !i
   table-layout: fixed;
   font-size: 8.8pt;
   line-height: 1.35;
-  margin: 8pt 0;
+  margin: 6pt 0;
 }
 .compare-table thead { display: table-header-group; }
 .compare-table tr { break-inside: avoid; }
 .compare-table th,
 .compare-table td {
-  padding: 5pt 6pt;
+  padding: 3pt 5pt;
   border-bottom: 1px solid var(--color-border-default);
   text-align: left;
   vertical-align: top;

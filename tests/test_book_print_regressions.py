@@ -164,11 +164,11 @@ def test_unsized_web_icons_are_hidden_in_print(print_css: str) -> None:
 
 def test_raster_figures_are_capped(print_css: str) -> None:
     assert "figure img { width: auto !important; max-width: 100% !important;" in print_css
-    assert "max-height: 72mm" in print_css
+    assert "max-height: 50mm" in print_css
 
 
 def test_tall_diagrams_are_clamped_to_the_text_block(print_css: str) -> None:
-    assert "figure svg[data-diagram] { max-height: 180mm; }" in print_css
+    assert "figure svg[data-diagram] { max-height: 120mm; max-width: 112mm;" in print_css
 
 
 def test_web_code_result_rows_are_laid_out_as_blocks(print_css: str) -> None:
