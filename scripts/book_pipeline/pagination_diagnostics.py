@@ -655,27 +655,27 @@ RENDER_EXPERIMENTS: dict[str, list[tuple[str, str]]] = {
     # splittable threshold, plus every callout regardless of size).
     "no_callout_avoid": [
         (
-            ".callout { border: 1px solid var(--color-border-default); border-left: 3.5pt solid var(--color-brand-blue); border-radius: var(--radius-md); padding: 4pt 10pt; margin: 5pt 0; background: var(--color-bg-surface); break-inside: avoid; }",
-            ".callout { border: 1px solid var(--color-border-default); border-left: 3.5pt solid var(--color-brand-blue); border-radius: var(--radius-md); padding: 4pt 10pt; margin: 5pt 0; background: var(--color-bg-surface); break-inside: auto; }",
+            ".callout { border: 1px solid var(--color-border-default); border-left: 3.5pt solid var(--color-brand-blue); border-radius: var(--radius-md); padding: 2.5pt 8pt; margin: 4pt 0; background: var(--color-bg-surface); break-inside: avoid; }",
+            ".callout { border: 1px solid var(--color-border-default); border-left: 3.5pt solid var(--color-brand-blue); border-radius: var(--radius-md); padding: 2.5pt 8pt; margin: 4pt 0; background: var(--color-bg-surface); break-inside: auto; }",
         ),
     ],
     "no_code_block_avoid": [
         (
-            ".code-block { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin: 10pt 0; break-inside: avoid; overflow: hidden; }",
-            ".code-block { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin: 10pt 0; break-inside: auto; overflow: hidden; }",
+            ".code-block { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin: 5pt 0; break-inside: avoid; overflow: hidden; }",
+            ".code-block { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin: 5pt 0; break-inside: auto; overflow: hidden; }",
         ),
     ],
 }
 
 _BREAK_INSIDE_AVOID_CSS_LINES = (
-    ".code-block { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin: 10pt 0; break-inside: avoid; overflow: hidden; }",
-    ".callout { border: 1px solid var(--color-border-default); border-left: 3.5pt solid var(--color-brand-blue); border-radius: var(--radius-md); padding: 4pt 10pt; margin: 5pt 0; background: var(--color-bg-surface); break-inside: avoid; }",
-    ".exercise { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); padding: 4pt 10pt; margin: 5pt 0; break-inside: avoid; }",
-    ".summary-box { background: var(--color-bg-surface); border-radius: var(--radius-lg); padding: 5pt 12pt; margin: 6pt 0; break-inside: avoid; }",
-    ".cvm { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin: 8pt 0; break-inside: avoid; overflow: hidden; }",
-    ".chapter-figure { margin: 10pt auto; break-inside: avoid; }",
+    ".code-block { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin: 5pt 0; break-inside: avoid; overflow: hidden; }",
+    ".callout { border: 1px solid var(--color-border-default); border-left: 3.5pt solid var(--color-brand-blue); border-radius: var(--radius-md); padding: 2.5pt 8pt; margin: 4pt 0; background: var(--color-bg-surface); break-inside: avoid; }",
+    ".exercise { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); padding: 2.5pt 8pt; margin: 4pt 0; break-inside: avoid; }",
+    ".summary-box { background: var(--color-bg-surface); border-radius: var(--radius-lg); padding: 3pt 9pt; margin: 4pt 0; break-inside: avoid; }",
+    ".cvm { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin: 5pt 0; break-inside: avoid; overflow: hidden; }",
+    ".chapter-figure { margin: 6pt auto; break-inside: avoid; }",
     ".idx-entry { display: flex; justify-content: space-between; gap: 6pt; padding: 3pt 0; font-size: 9pt; border-bottom: 1px dotted var(--color-border-default); break-inside: avoid; }",
-    ".notebook-card { border: 1px solid var(--color-border-default); border-left: 3.5pt solid var(--blue-300); border-radius: var(--radius-md); padding: 6pt 10pt; margin: 8pt 0; break-inside: avoid; background: var(--color-bg-surface); }",
+    ".notebook-card { border: 1px solid var(--color-border-default); border-left: 3.5pt solid var(--blue-300); border-radius: var(--radius-md); padding: 3pt 8pt; margin: 4pt 0; break-inside: avoid; background: var(--color-bg-surface); }",
     ".compare-table tr { break-inside: avoid; }",
 )
 RENDER_EXPERIMENTS["no_break_inside_avoid"] = [
@@ -698,8 +698,6 @@ def run_render_experiments(config: BookLocaleConfig, model: CanonicalBookModel) 
 
     os.environ.setdefault("FONTCONFIG_FILE", str(bs.FONTCONFIG_POLICY_PATH))
     os.environ.setdefault("SOURCE_DATE_EPOCH", bs.PDF_SOURCE_DATE_EPOCH)
-    from weasyprint import HTML
-
     from . import pdf_adapter
 
     original_build_print_css = bs.build_print_css
@@ -719,7 +717,7 @@ def run_render_experiments(config: BookLocaleConfig, model: CanonicalBookModel) 
             bs.build_print_css = patched
         try:
             full_html, *_ = pdf_adapter.build_full_html(model, config)
-            return len(HTML(string=full_html, base_url=str(config.site)).render().pages)
+            return len(pdf_adapter.render_document(full_html, config).pages)
         finally:
             bs.build_print_css = original_build_print_css
 

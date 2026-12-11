@@ -68,7 +68,7 @@ def test_css_project_entry_forced_break_is_unchanged(print_css: str) -> None:
 def test_css_code_block_default_still_avoids_breaking(print_css: str) -> None:
     """Only .code-block--splittable may fragment; the base .code-block rule
     keeps break-inside: avoid untouched (short/medium blocks stay intact)."""
-    assert ".code-block { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin: 10pt 0; break-inside: avoid; overflow: hidden; }" in print_css
+    assert ".code-block { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin: 5pt 0; break-inside: avoid; overflow: hidden; }" in print_css
     assert ".code-block--splittable { break-inside: auto" in print_css
 
 
@@ -76,7 +76,7 @@ def test_css_callouts_are_unchanged_in_this_pass(print_css: str) -> None:
     """Per the ticket's explicit fallback: callout-size classification was
     judged not reliably deterministic without added complexity, so callouts
     are left with their existing break-inside: avoid, undisturbed."""
-    assert ".callout { border: 1px solid var(--color-border-default); border-left: 3.5pt solid var(--color-brand-blue); border-radius: var(--radius-md); padding: 4pt 10pt; margin: 5pt 0; background: var(--color-bg-surface); break-inside: avoid; }" in print_css
+    assert ".callout { border: 1px solid var(--color-border-default); border-left: 3.5pt solid var(--color-brand-blue); border-radius: var(--radius-md); padding: 2.5pt 8pt; margin: 4pt 0; background: var(--color-bg-surface); break-inside: avoid; }" in print_css
 
 
 def test_css_page_size_and_margins_unchanged(print_css: str) -> None:

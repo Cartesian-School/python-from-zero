@@ -57,12 +57,12 @@ def test_css_h1_is_compacted(print_css: str) -> None:
 
 
 def test_css_h2_is_compacted(print_css: str) -> None:
-    assert "h2 { font-size: 13pt; margin: 12pt 0 5pt; padding-top: 4pt; border-top: 1px solid var(--color-border-default); }" in print_css
+    assert "h2 { font-size: 13pt; margin: 9pt 0 3.5pt; padding-top: 2.5pt; border-top: 1px solid var(--color-border-default); }" in print_css
     assert "h2 { font-size: 14.5pt; margin: 20pt 0 8pt;" not in print_css
 
 
 def test_css_h3_is_compacted(print_css: str) -> None:
-    assert "h3 { font-size: 10.5pt; margin: 8.5pt 0 3.5pt; }" in print_css
+    assert "h3 { font-size: 10.5pt; margin: 6pt 0 2.5pt; }" in print_css
     assert "h3 { font-size: 12pt; margin: 14pt 0 6pt; }" not in print_css
 
 
@@ -88,8 +88,8 @@ def test_css_list_margin_is_compacted(print_css: str) -> None:
 
 def test_css_code_block_pre_is_compacted(print_css: str) -> None:
     assert (
-        ".code-block pre { margin: 0; padding: 7pt 8.5pt; font-size: 8.8pt; "
-        "line-height: 1.32; white-space: pre-wrap; word-break: break-word; }"
+        ".code-block pre { margin: 0; padding: 3.5pt 7pt; font-size: 8.4pt; "
+        "line-height: 1.22; white-space: pre-wrap; word-break: break-word; }"
     ) in print_css
     assert "padding: 9pt 11pt; font-size: 8.8pt; line-height: 1.42;" not in print_css
 
@@ -102,7 +102,7 @@ def test_css_code_block_pre_is_compacted(print_css: str) -> None:
 def test_css_callout_padding_is_compacted(print_css: str) -> None:
     assert (
         ".callout { border: 1px solid var(--color-border-default); border-left: 3.5pt solid "
-        "var(--color-brand-blue); border-radius: var(--radius-md); padding: 4pt 10pt; margin: 5pt 0; "
+        "var(--color-brand-blue); border-radius: var(--radius-md); padding: 2.5pt 8pt; margin: 4pt 0; "
         "background: var(--color-bg-surface); break-inside: avoid; }"
     ) in print_css
     assert "padding: 6pt 10pt; margin: 8pt 0; background: var(--color-bg-surface);" not in print_css
@@ -111,7 +111,7 @@ def test_css_callout_padding_is_compacted(print_css: str) -> None:
 def test_css_exercise_padding_is_compacted(print_css: str) -> None:
     assert (
         ".exercise { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); "
-        "padding: 4pt 10pt; margin: 5pt 0; break-inside: avoid; }"
+        "padding: 2.5pt 8pt; margin: 4pt 0; break-inside: avoid; }"
     ) in print_css
     assert ".exercise { border: 1px solid var(--color-border-default); border-radius: var(--radius-md); padding: 6pt 10pt; margin: 8pt 0;" not in print_css
 
@@ -119,7 +119,7 @@ def test_css_exercise_padding_is_compacted(print_css: str) -> None:
 def test_css_summary_box_padding_is_compacted(print_css: str) -> None:
     assert (
         ".summary-box { background: var(--color-bg-surface); border-radius: var(--radius-lg); "
-        "padding: 5pt 12pt; margin: 6pt 0; break-inside: avoid; }"
+        "padding: 3pt 9pt; margin: 4pt 0; break-inside: avoid; }"
     ) in print_css
     assert "padding: 8pt 12pt; margin: 10pt 0; break-inside: avoid; }" not in print_css
 

@@ -192,6 +192,67 @@ def translate_generated_text(source: str, target_locale: str) -> str | None:
     return None
 
 
+# The RU builders print physical page numbers of the RU PDF (chapter opener
+# label, per-section page column, homepage page-count statistic). The Polish
+# edition has its own PDF with its own page tree, so those numbers must come
+# from the PL pagination sidecar, never be carried over from RU. The print
+# pipeline strips these labels before layout (book_shared.printify_opener),
+# so substituting them here cannot feed back into PL pagination.
+PL_PAGINATION_PATH = ROOT / "data/book-pagination-pl.json"
+_PL_OPENER_LABEL = re.compile(r"ROZDZIAŁ (\d+) · STRONA \d+")
+_SECTION_ITEM_PAGE = re.compile(
+    r'(<a class="section-item" href="(?P<href>[^"#]+)(?:#[^"]*)?">(?:(?!</a>).)*?)'
+    r'<span class="si-page">\d+</span>',
+    re.S,
+)
+_HOME_PAGES_STAT = re.compile(
+    r'(<div class="about-stat about-stat--pages">(?:(?!</div>\s*</div>\s*</div>).)*?<div class="num">)\d+(</div>)',
+    re.S,
+)
+
+
+def load_pl_pagination() -> dict:
+    """The generated physical pagination of the Polish PDF (fail closed)."""
+    if not PL_PAGINATION_PATH.is_file():
+        raise FileNotFoundError(
+            f"PL pagination is missing: {PL_PAGINATION_PATH.relative_to(ROOT)}; "
+            "run scripts/build_book.py --language pl --format pdf"
+        )
+    document = _read_json(PL_PAGINATION_PATH)
+    chapters = document.get("chapters")
+    if not isinstance(chapters, dict) or set(chapters) != {f"{n:02d}" for n in range(1, 25)}:
+        raise ValueError(f"{PL_PAGINATION_PATH.relative_to(ROOT)} must contain chapters 01..24")
+    return document
+
+
+def localize_book_pagination(document: str, pagination: dict) -> str:
+    """Replace RU page numbers in a translated page with PL ones.
+
+    Section rows whose page is not in the PL page tree lose the number
+    rather than keep a wrong one.
+    """
+    if "STRONA" in document:
+        document = _PL_OPENER_LABEL.sub(
+            lambda m: "ROZDZIAŁ {0} · STRONA {1}".format(
+                m.group(1), pagination["chapters"][f"{int(m.group(1)):02d}"]["start_page"]
+            ),
+            document,
+        )
+    if "si-page" in document:
+        pages = pagination.get("pages", {})
+
+        def section_page(m: re.Match) -> str:
+            page = pages.get(m.group("href"))
+            return m.group(1) + (f'<span class="si-page">{int(page)}</span>' if page is not None else "")
+
+        document = _SECTION_ITEM_PAGE.sub(section_page, document)
+    if "about-stat--pages" in document:
+        document = _HOME_PAGES_STAT.sub(
+            lambda m: f"{m.group(1)}{int(pagination['total_pages'])}{m.group(2)}", document
+        )
+    return document
+
+
 class TranslationMemory:
     def __init__(self, *, collect: bool, target_locale: str = "pl") -> None:
         self.collect = collect
@@ -924,10 +985,12 @@ def build(*, collect: bool) -> None:
     route_map = {pair.ru_url: pair.pl_url for pair in pairs}
     _reset_pl_root(collect=collect)
     tm = TranslationMemory(collect=collect)
+    pl_pagination = load_pl_pagination()
     for index, pair in enumerate(pairs, 1):
         translated = _translate_html_document(
             pair.ru_file.read_text(encoding="utf-8"), tm, pair.ru_url, route_map,
         )
+        translated = localize_book_pagination(translated, pl_pagination)
         pair.pl_file.parent.mkdir(parents=True, exist_ok=True)
         pair.pl_file.write_text(translated, encoding="utf-8")
         if index % 100 == 0:

@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 import author_profile as ap
-from site_lib import NavItem, PageNav, SidebarGroup, callout, render_page
+from site_lib import NavItem, PageNav, SidebarGroup, render_page
 
 ROOT = Path(__file__).resolve().parent.parent
 OUT_DIR = ROOT / "site" / "front-matter"
@@ -156,21 +156,12 @@ def build_o_tehnicheskom_recenzente() -> None:
         for it in g.items:
             it.active = it.href == "o-tehnicheskom-recenzente.html"
 
-    body = (
-        callout(
-            "info",
-            "Открытый пункт",
-            "Имя технического рецензента будет добавлено сюда после того, как Product Owner "
-            "назначит рецензента издания. Раздел сохранён по канонической структуре оглавления "
-            "и не удалён — при этом мы не стали придумывать несуществующего человека.",
-        )
-        + """
+    body = """
     <p>Каждая глава этой книги проходит техническую проверку: весь код автоматически
     компилируется, проверяется линтером <code class="inline">ruff</code>, а примеры в формате
     Jupyter Notebook реально выполняются от начала до конца — результаты вычислений в тексте
     книги получены не «на глаз», а настоящим запуском кода на Python 3.14.</p>
     """
-    )
 
     out = render_page(
         active_section="o-kurse",
