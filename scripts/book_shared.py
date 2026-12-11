@@ -61,7 +61,7 @@ PRINT_BODY_FONT_SIZE_PT = 9.8
 PRINT_BODY_LINE_HEIGHT_RATIO = 1.26
 
 FONTCONFIG_POLICY_SHA256 = (
-    "57e99dae5e8f972aa80f477a539913f2a39804ed7607553072a87e38d82cbaff"
+    "786f006c7655c39f34722701bd6d5597b27fca1dcbb810f6fcc99ff5193e7519"
 )
 
 # Both books (RU and PL) share the exact same embedded font set: DejaVu Serif
@@ -200,6 +200,31 @@ def rewrite_links(tag, *, site_origin: str) -> None:
             a["href"] = href.replace(".html", ".xhtml")
 
 
+def rewrite_asset_refs(tag) -> None:
+    """Normalize embedded-resource references to root-absolute site paths.
+
+    RU theory pages reference shared resources page-relatively
+    ("../../assets/img/..."), PL pages root-absolutely ("/assets/img/...").
+    Once every page is merged into one print document, a page-relative path
+    no longer resolves against its original page, so (like rewrite_links())
+    everything from the "assets/" marker on is treated as the site-root path.
+    Both format adapters then resolve "/assets/..." themselves (the PDF
+    adapter's SiteAssetFetcher, the EPUB package-relative rewrite).
+    Hyperlinks (<a>) are rewrite_links()'s job and are left untouched.
+    """
+    for node in tag.find_all(True):
+        if node.name == "a":
+            continue
+        for attribute in ("src", "href", "xlink:href"):
+            value = node.get(attribute)
+            if not isinstance(value, str) or value.startswith(("/assets/", "http://", "https://", "data:", "#")):
+                continue
+            if value.startswith("assets/"):
+                node[attribute] = "/" + value
+            elif "/assets/" in value:
+                node[attribute] = "/assets/" + value.split("/assets/", 1)[1]
+
+
 def extract_article(html_text: str, *, site_origin: str) -> str:
     soup = BeautifulSoup(html_text, "lxml")
     article = soup.find("article")
@@ -221,6 +246,7 @@ def extract_article(html_text: str, *, site_origin: str) -> str:
     for script in article.find_all("script"):
         script.decompose()
     rewrite_links(article, site_origin=site_origin)
+    rewrite_asset_refs(article)
     inner = "".join(str(c) for c in article.contents)
     return resolve_svg_css_vars(f"<html><body>{inner}</body></html>")
 
@@ -233,6 +259,8 @@ def extract_opener(html_text: str, *, site_origin: str) -> str:
         for script in section_list.find_all("script"):
             script.decompose()
         rewrite_links(section_list, site_origin=site_origin)
+    if hero:
+        rewrite_asset_refs(hero)
     inner = (str(hero) if hero else "") + (str(section_list) if section_list else "")
     return resolve_svg_css_vars(f"<html><body>{inner}</body></html>")
 
@@ -256,6 +284,9 @@ def extract_project(html_text: str, *, site_origin: str) -> str:
         for script in body.find_all("script"):
             script.decompose()
         rewrite_links(body, site_origin=site_origin)
+    for fragment in (hero, body):
+        if fragment:
+            rewrite_asset_refs(fragment)
     inner = (str(hero) if hero else "") + (str(body) if body else "")
     return resolve_svg_css_vars(f"<html><body>{inner}</body></html>")
 
@@ -652,6 +683,27 @@ def validate_fontconfig_policy() -> dict[str, str]:
     }
 
 
+# Site tree that physically owns the shared /assets/ resources of every
+# locale (site/pl/ has none of its own; see BookLocaleConfig.assets_root).
+SITE_ASSETS_ROOT = ROOT / "site"
+_ASSET_REFERENCE_RE = re.compile(r"""(?:src|href)=["'](/assets/[^"'#?]+)""")
+
+
+def referenced_asset_records(full_html: str) -> list[tuple[str, str]]:
+    """(repository-relative path, SHA-256) for every root-absolute /assets/
+    resource the print HTML references, sorted. A referenced file that does
+    not exist fails closed: the PDF adapter would refuse to render it too."""
+    records: list[tuple[str, str]] = []
+    for reference in sorted(set(_ASSET_REFERENCE_RE.findall(full_html))):
+        path = SITE_ASSETS_ROOT / reference.lstrip("/")
+        if not path.is_file():
+            raise FileNotFoundError(f"book references a missing asset: {reference}")
+        records.append(
+            (path.relative_to(ROOT).as_posix(), hashlib.sha256(path.read_bytes()).hexdigest())
+        )
+    return records
+
+
 def pdf_source_fingerprint(
     full_html: str,
     font_records: list[dict[str, str]],
@@ -682,6 +734,13 @@ def pdf_source_fingerprint(
         digest.update(record["file"].encode())
         digest.update(b"\0")
         digest.update(record["sha256"].encode())
+    # Images and the icon sprite are rendered into the PDF, so their bytes
+    # are inputs exactly like the HTML and the fonts.
+    for asset_path, asset_sha256 in referenced_asset_records(full_html):
+        digest.update(b"\0asset\0")
+        digest.update(asset_path.encode())
+        digest.update(b"\0")
+        digest.update(asset_sha256.encode())
     return digest.hexdigest()
 
 
@@ -904,6 +963,36 @@ code.inline { background: var(--color-bg-surface); padding: 1px 4px; border-radi
    same convention already used for .reference-card .ri and the chapter-num
    logo mark. */
 .cs-icon-emblem { display: none; }
+/* Plain inline icons (cs_icon(): headings such as "Немного глубже",
+   directory-tree rows, meta badges) are <svg><use> references into the
+   web icon sprite, which the print renderer does not resolve. Left in the
+   flow they have no intrinsic size and fall back to the CSS default
+   300x150 replaced box: in a flex row that pushed the label to the far
+   right and made every directory-tree row ~150px tall (a five-file tree
+   spilled over four pages); in a heading it shoved the first word onto its
+   own right-aligned line. Same print convention as .cs-icon-emblem above:
+   the text already carries the meaning. */
+svg.cs-icon { display: none; }
+/* Raster figures (screenshots, Turtle/Tkinter/Pygame program output) are
+   authored at width:100% for the web's two-column "code | result" row. In
+   the single print column that blew a 480x360 output window up to the full
+   text width (~100mm tall). Show them at their natural size (96 dpi),
+   never wider than the column and never taller than 72mm. */
+/* The web's two-column "code | result" rows (an inline-styled wrapping
+   flex container, ~120 of them) collapse to one column on a print page
+   anyway, but WeasyPrint does not fragment flex containers well: a heading
+   could be left alone on an otherwise empty page, and the "RESULT" label
+   separated from its picture. Lay the row out as ordinary blocks and keep
+   the result column (label + figure) in one piece. */
+div[style^="display:flex;gap:"][style*="flex-wrap:wrap"] { display: block !important; }
+div[style^="display:flex;gap:"][style*="flex-wrap:wrap"] > div { min-width: 0 !important; margin-bottom: 8pt; }
+div[style^="display:flex;gap:"][style*="flex-wrap:wrap"] > div:last-child { break-inside: avoid; }
+/* A diagram taller than the text block (the Chapter 23 project timeline is
+   640x1252) cannot be fragmented and overflowed the page bottom, running
+   over the folio. Clamp its box height; the SVG's default
+   preserveAspectRatio scales the drawing down to fit. */
+figure svg[data-diagram] { max-height: 180mm; }
+figure img { width: auto !important; max-width: 100% !important; height: auto !important; max-height: 72mm; margin-left: auto; margin-right: auto; }
 .callout-title { font-weight: 700; font-family: 'DejaVu Sans', sans-serif; font-size: 9pt; margin-bottom: 2pt; }
 .callout-body { font-size: 9.7pt; }
 .callout-info { background: var(--callout-info-bg); border-left-color: var(--callout-info-border); }
@@ -923,8 +1012,14 @@ code.inline { background: var(--color-bg-surface); padding: 1px 4px; border-radi
 .cvm-col.classic { border-right: 1px solid var(--color-border-default); }
 .cvm-col pre { margin: 3pt 0 0; font-size: 9pt; white-space: pre-wrap; }
 .cvm-verdict { padding: 5pt 9pt; font-size: 8.5pt; border-top: 1px solid var(--color-border-default); }
-.section-item { display: block; padding: 5pt 7pt; border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin-bottom: 4pt; text-decoration: none; color: var(--color-text-primary); }
-.section-item .si-num { font-family: 'DejaVu Sans Mono', monospace; color: var(--color-text-muted); font-size: 8pt; margin-right: 6pt; }
+/* The chapter opener's "in this chapter" list is a compact print TOC, not a
+   stack of web cards: the boxed card style (padding + border + gap per row)
+   pushed long chapters' lists over two to three pages before any content. A
+   fixed-width number column keeps titles aligned and indents the
+   unnumbered sub-entries under their section. */
+.section-list { margin: 6pt 0 4pt; }
+.section-item { display: block; padding: 1.4pt 0 1.6pt; border-bottom: 1px dotted var(--color-border-default); text-decoration: none; color: var(--color-text-primary); font-size: 9.3pt; line-height: 1.25; break-inside: avoid; }
+.section-item .si-num { display: inline-block; width: 30pt; font-family: 'DejaVu Sans Mono', monospace; color: var(--color-text-muted); font-size: 8pt; }
 .section-item .si-page { float: right; font-family: 'DejaVu Sans Mono', monospace; color: var(--color-text-muted); font-size: 8pt; }
 .chapter-hero { page: opener; break-before: page; padding-top: 26pt; }
 .chapter-hero::before { content: ""; display: block; width: 32pt; height: 3pt; background: var(--color-brand-blue); border-radius: var(--radius-full); margin-bottom: 12pt; }

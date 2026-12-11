@@ -698,8 +698,6 @@ def run_render_experiments(config: BookLocaleConfig, model: CanonicalBookModel) 
 
     os.environ.setdefault("FONTCONFIG_FILE", str(bs.FONTCONFIG_POLICY_PATH))
     os.environ.setdefault("SOURCE_DATE_EPOCH", bs.PDF_SOURCE_DATE_EPOCH)
-    from weasyprint import HTML
-
     from . import pdf_adapter
 
     original_build_print_css = bs.build_print_css
@@ -719,7 +717,7 @@ def run_render_experiments(config: BookLocaleConfig, model: CanonicalBookModel) 
             bs.build_print_css = patched
         try:
             full_html, *_ = pdf_adapter.build_full_html(model, config)
-            return len(HTML(string=full_html, base_url=str(config.site)).render().pages)
+            return len(pdf_adapter.render_document(full_html, config).pages)
         finally:
             bs.build_print_css = original_build_print_css
 

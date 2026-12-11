@@ -308,9 +308,7 @@ def test_run_render_experiments_produces_expected_schema(monkeypatch) -> None:
     page_delta_vs_baseline, page_delta_pct_vs_baseline, and that every
     declared experiment name appears in each) without a ~10-15 minute cost.
     """
-    import sys as _sys
-    import types
-
+    from book_pipeline import pdf_adapter
     from book_pipeline.locales import get_locale as _get_locale
     from book_pipeline.model import CanonicalBookLoader
 
@@ -318,17 +316,15 @@ def test_run_render_experiments_produces_expected_schema(monkeypatch) -> None:
         def __init__(self, page_count: int) -> None:
             self.pages = list(range(page_count))
 
-    class _FakeHTML:
-        def __init__(self, *, string: str, base_url: str) -> None:
-            # Deterministic pseudo page-count that varies with the patched
-            # CSS's length, so different variants produce different (fake)
-            # page counts and the delta/pct arithmetic is exercised for real.
-            self._page_count = 1000 + (len(string) % 97)
+    def _fake_render_document(full_html: str, config) -> _FakeDoc:
+        # Deterministic pseudo page-count that varies with the patched CSS's
+        # length, so different variants produce different (fake) page counts
+        # and the delta/pct arithmetic is exercised for real. The experiments
+        # render through pdf_adapter.render_document() — the same canonical
+        # render call as the publication build — so that is the seam faked.
+        return _FakeDoc(1000 + (len(full_html) % 97))
 
-        def render(self):
-            return _FakeDoc(self._page_count)
-
-    monkeypatch.setitem(_sys.modules, "weasyprint", types.SimpleNamespace(HTML=_FakeHTML))
+    monkeypatch.setattr(pdf_adapter, "render_document", _fake_render_document)
 
     config = _get_locale("ru")
     model = CanonicalBookLoader.load(config)

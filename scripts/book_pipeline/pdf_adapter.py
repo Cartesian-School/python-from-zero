@@ -28,14 +28,86 @@ import book_shared as bs
 # mutable system emoji face can never enter layout or PDF serialization.
 os.environ["FONTCONFIG_FILE"] = str(bs.FONTCONFIG_POLICY_PATH)
 
+from urllib.parse import unquote, urlsplit
+
 from weasyprint import HTML
 from weasyprint import __version__ as WEASYPRINT_VERSION
+from weasyprint.urls import URLFetcher
 
 from .config import BookLocaleConfig
 from .model import CanonicalBookModel
 
 ROOT = Path(__file__).resolve().parent.parent.parent
 LAYOUT_VERSION_TAG = "cartesian-school-book-layout-v1"
+
+
+class SiteAssetFetcher(URLFetcher):
+    """Offline, fail-closed resource fetcher for the print render.
+
+    Site pages reference shared resources with root-absolute paths
+    (``/assets/img/...``, ``/assets/icons/...``). WeasyPrint resolves those
+    against the filesystem root (``file:///assets/...``), which does not
+    exist, so every such image silently degraded to its ``alt`` text in the
+    published PDF. This fetcher maps root-absolute site paths onto
+    ``assets_root`` (the site tree that physically owns the shared assets,
+    see ``BookLocaleConfig.assets_root``), forbids every non-local scheme so
+    the render can never depend on the network, and records every failed
+    fetch so ``build()`` can refuse to publish an incomplete book.
+    """
+
+    LOCAL_SCHEMES = ("file", "data")
+
+    def __init__(self, assets_root: Path) -> None:
+        super().__init__(allowed_protocols=self.LOCAL_SCHEMES)
+        self._assets_root = assets_root.resolve()
+        self.failures: list[str] = []
+        self.fetched_assets: set[str] = set()
+
+    def map_url(self, url: str) -> str:
+        """Translate a root-absolute site URL into a file under assets_root."""
+        parts = urlsplit(url)
+        if parts.scheme == "file" and not parts.netloc and parts.path.startswith("/assets/"):
+            relative = unquote(parts.path).lstrip("/")
+            candidate = (self._assets_root / relative).resolve()
+            if self._assets_root not in candidate.parents:
+                raise ValueError(f"asset path escapes the site root: {url}")
+            self.fetched_assets.add(relative)
+            return candidate.as_uri()
+        if parts.scheme == "file":
+            # Fragments are SVG element references (<use href="...#id">);
+            # the file handler must receive the bare path.
+            return url.split("#", 1)[0]
+        return url
+
+    def fetch(self, url, headers=None):
+        try:
+            return super().fetch(self.map_url(url), headers)
+        except Exception as exc:
+            self.failures.append(f"{url}: {type(exc).__name__}: {exc}")
+            raise
+
+
+def render_document(full_html: str, config: BookLocaleConfig):
+    """The one canonical WeasyPrint render call (used by build() and by the
+    pagination diagnostics, so the two can never measure different layouts).
+
+    ``presentational_hints`` makes WeasyPrint honour HTML ``width``/
+    ``height`` attributes: without it the 28px chapter-technology logos were
+    laid out at their natural size (one logo filled half a page). Raises if
+    any referenced resource failed to load.
+    """
+    fetcher = SiteAssetFetcher(config.assets_root)
+    doc = HTML(string=full_html, base_url=str(config.site), url_fetcher=fetcher).render(
+        presentational_hints=True
+    )
+    if fetcher.failures:
+        unique = sorted(set(fetcher.failures))
+        listing = "\n  ".join(unique[:40])
+        raise RuntimeError(
+            f"{len(unique)} book resource(s) failed to load; refusing to publish a PDF "
+            f"with missing images:\n  {listing}"
+        )
+    return doc
 
 
 def _front_matter_marker(rel_path: str) -> str:
@@ -159,7 +231,7 @@ def build(model: CanonicalBookModel, config: BookLocaleConfig) -> None:
     font_records = bs.validate_font_files()
     full_html, chapter_markers, page_markers, project_marker = build_full_html(model, config)
 
-    doc = HTML(string=full_html, base_url=str(config.site)).render()
+    doc = render_document(full_html, config)
     total_pages = len(doc.pages)
     marker_ids = (
         {marker_id for marker_id, _num in chapter_markers}
