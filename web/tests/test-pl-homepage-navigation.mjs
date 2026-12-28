@@ -143,7 +143,7 @@ const VIEWPORTS = [[1920, 1080], [1440, 900], [1280, 800], [1024, 900], [768, 10
       // at specific lesson pages (not a dedicated front-matter route) --
       // verify a real, non-disabled PL page rather than hardcoding a
       // brittle lesson path that would break the moment content moves.
-      const cliCard = page.locator('#spravochnik a.reference-card').filter({ hasText: 'Środowisko wykonawcze' });
+      const cliCard = page.locator('#spravochnik a.reference-card').filter({ hasText: 'Środowisko uruchomieniowe' });
       const cliHref = await cliCard.getAttribute('href');
       ok('CLI/runtime reference card has a real PL href',
         typeof cliHref === 'string' && cliHref.startsWith('/pl/') && fs.existsSync(path.join(distDir, cliHref.slice(1))));
