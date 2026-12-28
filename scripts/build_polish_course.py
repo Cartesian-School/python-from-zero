@@ -38,11 +38,29 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 PL_ROOT = SITE / "pl"
 TM_PATH = ROOT / "manifest/i18n/content/pl/course_translation_memory.json"
+IDENTIFIERS_PATH = ROOT / "manifest/i18n/pl_identifiers.json"
 ROUTES_PATH = ROOT / "manifest/i18n/routes.json"
 PRACTICE_MANIFEST = ROOT / "manifest/practice_manifest.json"
 
 CYRILLIC = re.compile(r"[\u0400-\u04ff]")
 SKIP_TEXT_PARENTS = {"code", "pre", "script", "style"}
+
+# Russian-transliterated identifiers in code examples are renamed to Polish
+# in the PL edition only; the RU source keeps its own names.  The map is a
+# committed resource so prose (translation memory), theory code copied from
+# RU pages and localized notebooks all use the same names.
+_IDENTIFIER_MAP: dict[str, str] | None = None
+_IDENTIFIER_RE: re.Pattern[str] | None = None
+
+
+def _rename_identifiers(text: str) -> str:
+    global _IDENTIFIER_MAP, _IDENTIFIER_RE
+    if _IDENTIFIER_MAP is None:
+        _IDENTIFIER_MAP = json.loads(IDENTIFIERS_PATH.read_text(encoding="utf-8"))
+        keys = sorted(_IDENTIFIER_MAP, key=len, reverse=True)
+        _IDENTIFIER_RE = re.compile(r"\b(?:" + "|".join(map(re.escape, keys)) + r")\b")
+    assert _IDENTIFIER_RE is not None
+    return _IDENTIFIER_RE.sub(lambda match: _IDENTIFIER_MAP[match.group(0)], text)
 TRANSLATED_ATTRIBUTES = ("alt", "title", "aria-label", "aria-description", "placeholder", "data-label")
 FRONT_MATTER_NAMES = {
     "vvedenie.html": "wprowadzenie.html",
@@ -436,6 +454,26 @@ def _translate_html_document(source: str, tm: TranslationMemory, ru_url: str,
             elif parsed.path.startswith(("/assets/", "/book/", "/notebooks/", "/projects/")):
                 tag[attr] = parsed.path + (("?" + parsed.query) if parsed.query else "") + (("#" + parsed.fragment) if parsed.fragment else "")
 
+    # Rename Russian-transliterated identifiers in visible text (prose and
+    # code alike) and in human-facing attributes.  href/src and script/style
+    # payloads are identity-based and stay untouched.
+    for node in list(soup.find_all(string=True)):
+        if isinstance(node, Comment) or node.parent is None or node.parent.name in ("script", "style"):
+            continue
+        value = str(node)
+        renamed = _rename_identifiers(value)
+        if renamed != value:
+            node.replace_with(NavigableString(renamed))
+    for tag in soup.find_all(True):
+        for attr in TRANSLATED_ATTRIBUTES:
+            value = tag.get(attr)
+            if isinstance(value, str):
+                tag[attr] = _rename_identifiers(value)
+        if tag.name == "meta" and tag.get("name") == "description":
+            value = tag.get("content")
+            if isinstance(value, str):
+                tag["content"] = _rename_identifiers(value)
+
     _namespace_svg_ids(soup)
 
     # A genuine Polish PDF/EPUB edition exists (see scripts/build_pdf_pl.py /
@@ -522,6 +560,12 @@ def _translate_notebooks(tm: TranslationMemory) -> None:
                     else:
                         translated_lines.append(line)
                 cell["source"] = translated_lines
+            # Polish identifier names in instructions and code alike, so a
+            # variable the text asks for is the variable the grader checks.
+            if cell.get("cell_type") in ("markdown", "code"):
+                cell["source"] = [
+                    _rename_identifiers(line) for line in cell.get("source", [])
+                ]
         target_path.parent.mkdir(parents=True, exist_ok=True)
         target_path.write_text(json.dumps(notebook, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
 
