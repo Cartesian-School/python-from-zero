@@ -21,11 +21,22 @@ PL_HOME_REQUIRED_HEADINGS = [
 ]
 
 
-def _visible_text(html: str) -> str:
+def _nav_text(html: str) -> str:
+    """Text of navigation chrome only (header/nav).
+
+    Forbidden synonyms are binding for main-nav/section labels, not for
+    lesson prose: «Ćwiczenia» is the approved plural for exercises,
+    «Sekcja» is the ordinary word for a section, and «Referencje» is the
+    correct term in the aliasing lesson. Scanning full page text would
+    flag all three legitimate uses.
+    """
     soup = BeautifulSoup(html, "html.parser")
-    for tag in soup(["script", "style"]):
-        tag.decompose()
-    return soup.get_text()
+    parts = []
+    # Site header only: the sidebar TOC legitimately lists lesson titles
+    # such as «Referencje, aliasing, == i is» and exercise labels.
+    for tag in soup.find_all("header"):
+        parts.append(tag.get_text())
+    return "\n".join(parts)
 
 
 def _check_forbidden_synonyms(page_path: str, text: str) -> list[str]:
@@ -67,7 +78,7 @@ def validate() -> int:
         path = site_dir / variant["path"].lstrip("/")
         if not path.is_file():
             continue
-        text = _visible_text(path.read_text(encoding="utf-8"))
+        text = _nav_text(path.read_text(encoding="utf-8"))
         errors += _check_forbidden_synonyms(variant["path"], text)
         checked += 1
 
