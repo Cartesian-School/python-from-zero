@@ -43,6 +43,31 @@ let inputSync = null; // Int32Array(2): [0]=ready flag, [1]=payload byte length
 let inputPayload = null; // Uint8Array(INPUT_PAYLOAD_BYTES)
 let inputSyncBuffer = null;
 let inputPayloadBuffer = null;
+const STRINGS = {
+  ru: {
+    inputUnavailable: "input() недоступен: браузер или страница не в изолированном режиме (нет SharedArrayBuffer/crossOriginIsolated).",
+    companionFailed: (path, status) => `Не удалось загрузить сопутствующий файл: ${path} (HTTP ${status})`,
+    pythonVersion: (req, got) => `Ожидался Python >= ${req}, но Pyodide предоставил ${got}`,
+    packageFailed: (err) => `Не удалось загрузить один из импортированных пакетов: ${err}\n`,
+    notReady: "Интерпретатор Python ещё не готов",
+  },
+  pl: {
+    inputUnavailable: "input() jest niedostępne: przeglądarka lub strona nie działa w trybie izolowanym (brak SharedArrayBuffer/crossOriginIsolated).",
+    companionFailed: (path, status) => `Nie udało się wczytać pliku towarzyszącego: ${path} (HTTP ${status})`,
+    pythonVersion: (req, got) => `Oczekiwano Pythona >= ${req}, ale Pyodide udostępnił ${got}`,
+    packageFailed: (err) => `Nie udało się wczytać jednego z importowanych pakietów: ${err}\n`,
+    notReady: "Interpreter Pythona nie jest jeszcze gotowy",
+  },
+  en: {
+    inputUnavailable: "input() is unavailable: the browser or page is not cross-origin isolated (no SharedArrayBuffer/crossOriginIsolated).",
+    companionFailed: (path, status) => `Failed to load companion file: ${path} (HTTP ${status})`,
+    pythonVersion: (req, got) => `Expected Python >= ${req}, but Pyodide provided ${got}`,
+    packageFailed: (err) => `Failed to load one of the imported packages: ${err}\n`,
+    notReady: "The Python interpreter is not ready yet",
+  },
+};
+let S = STRINGS.ru;
+
 const hasInputSupport = typeof SharedArrayBuffer !== "undefined" && self.crossOriginIsolated === true;
 
 if (hasInputSupport) {
@@ -54,10 +79,7 @@ if (hasInputSupport) {
 
 self._cartesian_blocking_input = function (promptText) {
   if (!hasInputSupport) {
-    throw new Error(
-      "input() недоступен: браузер или страница не в изолированном режиме " +
-        "(нет SharedArrayBuffer/crossOriginIsolated)."
-    );
+    throw new Error(S.inputUnavailable);
   }
   Atomics.store(inputSync, 0, 0);
   self.postMessage({ type: "input-request", cellId: currentCellId, prompt: promptText });
@@ -220,7 +242,7 @@ async function loadCompanionFiles(companionFiles, chapterDir) {
   FS.mkdirTree(wd);
   for (const relPath of companionFiles) {
     const res = await fetch(`/${relPath}`);
-    if (!res.ok) throw new Error(`Не удалось загрузить сопутствующий файл: ${relPath} (HTTP ${res.status})`);
+    if (!res.ok) throw new Error(S.companionFailed(relPath, res.status));
     const text = await res.text();
     const targetPath = `/home/pyodide/${relPath}`;
     FS.mkdirTree(targetPath.slice(0, targetPath.lastIndexOf("/")));
@@ -236,8 +258,7 @@ async function initPyodide(companionFiles, chapterDir) {
   const [major, minor] = pyodide.runPython("import sys; list(sys.version_info[:2])").toJs();
   if (major !== REQUIRED_PYTHON[0] || minor < REQUIRED_PYTHON[1]) {
     throw new Error(
-      `Ожидался Python >= ${REQUIRED_PYTHON[0]}.${REQUIRED_PYTHON[1]}, ` +
-        `но Pyodide предоставил ${major}.${minor}`
+      S.pythonVersion(`${REQUIRED_PYTHON[0]}.${REQUIRED_PYTHON[1]}`, `${major}.${minor}`)
     );
   }
 
@@ -262,7 +283,7 @@ async function executeCell(cellId, code) {
   try {
     await pyodide.loadPackagesFromImports(code, { messageCallback: () => {} });
   } catch (packageError) {
-    packageWarning = `Не удалось загрузить один из импортированных пакетов: ${packageError}\n`;
+    packageWarning = S.packageFailed(packageError);
   }
 
   const runCell = pyodide.globals.get("_cartesian_run_cell");
@@ -285,6 +306,7 @@ self.onmessage = async (event) => {
   const msg = event.data || {};
 
   if (msg.type === "init") {
+    S = STRINGS[msg.locale] || STRINGS.ru;
     try {
       const info = await initPyodide(msg.companionFiles, msg.chapterDir);
       self.postMessage({ type: "ready", ...info });
@@ -308,7 +330,7 @@ self.onmessage = async (event) => {
         stdout: "",
         stderr: "",
         result: null,
-        error: { name: "RuntimeError", message: "Интерпретатор Python ещё не готов", traceback: "" },
+        error: { name: "RuntimeError", message: S.notReady, traceback: "" },
       });
       return;
     }
