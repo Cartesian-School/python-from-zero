@@ -250,6 +250,7 @@ def test_canonical_source_binding_freshness(tmp_path, mutated_input):
         source['dependencies'] = [changed_path.name]
         source['sha256'] = source_hash(source, tmp_path)
         target['source_sha256'] = source['sha256']
+        page['variants']['en']['source_sha256'] = source['sha256']
     old_target_hash = target['source_sha256']
     validate_routes(data, tmp_path)
 
@@ -272,6 +273,7 @@ def test_canonical_source_binding_freshness(tmp_path, mutated_input):
 
     # A pending review may retain the old target binding without publishing it.
     target['status'] = 'reviewed'
+    page['variants']['en']['status'] = 'reviewed'
     validate_routes(data, tmp_path)
     assert target['source_sha256'] == old_target_hash
     assert effective_status(page, 'pl', tmp_path) == 'stale'
