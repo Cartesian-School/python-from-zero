@@ -21,16 +21,18 @@ def test_complete_corpus_contract():
     }
 
 
-def test_every_route_is_an_exact_publishable_pair():
+def test_every_route_is_an_exact_publishable_triple():
     routes = Routes()
     assert len(routes.pages) == 1160
     for page_id, page in routes.pages.items():
         available = routes.available(page_id)
         assert available == {
             "ru": page["variants"]["ru"]["path"], "pl": page["variants"]["pl"]["path"],
+            "en": page["variants"]["en"]["path"],
         }
         assert routes.alternates(available["ru"]) == {
-            "ru": available["ru"], "pl": available["pl"], "x-default": available["ru"],
+            "ru": available["ru"], "pl": available["pl"], "en": available["en"],
+            "x-default": available["ru"],
         }
 
 

@@ -83,8 +83,8 @@ const VIEWPORTS = [[1920, 1080], [1440, 900], [1280, 800], [1024, 900], [768, 10
       const disabledCount = await page.locator(DISABLED_SELECTOR).count();
       ok(`${viewport}: no disabled localization cards`, disabledCount === 0);
       if (width > 860) {
-        const switcher = page.locator('.language-switcher-desktop .language-switcher a');
-        ok(`${viewport}: RU|PL switcher present and points at RU homepage`, await switcher.getAttribute('href') === '/index.html');
+        const switcher = page.locator('.language-switcher-desktop .language-switcher a[lang="ru"]');
+        ok(`${viewport}: RU|PL|EN switcher present and points at RU homepage`, await switcher.getAttribute('href') === '/index.html');
       }
       await page.close();
     }

@@ -15,10 +15,13 @@ fi
 
 echo "==> Building Cartesian School Python deployment"
 
-echo "==> Generating complete Polish course and shared practice client"
+echo "==> Generating complete Polish and English courses and shared practice client"
 "${PYTHON}" "${ROOT_DIR}/scripts/build_polish_course.py"
 "${PYTHON}" "${ROOT_DIR}/scripts/build_front_matter_pl.py"
 "${PYTHON}" "${ROOT_DIR}/scripts/build_license_page_pl.py"
+"${PYTHON}" "${ROOT_DIR}/scripts/build_english_course.py"
+"${PYTHON}" "${ROOT_DIR}/scripts/build_front_matter_en.py"
+"${PYTHON}" "${ROOT_DIR}/scripts/build_license_page_en.py"
 (cd "${ROOT_DIR}/web" && npm run build)
 "${PYTHON}" "${ROOT_DIR}/scripts/inject_language_switchers.py"
 
@@ -32,6 +35,10 @@ echo "==> Validating PL content quality (RU-leakage, terminology)"
 "${PYTHON}" "${ROOT_DIR}/scripts/validate_pl_leakage.py"
 "${PYTHON}" "${ROOT_DIR}/scripts/validate_pl_terminology.py"
 "${PYTHON}" "${ROOT_DIR}/scripts/validate_pl_complete.py"
+echo "==> Validating EN content quality (RU-leakage, terminology)"
+"${PYTHON}" "${ROOT_DIR}/scripts/validate_en_leakage.py"
+"${PYTHON}" "${ROOT_DIR}/scripts/validate_en_terminology.py"
+"${PYTHON}" "${ROOT_DIR}/scripts/validate_en_complete.py"
 
 echo "==> Validating manifest/practice_manifest.json"
 "${PYTHON}" "${ROOT_DIR}/scripts/validate_practice_manifest.py"
@@ -66,6 +73,7 @@ echo "==> Generating SEO metadata, sitemap.xml, llms-full.txt"
 "${PYTHON}" "${ROOT_DIR}/scripts/build_sitemap.py"
 "${PYTHON}" "${ROOT_DIR}/scripts/build_llms_full.py"
 "${PYTHON}" "${ROOT_DIR}/scripts/build_llms_pl.py"
+"${PYTHON}" "${ROOT_DIR}/scripts/build_llms_en.py"
 
 echo "==> Validating canonical chapter titles"
 if [[ "${CHAPTER23_VALIDATION_MODE:-full}" == "portable" ]]; then
@@ -106,6 +114,8 @@ cp "${ROOT_DIR}/book/pdf/python-s-nulya-ru.pdf"    "${DIST_DIR}/book/pdf/python-
 cp "${ROOT_DIR}/book/epub/python-s-nulya-ru.epub"  "${DIST_DIR}/book/epub/python-s-nulya-ru.epub"
 cp "${ROOT_DIR}/book/pdf/python-od-zera-pl.pdf"    "${DIST_DIR}/book/pdf/python-od-zera-pl.pdf"
 cp "${ROOT_DIR}/book/epub/python-od-zera-pl.epub"  "${DIST_DIR}/book/epub/python-od-zera-pl.epub"
+cp "${ROOT_DIR}/book/pdf/python-from-scratch-en.pdf"    "${DIST_DIR}/book/pdf/python-from-scratch-en.pdf"
+cp "${ROOT_DIR}/book/epub/python-from-scratch-en.epub"  "${DIST_DIR}/book/epub/python-from-scratch-en.epub"
 
 # Jupyter practice — referenced from chapter pages via "../../../notebooks/...".
 cp -a "${ROOT_DIR}/notebooks/."       "${DIST_DIR}/notebooks/"

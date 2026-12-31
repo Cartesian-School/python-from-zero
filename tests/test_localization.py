@@ -60,9 +60,11 @@ def test_forbidden_synonyms_contract():
 def test_complete_translation():
     routes = Routes()
     assert routes.available('practice-03-01') == {
-        'ru': '/practice/03-01/index.html', 'pl': '/pl/practice/03-01/index.html'}
+        'ru': '/practice/03-01/index.html', 'pl': '/pl/practice/03-01/index.html',
+        'en': '/en/practice/03-01/index.html'}
     switch = BeautifulSoup(routes.switcher('practice-03-01', 'ru'), 'html.parser')
     assert switch.select_one('a[lang="pl"]')['href'] == '/pl/practice/03-01/index.html'
+    assert switch.select_one('a[lang="en"]')['href'] == '/en/practice/03-01/index.html'
 
 
 @pytest.mark.parametrize('bad_path', ['/index.html','/ru/index.html','/pl/../index.html',
@@ -96,12 +98,12 @@ def test_practice_identity():
     assert 'all[lessonId] = entry' in client
 
 
-def test_bilingual_fixture_and_determinism(tmp_path):
+def test_trilingual_fixture_and_determinism(tmp_path):
     routes = build(tmp_path)
     before = {p.relative_to(tmp_path): p.read_bytes() for p in tmp_path.rglob('*') if p.is_file()}
     for page_id, page in routes.pages.items():
         expected = routes.alternates(page['variants']['ru']['path'])
-        assert set(expected) == {'ru','pl','x-default'}
+        assert set(expected) == {'ru','pl','en','x-default'}
         for locale, variant in page['variants'].items():
             soup = BeautifulSoup((tmp_path / variant['path'].lstrip('/')).read_text(), 'html.parser')
             assert soup.html['lang'] == locale
@@ -110,8 +112,9 @@ def test_bilingual_fixture_and_determinism(tmp_path):
             assert links == {code:'https://www.cartesianschool.org'+url for code,url in expected.items()}
             for switch in soup.select('.language-switcher'):
                 assert switch.select_one('[aria-current]')['lang'] == locale
-                other = 'pl' if locale == 'ru' else 'ru'
-                assert switch.a['href'] == page['variants'][other]['path']
+                for other in ('ru', 'pl', 'en'):
+                    if other != locale:
+                        assert switch.select_one(f'a[lang="{other}"]')['href'] == page['variants'][other]['path']
             assert len(soup.select('.language-switcher')) == 2
             assert not any(0x1F1E6 <= ord(c) <= 0x1F1FF for c in str(soup))
     build(tmp_path)
@@ -149,6 +152,9 @@ def test_locale_classification():
     assert _classify('/pl/chapters/rozdzial-01/index.html') == 'chapter-opener'
     assert LOCALES['ru']['prefix'] == ''
     assert LOCALES['pl']['prefix'] == '/pl'
+    assert LOCALES['en']['prefix'] == '/en'
+    assert _classify('/en/index.html') == 'home'
+    assert _classify('/en/chapters/chapter-01/index.html') == 'chapter-opener'
 
 
 def test_sitemap_reciprocity(tmp_path, monkeypatch):
@@ -165,10 +171,10 @@ def test_sitemap_reciprocity(tmp_path, monkeypatch):
     monkeypatch.setattr(build_sitemap, 'SITE_DIR', tmp_path)
     build_sitemap.main()
     tree = ET.fromstring(output.read_text())
-    assert len(tree) == 2
+    assert len(tree) == 3
     for entry in tree:
         links = entry.findall('{http://www.w3.org/1999/xhtml}link')
-        assert {x.attrib['hreflang'] for x in links} == {'ru','pl','x-default'}
+        assert {x.attrib['hreflang'] for x in links} == {'ru','pl','en','x-default'}
         assert next(x.attrib['href'] for x in links if x.attrib['hreflang'] == 'x-default').endswith('/index.html')
 
 

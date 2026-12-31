@@ -579,6 +579,9 @@ def _route_source(pair: PagePair) -> dict:
 
 
 def _write_routes(pairs: list[PagePair]) -> None:
+    # Preserve variants owned by the other locale builders (routes.json is
+    # shared RU/PL/EN infrastructure; each builder owns only its variant).
+    existing = _read_json(ROUTES_PATH).get("pages", {}) if ROUTES_PATH.is_file() else {}
     pages = {}
     tm_rel = TM_PATH.relative_to(ROOT).as_posix()
     for pair in pairs:
@@ -600,6 +603,9 @@ def _write_routes(pairs: list[PagePair]) -> None:
                 },
             },
         }
+        for locale, variant in existing.get(pair.page_id, {}).get("variants", {}).items():
+            if locale not in ("ru", "pl"):
+                page["variants"][locale] = variant
         if pair.practice_id:
             page["practice_id"] = pair.practice_id
         if pair.project_id:

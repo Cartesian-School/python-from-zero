@@ -7,12 +7,13 @@ build path.
 
 from __future__ import annotations
 
-from . import locale_pl, locale_ru
+from . import locale_en, locale_pl, locale_ru
 from .config import BookLocaleConfig
 
 _REGISTRY: dict[str, BookLocaleConfig] = {
     "ru": locale_ru.CONFIG,
     "pl": locale_pl.CONFIG,
+    "en": locale_en.CONFIG,
 }
 
 SUPPORTED_LANGUAGES: tuple[str, ...] = tuple(_REGISTRY)

@@ -56,7 +56,7 @@ def _classify(url_path: str) -> str:
             break
     if url_path == "/index.html":
         return "home"
-    if url_path in ("/predmetnyj-ukazatel.html", "/indeks-rzeczowy.html"):
+    if url_path in ("/predmetnyj-ukazatel.html", "/indeks-rzeczowy.html", "/subject-index.html"):
         return "reference"
     if url_path.startswith("/front-matter/"):
         return "front-matter"
