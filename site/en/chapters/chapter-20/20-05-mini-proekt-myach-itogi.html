@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Mini-project: bouncing ball — Python from Scratch — Cartesian School</title>
+<meta content="The first Chapter 20 mini-project: a ball bouncing off all the walls of the screen in pure Pygame." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-20/20-05-mini-proekt-myach-itogi.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-20/20-05-mini-proekt-myach-itogi.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-20/20-05-mini-proekt-myach-itogi.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-20/20-05-mini-proekt-myach-itogi.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-20/20-05-mini-proekt-myach-itogi.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Mini-project: bouncing ball — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="The first Chapter 20 mini-project: a ball bouncing off all the walls of the screen in pure Pygame." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-20/20-05-mini-proekt-myach-itogi.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Mini-project: bouncing ball — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="The first Chapter 20 mini-project: a ball bouncing off all the walls of the screen in pure Pygame." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Mini-project: bouncing ball — Python from Scratch — Cartesian School","description":"The first Chapter 20 mini-project: a ball bouncing off all the walls of the screen in pure Pygame.","url":"https://www.cartesianschool.org/en/chapters/chapter-20/20-05-mini-proekt-myach-itogi.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-20/20-05-mini-proekt-myach-itogi.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-20/20-05-mini-proekt-myach-itogi.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 20 · Pygame</div><ul class="toc-list"><li><a href="/en/chapters/chapter-20/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-20/20-01-chto-takoe-pygame.html">Pygame and pygame-ce</a></li><li><a href="/en/chapters/chapter-20/20-02-igrovoj-ekran.html">Window and game loop</a></li><li><a href="/en/chapters/chapter-20/20-03-personazhi.html">First game objects</a></li><li><a href="/en/chapters/chapter-20/20-04-peremeshenie-klavishi.html">Keyboard control</a></li><li><a class="active" href="/en/chapters/chapter-20/20-05-mini-proekt-myach-itogi.html">Mini-project: bouncing ball</a></li><li><a href="/en/chapters/chapter-20/20-06-mir-gejmdeva.html">How game development works</a></li><li><a href="/en/chapters/chapter-20/20-07-zhanry-igr.html">Genres and game mechanics</a></li><li><a href="/en/chapters/chapter-20/20-08-dvizhok-ili-biblioteka.html">Library, framework, engine</a></li><li><a href="/en/chapters/chapter-20/20-09-platformy-desktop-konsoli.html">Computers and consoles</a></li><li><a href="/en/chapters/chapter-20/20-10-platformy-veb-oblako.html">Web, XR, cloud</a></li><li><a href="/en/chapters/chapter-20/20-11-mobilnyj-vvod.html">Touch input</a></li><li><a href="/en/chapters/chapter-20/20-12-mobilnyj-ekran.html">Mobile game screen</a></li><li><a href="/en/chapters/chapter-20/20-13-mobilnyj-realnost.html">Limitations of mobile games</a></li><li><a href="/en/chapters/chapter-20/20-14-igrovoj-cikl.html">Game loop</a></li><li><a href="/en/chapters/chapter-20/20-15-fps-i-vremya-kadra.html">FPS and frame time</a></li><li><a href="/en/chapters/chapter-20/20-16-delta-time.html">Delta time</a></li><li><a href="/en/chapters/chapter-20/20-17-surface.html">Surface</a></li><li><a href="/en/chapters/chapter-20/20-18-rect-i-koordinaty.html">Rect and coordinates</a></li><li><a href="/en/chapters/chapter-20/20-19-sprajty-i-assety.html">Sprites and resources</a></li><li><a href="/en/chapters/chapter-20/20-20-vvod-sobytiya-sostoyanie.html">Events and key holding</a></li><li><a href="/en/chapters/chapter-20/20-21-stolknoveniya.html">Collisions and hitboxes</a></li><li><a href="/en/chapters/chapter-20/20-22-prostaya-fizika.html">Fundamentals of game physics</a></li><li><a href="/en/chapters/chapter-20/20-23-animatsiya.html">Sprite animation</a></li><li><a href="/en/chapters/chapter-20/20-24-zvuk.html">Sound and music</a></li><li><a href="/en/chapters/chapter-20/20-25-sostoyaniya-igry.html">Game states</a></li><li><a href="/en/chapters/chapter-20/20-26-arhitektura-class-game.html">Game structure: the Game class</a></li><li><a href="/en/chapters/chapter-20/20-27-proizvoditelnost.html">FPS and staff budget</a></li><li><a href="/en/chapters/chapter-20/20-28-otladka-igr.html">Game debugging</a></li><li><a href="/en/chapters/chapter-20/20-29-upakovka-desktop.html">Desktop version of the game</a></li><li><a href="/en/chapters/chapter-20/20-30-publikatsiya-veb.html">Game in the browser</a></li><li><a href="/en/chapters/chapter-20/20-31-mobilnye-konsolnye-sborki.html">Android, iOS, consoles</a></li><li><a href="/en/chapters/chapter-20/20-32-karyera-v-gejmdeve.html">Professions and portfolio</a></li><li><a href="/en/chapters/chapter-20/20-33-finalnyj-proekt-myach-pro.html">Final project</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/20-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-02: Practice</a></li><li><a href="/en/practice/20-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-03: Practice</a></li><li><a href="/en/practice/20-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-04: Practice</a></li><li><a href="/en/practice/20-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-05: Practice</a></li><li><a href="/en/practice/20-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-14: Practice</a></li><li><a href="/en/practice/20-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-15: Practice</a></li><li><a href="/en/practice/20-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-16: Practice</a></li><li><a href="/en/practice/20-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-17: Practice</a></li><li><a href="/en/practice/20-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-18: Practice</a></li><li><a href="/en/practice/20-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-19: Practice</a></li><li><a href="/en/practice/20-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-20: Practice</a></li><li><a href="/en/practice/20-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-21: Practice</a></li><li><a href="/en/practice/20-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-22: Practice</a></li><li><a href="/en/practice/20-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-23: Practice</a></li><li><a href="/en/practice/20-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-24: Practice</a></li><li><a href="/en/practice/20-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-25: Practice</a></li><li><a href="/en/practice/20-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-26: Practice</a></li><li><a href="/en/practice/20-27/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-27: Practice</a></li><li><a href="/en/practice/20-28/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-28: Practice</a></li><li><a href="/en/practice/20-33/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-33: Practice</a></li></ul><div class="sidebar-title">Source code</div><ul class="toc-list"><li><a href="../../../projects/pygame/bouncing-ball/bouncing_ball_basic.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> bouncing_ball_basic.py — first prototype (20.5)</a></li><li><a href="../../../projects/pygame/bouncing-ball/bouncing_ball.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> bouncing_ball.py — final version Pro (20.33)</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-20/20-05-mini-proekt-myach-itogi.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-20/20-05-mini-proekt-myach-itogi.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-20/index.html">Chapter 20</a> / Bouncing ball</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 20 · Game Development with Pygame</div>
+<h1>Mini-project: bouncing ball</h1>
+<p class="lede">The first real mini-game on Pygame — movement, bounces, and game loop in a single short project.</p>
+<p>Let's path everything into one mini-project: a ball that bounces off all four walls of the screen.</p>
+<div class="code-block">
+<div class="code-label"><span>prygayushij_myach.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">import</span> pygame
+
+WIDTH, HEIGHT = <span class="tok-num">600</span>, <span class="tok-num">400</span>
+RADIUS = <span class="tok-num">20</span>
+
+pygame.init()
+screen = pygame.display.set_mode((WIDTH, HEIGHT))
+clock = pygame.time.Clock()
+
+x, y = WIDTH // <span class="tok-num">2</span>, HEIGHT // <span class="tok-num">2</span>
+dx, dy = <span class="tok-num">4</span>, <span class="tok-num">3</span>
+
+rabotaet = <span class="tok-kw">True</span>
+<span class="tok-kw">while</span> rabotaet:
+    <span class="tok-kw">for</span> event <span class="tok-kw">in</span> pygame.event.get():
+        <span class="tok-kw">if</span> event.<span class="tok-kw">type</span> == pygame.QUIT:
+            rabotaet = <span class="tok-kw">False</span>
+
+    x += dx
+    y += dy
+
+    <span class="tok-kw">if</span> x - RADIUS &lt; <span class="tok-num">0</span> <span class="tok-kw">or</span> x + RADIUS &gt; WIDTH:
+        dx = -dx
+    <span class="tok-kw">if</span> y - RADIUS &lt; <span class="tok-num">0</span> <span class="tok-kw">or</span> y + RADIUS &gt; HEIGHT:
+        dy = -dy
+
+    screen.fill((<span class="tok-num">20</span>, <span class="tok-num">20</span>, <span class="tok-num">40</span>))
+    pygame.draw.circle(screen, (<span class="tok-num">255</span>, <span class="tok-num">100</span>, <span class="tok-num">100</span>), (<span class="tok-fn">int</span>(x), <span class="tok-fn">int</span>(y)), RADIUS)
+    pygame.display.flip()
+    clock.tick(<span class="tok-num">60</span>)
+
+pygame.quit()</code></pre>
+</div>
+<figure style="margin:24px 0">
+<img alt="Three real windows side by side: a red ball at different points on the dark-blue field" src="/assets/img/chapter-20/output/bouncing-ball-basic-strip.png" style="width:100%;height:auto;border-radius:var(--radius-lg,20px);border:1px solid var(--color-border-default,#ddd);display:block" width="680"/>
+<figcaption style="text-align:center;font-size:13px;color:var(--color-text-muted,#6B6B7D);margin-top:8px">Real window: the same ball from projects/pygame/bouncing-ball/bouncing_ball_basic.py in three consecutive positions of the trajectory.</figcaption>
+</figure>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">dx = -dx — reflection in one line</div>
+<div class="callout-body">Changing the speed sign to the opposite — a standard technique for reflecting off a wall: the movement continues at the same speed, only in the opposite direction, without additional direction checks.</div>
+</div>
+</div>
+<p>Complete, already checked file — separately:</p>
+<p><svg aria-hidden="true" class="cs-icon cs-icon--file"><use href="/assets/icons/cartesian/icons.svg#icon-file"></use></svg> <a href="../../../projects/pygame/bouncing-ball/bouncing_ball_basic.py">projects/pygame/bouncing-ball/bouncing_ball_basic.py</a></p>
+<div class="exercise">
+<div class="exercise-stars">★★ Independent task</div>
+<div class="exercise-title">Changing color on bounce</div>
+<p>With each bounce off the wall, choose a new random ball color (random.choice() from Chapters 5 and 11).</p>
+</div>
+<div class="exercise">
+<div class="exercise-stars">★★★ Advanced task</div>
+<div class="exercise-title">Two balls</div>
+<p>Add a second ball with its own x, y, dx, dy — both must move and bounce independently.</p>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: bouncing ball</div>
+<div class="nc-sub">Pygame opens a native Python window — run it locally in VS Code, PyCharm, or Jupyter</div>
+<div class="practice-inline-status" data-lesson-id="20-05">Practice runs locally</div>
+</div>
+<a class="nc-btn" href="/en/practice/20-05/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["20-05"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="20-05"]');
+        if (entry && entry.status === "completed-local" && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Done locally\u003c/strong> — result was not checked automatically";
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">Limitations of this version</div>
+<div class="callout-body">The ball is already bouncing, but this version has weaknesses: the bounce speed depends on the frame rate of a specific computer, and all the code is stored in global variables without any structure. Later in this chapter, we will examine where both of these limitations come from and how, by the end of the chapter, to grow this same project into a professionally organized version — with a class. <code class="inline">Game</code>, with a pause and movement that does not depend on the frame rate.</div>
+</div>
+</div>
+<div class="section-nav"><a href="/en/chapters/chapter-20/20-04-peremeshenie-klavishi.html"><div class="dir">← Back</div><div class="lbl">Keyboard control</div></a><a class="next" href="/en/chapters/chapter-20/20-06-mir-gejmdeva.html"><div class="dir">Next →</div><div class="lbl">How game development works</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

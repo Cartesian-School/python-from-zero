@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Automating a square and any shape — Python from Scratch — Cartesian School</title>
+<meta content="Rewriting a square and any regular polygon from chapter 6 using a for loop — with the actual resulting images." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-10/10-06-avtomatiziruem-figury.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-10/10-06-avtomatiziruem-figury.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-10/10-06-avtomatiziruem-figury.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-10/10-06-avtomatiziruem-figury.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-10/10-06-avtomatiziruem-figury.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Automating a square and any shape — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Rewriting a square and any regular polygon from chapter 6 using a for loop — with the actual resulting images." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-10/10-06-avtomatiziruem-figury.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Automating a square and any shape — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Rewriting a square and any regular polygon from chapter 6 using a for loop — with the actual resulting images." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Automating a square and any shape — Python from Scratch — Cartesian School","description":"Rewriting a square and any regular polygon from chapter 6 using a for loop — with the actual resulting images.","url":"https://www.cartesianschool.org/en/chapters/chapter-10/10-06-avtomatiziruem-figury.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-10/10-06-avtomatiziruem-figury.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-10/10-06-avtomatiziruem-figury.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 10 · Loops</div><ul class="toc-list"><li><a href="/en/chapters/chapter-10/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-10/10-01-cikly-for.html">Repetition and first loop for</a></li><li><a href="/en/chapters/chapter-10/10-09-range-podrobno.html">range() in detail: start, stop, step</a></li><li><a href="/en/chapters/chapter-10/10-10-enumerate-i-nakoplenie.html">Index, value, enumerate(), and accumulation</a></li><li><a href="/en/chapters/chapter-10/10-02-if-vlozhennye-cikly.html">if inside loops, nested loops</a></li><li><a href="/en/chapters/chapter-10/10-03-perebor-strok-while.html">Iterating over strings and while loops</a></li><li><a href="/en/chapters/chapter-10/10-04-break-continue.html">break, continue, and loop-else</a></li><li><a href="/en/chapters/chapter-10/10-11-poisk-filtr-summa.html">Search, filtering, and summation</a></li><li><a href="/en/chapters/chapter-10/10-12-proverka-vvoda.html">Input checking in a loop</a></li><li><a href="/en/chapters/chapter-10/10-05-mini-proekt-ugadaj-v2.html">Mini-project: "Guess the Number", version 2</a></li><li><a href="/en/chapters/chapter-10/10-13-otladka-ciklov.html">Debugging loops: 10 common mistakes</a></li><li><a class="active" href="/en/chapters/chapter-10/10-06-avtomatiziruem-figury.html">Automate a square and any shape</a></li><li><a href="/en/chapters/chapter-10/10-07-avtomatiziruem-mandalu.html">Automatically draw a mandala</a></li><li><a href="/en/chapters/chapter-10/10-14-sluchajnye-uzory.html">Random patterns: wandering and stars</a></li><li><a href="/en/chapters/chapter-10/10-15-setka-figur.html">Figure grid: nested loops in Turtle</a></li><li><a href="/en/chapters/chapter-10/10-08-spirali-itogi.html">Spirals of arcs and summary</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/10-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-01: Practice</a></li><li><a href="/en/practice/10-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-09: Practice</a></li><li><a href="/en/practice/10-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-10: Practice</a></li><li><a href="/en/practice/10-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-11: Practice</a></li><li><a href="/en/practice/10-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-02: Practice</a></li><li><a href="/en/practice/10-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-12: Practice</a></li><li><a href="/en/practice/10-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-24: Practice</a></li><li><a href="/en/practice/10-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-03: Practice</a></li><li><a href="/en/practice/10-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-23: Practice</a></li><li><a href="/en/practice/10-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-04: Practice</a></li><li><a href="/en/practice/10-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-13: Practice</a></li><li><a href="/en/practice/10-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-14: Practice</a></li><li><a href="/en/practice/10-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-22: Practice</a></li><li><a href="/en/practice/10-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-15: Practice</a></li><li><a href="/en/practice/10-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-05: Practice</a></li><li><a href="/en/practice/10-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-16: Practice</a></li><li><a href="/en/practice/10-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-17: Practice</a></li><li><a href="/en/practice/10-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-18: Practice</a></li><li><a href="/en/practice/10-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-06: Practice</a></li><li><a href="/en/practice/10-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-07: Practice</a></li><li><a href="/en/practice/10-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-19: Practice</a></li><li><a href="/en/practice/10-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-20: Practice</a></li><li><a href="/en/practice/10-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-08: Practice</a></li><li><a href="/en/practice/10-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-21: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-10/10-06-avtomatiziruem-figury.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-10/10-06-avtomatiziruem-figury.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-10/index.html">Chapter 10</a> / Figure automation</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 10 · A bit of automation!</div>
+<h1>Mini-project — automating square drawing</h1>
+<p class="lede">We return to the shapes from Chapter 6 — this time with loops instead of manual repetition, and with real, actually-run results.</p>
+<h2>Mini-project — automate the square</h2>
+<p>Apply a loop to the square from chapter 6. Both versions of the code below draw exactly the same
+    square — the only difference is how many lines it took to do so:</p>
+<div class="cvm">
+<div class="cvm-header">Square: 8 rows manually versus 2 rows with a loop</div>
+<div class="cvm-grid">
+<div class="cvm-col classic">
+<div class="cvm-label">Without a loop (chapter 6)</div>
+<pre><code>artist.forward(<span class="tok-num">100</span>)
+artist.right(<span class="tok-num">90</span>)
+artist.forward(<span class="tok-num">100</span>)
+artist.right(<span class="tok-num">90</span>)
+artist.forward(<span class="tok-num">100</span>)
+artist.right(<span class="tok-num">90</span>)
+artist.forward(<span class="tok-num">100</span>)
+artist.right(<span class="tok-num">90</span>)</code></pre>
+</div>
+<div class="cvm-col modern">
+<div class="cvm-label">With a for loop</div>
+<pre><code><span class="tok-kw">for</span> <span class="tok-kw">_</span> <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">4</span>):
+    artist.forward(<span class="tok-num">100</span>)
+    artist.right(<span class="tok-num">90</span>)</code></pre>
+</div>
+</div>
+<div class="cvm-verdict"><strong>What to use today:</strong> loop — the same result, but 4 times shorter, with a single place to change the number of sides.</div>
+</div>
+<div style="display:flex;gap:20px;flex-wrap:wrap;margin:24px 0;align-items:flex-start">
+<div style="flex:1 1 340px;min-width:280px">
+<div class="code-block">
+<div class="code-label"><span>avto_kvadrat.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">import</span> turtle
+
+screen = turtle.Screen()
+screen.setup(width=<span class="tok-num">300</span>, height=<span class="tok-num">300</span>)
+artist = turtle.Turtle()
+artist.speed(<span class="tok-num">0</span>)
+artist.pencolor(<span class="tok-str">"#5B24F9"</span>)
+artist.pensize(<span class="tok-num">3</span>)
+
+<span class="tok-kw">for</span> <span class="tok-kw">_</span> <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">4</span>):
+    artist.forward(<span class="tok-num">100</span>)
+    artist.right(<span class="tok-num">90</span>)
+
+screen.exitonclick()</code></pre>
+</div>
+</div>
+<div style="flex:1 1 300px;min-width:260px">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#5B24F9;margin-bottom:8px">Execution result</div>
+<figure style="margin:0;padding:14px;background:var(--color-bg-surface,#FAFAFC);
+          border-radius:var(--radius-lg,20px)">
+<img alt="A square drawn Turtle" src="/assets/img/chapter-10/output/10-square.png" style="width:100%;height:auto;border-radius:12px;display:block;background:#fff"/>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">Real result — both code options above draw exactly this square</figcaption>
+</figure>
+</div>
+</div>
+<h2 id="lyubaya-figura">Automate any simple shape</h2>
+<p>Generalize the square to a template that draws <strong>any</strong> regular
+    polygon — using the turn-angle formula from Chapter 6:</p>
+<figure style="margin:24px 0;padding:28px 20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);display:flex;flex-direction:column;align-items:center;overflow-x:auto"><math aria-label="The more sides there are, the smaller the rotation angle at each step" display="block" style="font-size:2em;color:#0D0230" xmlns="http://www.w3.org/1998/Math/MathML"><mrow><mi>360°</mi><mo>÷</mo><mi>number of sides</mi><mo>=</mo><mi>rotation angle</mi></mrow></math><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">The more sides there are, the smaller the rotation angle at each step</figcaption></figure>
+<div class="code-block">
+<div class="code-label"><span>avto_lyubaya_figura.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>pages = <span class="tok-num">8</span>       <span class="tok-com"># we want an octagon — just change this number</span>
+length = <span class="tok-num">60</span>
+angle = <span class="tok-num">360</span> / pages
+
+<span class="tok-kw">for</span> <span class="tok-kw">_</span> <span class="tok-kw">in</span> <span class="tok-fn">range</span>(pages):
+    artist.forward(length)
+    artist.right(angle)</code></pre>
+</div>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">One variable — any shape</div>
+<div class="callout-body">Change <code class="inline">pages</code> at 3, 5, 6, 20 — the program will automatically draw a triangle, pentagon, hexagon, or almost a circle, without changing any other code. Below is the actual result for several values <code class="inline">pages</code>.</div>
+</div>
+</div>
+<h3>Triangle (pages = 3)</h3>
+<div style="display:flex;gap:20px;flex-wrap:wrap;margin:24px 0;align-items:flex-start">
+<div style="flex:1 1 340px;min-width:280px">
+<div class="code-block">
+<div class="code-label"><span>triangle.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">import</span> turtle
+
+screen = turtle.Screen()
+screen.setup(width=<span class="tok-num">300</span>, height=<span class="tok-num">300</span>)
+artist = turtle.Turtle()
+artist.speed(<span class="tok-num">0</span>)
+artist.pencolor(<span class="tok-str">"#5B24F9"</span>)
+artist.pensize(<span class="tok-num">3</span>)
+
+pages = <span class="tok-num">3</span>
+length = <span class="tok-num">110</span>
+angle = <span class="tok-num">360</span> / pages
+
+<span class="tok-kw">for</span> <span class="tok-kw">_</span> <span class="tok-kw">in</span> <span class="tok-fn">range</span>(pages):
+    artist.forward(length)
+    artist.right(angle)
+
+screen.exitonclick()</code></pre>
+</div>
+</div>
+<div style="flex:1 1 300px;min-width:260px">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#5B24F9;margin-bottom:8px">Execution result</div>
+<figure style="margin:0;padding:14px;background:var(--color-bg-surface,#FAFAFC);
+          border-radius:var(--radius-lg,20px)">
+<img alt="Triangle drawn by Turtle" src="/assets/img/chapter-10/output/10-polygon-3.png" style="width:100%;height:auto;border-radius:12px;display:block;background:#fff"/>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">pages = 3, length = 110 → correct triangle</figcaption>
+</figure>
+</div>
+</div>
+<h3>Pentagon (pages = 5)</h3>
+<div style="display:flex;gap:20px;flex-wrap:wrap;margin:24px 0;align-items:flex-start">
+<div style="flex:1 1 340px;min-width:280px">
+<div class="code-block">
+<div class="code-label"><span>pyatiugolnik.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">import</span> turtle
+
+screen = turtle.Screen()
+screen.setup(width=<span class="tok-num">300</span>, height=<span class="tok-num">300</span>)
+artist = turtle.Turtle()
+artist.speed(<span class="tok-num">0</span>)
+artist.pencolor(<span class="tok-str">"#5B24F9"</span>)
+artist.pensize(<span class="tok-num">3</span>)
+
+pages = <span class="tok-num">5</span>
+length = <span class="tok-num">75</span>
+angle = <span class="tok-num">360</span> / pages
+
+<span class="tok-kw">for</span> <span class="tok-kw">_</span> <span class="tok-kw">in</span> <span class="tok-fn">range</span>(pages):
+    artist.forward(length)
+    artist.right(angle)
+
+screen.exitonclick()</code></pre>
+</div>
+</div>
+<div style="flex:1 1 300px;min-width:260px">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#5B24F9;margin-bottom:8px">Execution result</div>
+<figure style="margin:0;padding:14px;background:var(--color-bg-surface,#FAFAFC);
+          border-radius:var(--radius-lg,20px)">
+<img alt="Pentagon drawn by Turtle" src="/assets/img/chapter-10/output/10-polygon-5.png" style="width:100%;height:auto;border-radius:12px;display:block;background:#fff"/>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">pages = 5, length = 75 → correct pentagon</figcaption>
+</figure>
+</div>
+</div>
+<h3>Hexagon (pages = 6)</h3>
+<div style="display:flex;gap:20px;flex-wrap:wrap;margin:24px 0;align-items:flex-start">
+<div style="flex:1 1 340px;min-width:280px">
+<div class="code-block">
+<div class="code-label"><span>shestiugolnik.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">import</span> turtle
+
+screen = turtle.Screen()
+screen.setup(width=<span class="tok-num">300</span>, height=<span class="tok-num">300</span>)
+artist = turtle.Turtle()
+artist.speed(<span class="tok-num">0</span>)
+artist.pencolor(<span class="tok-str">"#5B24F9"</span>)
+artist.pensize(<span class="tok-num">3</span>)
+
+pages = <span class="tok-num">6</span>
+length = <span class="tok-num">65</span>
+angle = <span class="tok-num">360</span> / pages
+
+<span class="tok-kw">for</span> <span class="tok-kw">_</span> <span class="tok-kw">in</span> <span class="tok-fn">range</span>(pages):
+    artist.forward(length)
+    artist.right(angle)
+
+screen.exitonclick()</code></pre>
+</div>
+</div>
+<div style="flex:1 1 300px;min-width:260px">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#5B24F9;margin-bottom:8px">Execution result</div>
+<figure style="margin:0;padding:14px;background:var(--color-bg-surface,#FAFAFC);
+          border-radius:var(--radius-lg,20px)">
+<img alt="Hexagon drawn by Turtle" src="/assets/img/chapter-10/output/10-polygon-6.png" style="width:100%;height:auto;border-radius:12px;display:block;background:#fff"/>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">pages = 6, length = 65 → correct hexagon</figcaption>
+</figure>
+</div>
+</div>
+<h3>Octagon (pages = 8)</h3>
+<div style="display:flex;gap:20px;flex-wrap:wrap;margin:24px 0;align-items:flex-start">
+<div style="flex:1 1 340px;min-width:280px">
+<div class="code-block">
+<div class="code-label"><span>vosmiugolnik.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">import</span> turtle
+
+screen = turtle.Screen()
+screen.setup(width=<span class="tok-num">300</span>, height=<span class="tok-num">300</span>)
+artist = turtle.Turtle()
+artist.speed(<span class="tok-num">0</span>)
+artist.pencolor(<span class="tok-str">"#5B24F9"</span>)
+artist.pensize(<span class="tok-num">3</span>)
+
+pages = <span class="tok-num">8</span>
+length = <span class="tok-num">55</span>
+angle = <span class="tok-num">360</span> / pages
+
+<span class="tok-kw">for</span> <span class="tok-kw">_</span> <span class="tok-kw">in</span> <span class="tok-fn">range</span>(pages):
+    artist.forward(length)
+    artist.right(angle)
+
+screen.exitonclick()</code></pre>
+</div>
+</div>
+<div style="flex:1 1 300px;min-width:260px">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#5B24F9;margin-bottom:8px">Execution result</div>
+<figure style="margin:0;padding:14px;background:var(--color-bg-surface,#FAFAFC);
+          border-radius:var(--radius-lg,20px)">
+<img alt="Octagon drawn Turtle" src="/assets/img/chapter-10/output/10-polygon-8.png" style="width:100%;height:auto;border-radius:12px;display:block;background:#fff"/>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">pages = 8, length = 55 → correct octagon</figcaption>
+</figure>
+</div>
+</div>
+<h2>Mini-project: studio of automatic polygons</h2>
+<div class="exercise">
+<div class="exercise-stars">★★ Independent task</div>
+<div class="exercise-title">Polygon studio</div>
+<p>Arrange the program above so that pages is requested from the user through input() (do not forget int()). Check with several values — including large ones like 30 or 50 — and see what the figure turns into).</p>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: automatic polygon studio</div>
+<div class="nc-sub">Module turtle opens a native Python window — run locally in VS Code, PyCharm, or Jupyter</div>
+<div class="practice-inline-status" data-lesson-id="10-06">Practice runs locally</div>
+</div>
+<a class="nc-btn" href="/en/practice/10-06/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["10-06"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="10-06"]');
+        if (entry && entry.status === "completed-local" && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Done locally\u003c/strong> — result was not checked automatically";
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-10/10-13-otladka-ciklov.html"><div class="dir">← Back</div><div class="lbl">Debugging loops</div></a><a class="next" href="/en/chapters/chapter-10/10-07-avtomatiziruem-mandalu.html"><div class="dir">Next →</div><div class="lbl">Automatically draw a mandala</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

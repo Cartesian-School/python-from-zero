@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Numeric errors and debugging — Python from Scratch — Cartesian School</title>
+<meta content="Nine debugging laboratories of numeric code: ZeroDivisionError, ValueError, float error, and choosing the correct numeric type." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-04/04-22-chislovye-oshibki.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-04/04-22-chislovye-oshibki.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-04/04-22-chislovye-oshibki.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-04/04-22-chislovye-oshibki.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-04/04-22-chislovye-oshibki.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Numeric errors and debugging — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Nine debugging laboratories of numeric code: ZeroDivisionError, ValueError, float error, and choosing the correct numeric type." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-04/04-22-chislovye-oshibki.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Numeric errors and debugging — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Nine debugging laboratories of numeric code: ZeroDivisionError, ValueError, float error, and choosing the correct numeric type." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Numeric errors and debugging — Python from Scratch — Cartesian School","description":"Nine debugging laboratories of numeric code: ZeroDivisionError, ValueError, float error, and choosing the correct numeric type.","url":"https://www.cartesianschool.org/en/chapters/chapter-04/04-22-chislovye-oshibki.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-04/04-22-chislovye-oshibki.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-04/04-22-chislovye-oshibki.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 4 · Numbers</div><ul class="toc-list"><li><a href="/en/chapters/chapter-04/index.html">Let's get started</a></li><li><a href="/en/chapters/chapter-04/04-01-chisla-i-peremennye.html">What a number is for a computer</a></li><li><a href="/en/chapters/chapter-04/04-06-int-glubzhe.html">int — integers without fear</a></li><li><a href="/en/chapters/chapter-04/04-07-sistemy-schisleniya.html">Number systems</a></li><li><a href="/en/chapters/chapter-04/04-02-kommentarii.html">Comments in calculations</a></li><li><a href="/en/chapters/chapter-04/04-08-operatory.html">Arithmetic operators</a></li><li><a href="/en/chapters/chapter-04/04-09-poryadok-operacij.html">Order of operations</a></li><li><a href="/en/chapters/chapter-04/04-10-delenie-i-ostatok.html">Division and remainder</a></li><li><a href="/en/chapters/chapter-04/04-11-stepeni.html">Powers and abs()</a></li><li><a href="/en/chapters/chapter-04/04-03-vidy-chisel.html">Map of number types</a></li><li><a href="/en/chapters/chapter-04/04-12-float-osnovy.html">float — fractional numbers</a></li><li><a href="/en/chapters/chapter-04/04-13-pochemu-01-02.html">Why 0.1 + 0.2 does not equal 0.3</a></li><li><a href="/en/chapters/chapter-04/04-14-sravnenie-float.html">Compare float correctly</a></li><li><a href="/en/chapters/chapter-04/04-15-okruglenie.html">Rounding: round, floor, ceil, trunc</a></li><li><a href="/en/chapters/chapter-04/04-16-decimal.html">Decimal — exact decimal arithmetic</a></li><li><a href="/en/chapters/chapter-04/04-17-fraction.html">Fraction — exact fractions</a></li><li><a href="/en/chapters/chapter-04/04-18-kompleksnye-chisla.html">complex and cmath</a></li><li><a href="/en/chapters/chapter-04/04-04-preobrazovanie-tipov.html">Type conversion of numbers</a></li><li><a href="/en/chapters/chapter-04/04-19-modul-math.html">Module math</a></li><li><a href="/en/chapters/chapter-04/04-20-random-i-secrets.html">random and secrets</a></li><li><a href="/en/chapters/chapter-04/04-21-statistics-i-inf-nan.html">statistics, inf and nan</a></li><li><a class="active" href="/en/chapters/chapter-04/04-22-chislovye-oshibki.html">Numeric errors and debugging</a></li><li><a href="/en/chapters/chapter-04/04-05-mini-proekt-itogi.html">Mini-projects and results</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/04-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-01: Practice</a></li><li><a href="/en/practice/04-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-02: Practice</a></li><li><a href="/en/practice/04-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-06: Practice</a></li><li><a href="/en/practice/04-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-07: Practice</a></li><li><a href="/en/practice/04-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-08: Practice</a></li><li><a href="/en/practice/04-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-09: Practice</a></li><li><a href="/en/practice/04-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-10: Practice</a></li><li><a href="/en/practice/04-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-11: Practice</a></li><li><a href="/en/practice/04-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-12: Practice</a></li><li><a href="/en/practice/04-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-13: Practice</a></li><li><a href="/en/practice/04-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-14: Practice</a></li><li><a href="/en/practice/04-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-15: Practice</a></li><li><a href="/en/practice/04-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-16: Practice</a></li><li><a href="/en/practice/04-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-17: Practice</a></li><li><a href="/en/practice/04-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-18: Practice</a></li><li><a href="/en/practice/04-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-19: Practice</a></li><li><a href="/en/practice/04-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-20: Practice</a></li><li><a href="/en/practice/04-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-21: Practice</a></li><li><a href="/en/practice/04-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-22: Practice</a></li><li><a href="/en/practice/04-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-03: Practice</a></li><li><a href="/en/practice/04-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-04: Practice</a></li><li><a href="/en/practice/04-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-05: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-04/04-22-chislovye-oshibki.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-04/04-22-chislovye-oshibki.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-04/index.html">Chapter 4</a> / Numerical errors and debugging</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 4 · Python likes numbers</div>
+<h1>Numeric errors and debugging</h1>
+<p class="lede">Nine short labs — from real exceptions to valid but unexpected numerical results.</p>
+<p>We path together nine short labs — some of them about real errors with exception,
+    some — about valid but unexpected numerical results. It is important to be able to distinguish these two
+    scenarios.</p>
+<div style="margin:24px 0;padding:24px 20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px)">
+<div style="text-align:center;font-family:Sora,sans-serif;font-weight:700;font-size:17px;color:#0D0230;margin-bottom:20px">What went wrong?</div>
+<div style="display:flex;justify-content:center;gap:32px;flex-wrap:wrap">
+<div style="flex:1;min-width:230px;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:10px">
+<div style="width:100%;box-sizing:border-box;padding:14px 16px;background:#5B24F9;color:#fff;
+            border-radius:14px;text-align:center;font-family:Sora,sans-serif;font-weight:700;font-size:14px">Python stopped with an exception</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#0D0230;text-align:center;line-height:1.7">ZeroDivisionError<br/>ValueError<br/>TypeError</div>
+<div style="color:#B9A0FC;font-size:20px">↓</div>
+<div style="width:100%;box-sizing:border-box;padding:14px 16px;border:1.5px solid #5B24F9;
+            border-radius:14px;text-align:center;font-size:13px;color:#0D0230">We read a traceback and fix the cause</div>
+</div>
+<div style="flex:1;min-width:230px;max-width:340px;display:flex;flex-direction:column;align-items:center;gap:10px">
+<div style="width:100%;box-sizing:border-box;padding:14px 16px;background:#5B24F9;color:#fff;
+            border-radius:14px;text-align:center;font-family:Sora,sans-serif;font-weight:700;font-size:14px">The code ran without an exception</div>
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:#0D0230;text-align:center;line-height:1.7">But the result looks unexpected</div>
+<div style="color:#B9A0FC;font-size:20px">↓</div>
+<div style="width:100%;box-sizing:border-box;padding:14px 16px;border:1.5px solid #5B24F9;
+            border-radius:14px;text-align:center;font-size:13px;color:#0D0230">We check the mathematical model and the representation of numbers</div>
+</div>
+</div>
+<div style="text-align:center;color:#B9A0FC;font-size:22px;margin:14px 0">↓</div>
+<div style="max-width:420px;margin:0 auto;box-sizing:border-box;padding:14px 18px;background:#5B24F9;color:#fff;
+        border-radius:14px;text-align:center;font-family:Sora,sans-serif;font-weight:700;font-size:14px">
+        Fixing code, expectations, or numerical type selection
+      </div>
+</div>
+<div class="callout callout-debug">
+<div>
+<div class="callout-title"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg> Lab 1. Why does 10 / 2 give 5.0?</div>
+<div class="callout-body">
+<div class="code-block">
+<div class="code-label"><span>predict and run</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(<span class="tok-num">10</span> / <span class="tok-num">2</span>)</code></pre>
+</div>
+<p><strong>Observation:</strong> result — <code class="inline">5.0</code>, not <code class="inline">5</code>.</p>
+<p><strong>Explanation:</strong> operator <code class="inline">/</code> in Python ALWAYS returns float (section 4.7), even when dividing without an entire one.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-debug">
+<div>
+<div class="callout-title"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg> Lab 2. Why is int(3.99) equal to 3?</div>
+<div class="callout-body">
+<div class="code-block">
+<div class="code-label"><span>predict and run</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(<span class="tok-fn">int</span>(<span class="tok-num">3.99</span>))</code></pre>
+</div>
+<p><strong>Observation:</strong> result — <code class="inline">3</code>, not <code class="inline">4</code>.</p>
+<p><strong>Explanation:</strong> <code class="inline">int()</code> discards the fractional part (truncation to zero) rather than rounding (section 4.16).</p>
+</div>
+</div>
+</div>
+<div class="callout callout-debug">
+<div>
+<div class="callout-title"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg> Lab 3. Why does 0.1 + 0.2 == 0.3 comparison not work?</div>
+<div class="callout-body">
+<div class="code-block">
+<div class="code-label"><span>predict and run</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(<span class="tok-num">0.1</span> + <span class="tok-num">0.2</span> == <span class="tok-num">0.3</span>)</code></pre>
+</div>
+<p><strong>Observation:</strong> result — <code class="inline">False</code>.</p>
+<p><strong>Explanation:</strong> float stores approximation (section 4.11) — use <code class="inline">math.isclose()</code> instead <code class="inline">==</code>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-debug">
+<div>
+<div class="callout-title"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg> Lab 4. Why does Decimal(0.1) look strange?</div>
+<div class="callout-body">
+<div class="code-block">
+<div class="code-label"><span>predict and run</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">from</span> decimal <span class="tok-kw">import</span> Decimal
+<span class="tok-fn">print</span>(Decimal(<span class="tok-num">0.1</span>))</code></pre>
+</div>
+<p><strong>Observation:</strong> result — a long non-round fraction, not <code class="inline">0.1</code>.</p>
+<p><strong>Explanation:</strong> the argument is a float, which means the approximation from section 4.11 already happened BEFORE the Decimal was created. Use <code class="inline">Decimal("0.1")</code>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-debug">
+<div>
+<div class="callout-title"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg> Laboratory 5. Why is 7 // 3 different from 7 / 3?</div>
+<div class="callout-body">
+<div class="code-block">
+<div class="code-label"><span>predict and run</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(<span class="tok-num">7</span> // <span class="tok-num">3</span>)
+<span class="tok-fn">print</span>(<span class="tok-num">7</span> / <span class="tok-num">3</span>)</code></pre>
+</div>
+<p><strong>Observation:</strong> <code class="inline">2</code> against <code class="inline">2.333...</code>.</p>
+<p><strong>Explanation:</strong> <code class="inline">//</code> — integer division (discards the fractional part of the result), <code class="inline">/</code> — regular division, always float.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-debug">
+<div>
+<div class="callout-title"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg> Lab 6. Predict: -7 // 3 and -7 % 3</div>
+<div class="callout-body">
+<div class="code-block">
+<div class="code-label"><span>predict and run</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(-<span class="tok-num">7</span> // <span class="tok-num">3</span>)
+<span class="tok-fn">print</span>(-<span class="tok-num">7</span> % <span class="tok-num">3</span>)</code></pre>
+</div>
+<p><strong>Observation:</strong> <code class="inline">-3</code> and <code class="inline">2</code> — not what many expect.</p>
+<p><strong>Explanation:</strong> <code class="inline">//</code> rounds toward minus infinity, not toward zero (section 4.7).</p>
+</div>
+</div>
+</div>
+<div class="callout callout-debug">
+<div>
+<div class="callout-title"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg> Laboratory 7. Fix: int("FF", 16)</div>
+<div class="callout-body">
+<div class="code-block">
+<div class="code-label"><span>predict and run</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(<span class="tok-fn">int</span>(<span class="tok-str">"FF"</span>))</code></pre>
+</div>
+<p><strong>Observation:</strong> ValueError: invalid literal for int() with base 10: 'FF'</p>
+<p><strong>Explanation:</strong> without specifying the base <code class="inline">int()</code> expects decimal notation. You need: <code class="inline">int("FF", 16)</code>.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-debug">
+<div>
+<div class="callout-title"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg> Lab 8. Fix ZeroDivisionError</div>
+<div class="callout-body">
+<div class="code-block">
+<div class="code-label"><span>predict and run</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>price = <span class="tok-num">100</span>
+quantity = <span class="tok-num">0</span>
+<span class="tok-fn">print</span>(price / quantity)</code></pre>
+</div>
+<p><strong>Observation:</strong> ZeroDivisionError: division by zero.</p>
+<p><strong>Explanation:</strong> before division, check the divisor for zero, if it can be zero — conditions in detail will come in the next chapter; here it is enough to know the type of error itself.</p>
+</div>
+</div>
+</div>
+<div class="callout callout-debug">
+<div>
+<div class="callout-title"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg> Laboratory 9. Choose the correct numerical type</div>
+<div class="callout-body">
+<div class="code-block">
+<div class="code-label"><span>predict and run</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-com"># Task: calculate the exact total of the receipt in rubles and kopecks</span></code></pre>
+</div>
+<p><strong>Observation:</strong> float is capable of giving an error in fractional sums.</p>
+<p><strong>Explanation:</strong> For money, the right choice is — <code class="inline">Decimal</code> (section 4.14), not <code class="inline">float</code>.</p>
+</div>
+</div>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: debugging numerical errors</div>
+<div class="nc-sub">Interactive notebook right in the browser — find and fix typical numerical problems</div>
+<div class="practice-inline-status" data-lesson-id="04-22"></div>
+</div>
+<a class="nc-btn" href="/en/practice/04-22/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["04-22"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="04-22"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-04/04-21-statistics-i-inf-nan.html"><div class="dir">← Back</div><div class="lbl">statistics, inf and nan</div></a><a class="next" href="/en/chapters/chapter-04/04-05-mini-proekt-itogi.html"><div class="dir">Next →</div><div class="lbl">Mini-projects and results</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

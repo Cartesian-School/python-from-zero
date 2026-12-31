@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>int — integers without fear of large values — Python from Scratch — Cartesian School</title>
+<meta content="int in Python: arbitrary precision, immutability, its relationship to bool, underscore separators, and augmented assignment." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-04/04-06-int-glubzhe.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-04/04-06-int-glubzhe.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-04/04-06-int-glubzhe.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-04/04-06-int-glubzhe.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-04/04-06-int-glubzhe.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="int — integers without fear of large values — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="int in Python: arbitrary precision, immutability, its relationship to bool, underscore separators, and augmented assignment." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-04/04-06-int-glubzhe.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="int — integers without fear of large values — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="int in Python: arbitrary precision, immutability, its relationship to bool, underscore separators, and augmented assignment." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"int — integers without fear of large values — Python from Scratch — Cartesian School","description":"int in Python: arbitrary precision, immutability, its relationship to bool, underscore separators, and augmented assignment.","url":"https://www.cartesianschool.org/en/chapters/chapter-04/04-06-int-glubzhe.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-04/04-06-int-glubzhe.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-04/04-06-int-glubzhe.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 4 · Numbers</div><ul class="toc-list"><li><a href="/en/chapters/chapter-04/index.html">Let's get started</a></li><li><a href="/en/chapters/chapter-04/04-01-chisla-i-peremennye.html">What a number is for a computer</a></li><li><a class="active" href="/en/chapters/chapter-04/04-06-int-glubzhe.html">int — integers without fear</a></li><li><a href="/en/chapters/chapter-04/04-07-sistemy-schisleniya.html">Number systems</a></li><li><a href="/en/chapters/chapter-04/04-02-kommentarii.html">Comments in calculations</a></li><li><a href="/en/chapters/chapter-04/04-08-operatory.html">Arithmetic operators</a></li><li><a href="/en/chapters/chapter-04/04-09-poryadok-operacij.html">Order of operations</a></li><li><a href="/en/chapters/chapter-04/04-10-delenie-i-ostatok.html">Division and remainder</a></li><li><a href="/en/chapters/chapter-04/04-11-stepeni.html">Powers and abs()</a></li><li><a href="/en/chapters/chapter-04/04-03-vidy-chisel.html">Map of number types</a></li><li><a href="/en/chapters/chapter-04/04-12-float-osnovy.html">float — fractional numbers</a></li><li><a href="/en/chapters/chapter-04/04-13-pochemu-01-02.html">Why 0.1 + 0.2 does not equal 0.3</a></li><li><a href="/en/chapters/chapter-04/04-14-sravnenie-float.html">Compare float correctly</a></li><li><a href="/en/chapters/chapter-04/04-15-okruglenie.html">Rounding: round, floor, ceil, trunc</a></li><li><a href="/en/chapters/chapter-04/04-16-decimal.html">Decimal — exact decimal arithmetic</a></li><li><a href="/en/chapters/chapter-04/04-17-fraction.html">Fraction — exact fractions</a></li><li><a href="/en/chapters/chapter-04/04-18-kompleksnye-chisla.html">complex and cmath</a></li><li><a href="/en/chapters/chapter-04/04-04-preobrazovanie-tipov.html">Type conversion of numbers</a></li><li><a href="/en/chapters/chapter-04/04-19-modul-math.html">Module math</a></li><li><a href="/en/chapters/chapter-04/04-20-random-i-secrets.html">random and secrets</a></li><li><a href="/en/chapters/chapter-04/04-21-statistics-i-inf-nan.html">statistics, inf and nan</a></li><li><a href="/en/chapters/chapter-04/04-22-chislovye-oshibki.html">Numeric errors and debugging</a></li><li><a href="/en/chapters/chapter-04/04-05-mini-proekt-itogi.html">Mini-projects and results</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/04-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-01: Practice</a></li><li><a href="/en/practice/04-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-02: Practice</a></li><li><a href="/en/practice/04-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-06: Practice</a></li><li><a href="/en/practice/04-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-07: Practice</a></li><li><a href="/en/practice/04-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-08: Practice</a></li><li><a href="/en/practice/04-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-09: Practice</a></li><li><a href="/en/practice/04-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-10: Practice</a></li><li><a href="/en/practice/04-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-11: Practice</a></li><li><a href="/en/practice/04-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-12: Practice</a></li><li><a href="/en/practice/04-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-13: Practice</a></li><li><a href="/en/practice/04-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-14: Practice</a></li><li><a href="/en/practice/04-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-15: Practice</a></li><li><a href="/en/practice/04-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-16: Practice</a></li><li><a href="/en/practice/04-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-17: Practice</a></li><li><a href="/en/practice/04-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-18: Practice</a></li><li><a href="/en/practice/04-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-19: Practice</a></li><li><a href="/en/practice/04-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-20: Practice</a></li><li><a href="/en/practice/04-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-21: Practice</a></li><li><a href="/en/practice/04-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-22: Practice</a></li><li><a href="/en/practice/04-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-03: Practice</a></li><li><a href="/en/practice/04-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-04: Practice</a></li><li><a href="/en/practice/04-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-05: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-04/04-06-int-glubzhe.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-04/04-06-int-glubzhe.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-04/index.html">Chapter 4</a> / int — integers</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 4 · Python likes numbers</div>
+<h1>int — integers without fear of large values</h1>
+<p class="lede">Integers in Python can grow much larger than in most other languages — and still remain immutable objects.</p>
+<p><code class="inline">int</code> (integer — integer) — type for numbers without fractional part: positive, negative, and zero.</p>
+<div class="code-block">
+<div class="code-label"><span>celye.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(<span class="tok-num">0</span>)
+<span class="tok-fn">print</span>(<span class="tok-num">42</span>)
+<span class="tok-fn">print</span>(-<span class="tok-num">17</span>)
+<span class="tok-fn">print</span>(<span class="tok-kw">type</span>(<span class="tok-num">42</span>))</code></pre>
+</div>
+<h2 id="bolshie-chisla">Numbers practically without size limitation</h2>
+<p>Unlike many other programming languages, where integers are limited by a fixed range (for example, 32 or 64 bits), in Python <code class="inline">int</code>
+    can grow arbitrarily — precision <strong>arbitrary</strong>, limited practically only by the available computer memory, not the language.</p>
+<div class="code-block">
+<div class="code-label"><span>bolshoe_chislo.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>huge = <span class="tok-num">10</span> ** <span class="tok-num">100</span>
+<span class="tok-fn">print</span>(huge)</code></pre>
+</div>
+<div class="callout callout-info">
+<div class="cs-icon-emblem cs-icon-emblem--idea"><svg aria-hidden="true" class="cs-icon cs-icon--idea"><use href="/assets/icons/cartesian/icons.svg#icon-idea"></use></svg></div>
+<div>
+<div class="callout-title">Exact wording</div>
+<div class="callout-body">The correct way to say is "arbitrary precision, limited by available resources," not "unlimited size." Formally there is a limit — but in practice, you almost never reach it in ordinary programs.</div>
+</div>
+</div>
+<h2 id="immutable-int">Numbers are immutable — continuation</h2>
+<p>We have already seen this in section 4.1 as an example <code class="inline">age</code>. Once again, now
+    with two names:</p>
+<div class="code-block">
+<div class="code-label"><span>a_b.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>a = <span class="tok-num">10</span>
+b = a
+a += <span class="tok-num">1</span>
+<span class="tok-fn">print</span>(a)  <span class="tok-com"># 11</span>
+<span class="tok-fn">print</span>(b)  <span class="tok-com"># 10 — b has not changed</span></code></pre>
+</div>
+<figure style="margin:24px 0;padding:20px 20px 12px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto;display:flex;flex-direction:column;align-items:center"><svg aria-label="After a += 1: a — new reference; b still points to the previous object" data-diagram="reference-diagram" role="img" style="width:100%;height:auto;max-width:370px" viewbox="0 0 370 154" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-24-arrowns" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700"><tspan x="0" y="45.0">a</tspan></text><line marker-end="url(#en-svg-24-arrowns)" stroke="#5B24F9" stroke-width="2.5" x1="140" x2="192" y1="39.0" y2="39.0"></line><rect fill="#EDE9FE" height="46" rx="4" stroke="#5B24F9" stroke-width="2" width="160" x="200" y="16"></rect><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle"><tspan x="280.0" y="44.0">11</tspan></text><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700"><tspan x="0" y="109.0">b</tspan></text><line marker-end="url(#en-svg-24-arrowns)" stroke="#5B24F9" stroke-width="2.5" x1="140" x2="192" y1="103.0" y2="103.0"></line><rect fill="#EDE9FE" height="46" rx="4" stroke="#5B24F9" stroke-width="2" width="160" x="200" y="80"></rect><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle"><tspan x="280.0" y="108.0">10</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">After a += 1: a — new reference; b still points to the previous object</figcaption></figure>
+<div class="callout callout-warning">
+<div class="cs-icon-emblem cs-icon-emblem--warning"><svg aria-hidden="true" class="cs-icon cs-icon--warning"><use href="/assets/icons/cartesian/icons.svg#icon-warning"></use></svg></div>
+<div>
+<div class="callout-title">Do not use id() as a learning trick for 'integer cache'</div>
+<div class="callout-body">You might come across a comparison <code class="inline">id(256)</code> and <code class="inline">id(257)</code> as "proof" of special behavior of small numbers. This is a CPython implementation detail (the small-integer caching optimization), not a Python language guarantee — it should not be relied on in real code, and as a teaching example it rather confuses than helps.</div>
+</div>
+</div>
+<h2 id="bool">bool — a special relative of int</h2>
+<p>Values <code class="inline">True</code> and <code class="inline">False</code> form
+    type <code class="inline">bool</code> — and historically it is closely related to
+    <code class="inline">int</code>: <code class="inline">True</code> behaves like
+    <code class="inline">1</code>, and <code class="inline">False</code> — like
+    <code class="inline">0</code>.</p>
+<div class="code-block">
+<div class="code-label"><span>bool_int.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(<span class="tok-fn">int</span>(<span class="tok-kw">True</span>))   <span class="tok-com"># 1</span>
+<span class="tok-fn">print</span>(<span class="tok-fn">int</span>(<span class="tok-kw">False</span>))  <span class="tok-com"># 0</span>
+<span class="tok-fn">print</span>(<span class="tok-kw">True</span> + <span class="tok-kw">True</span>) <span class="tok-com"># 2</span></code></pre>
+</div>
+<div class="callout callout-tip">
+<div class="cs-icon-emblem cs-icon-emblem--idea"><svg aria-hidden="true" class="cs-icon cs-icon--idea"><use href="/assets/icons/cartesian/icons.svg#icon-idea"></use></svg></div>
+<div>
+<div class="callout-title">But in regular code — these are logical values</div>
+<div class="callout-body">That <code class="inline">bool</code> technically "numeric" — a language detail, not an invitation to add <code class="inline">True + True</code> in real code. Fully on conditions and logic — in the chapter about conditions; here it is enough to know the connection with numbers if you encounter it somewhere.</div>
+</div>
+</div>
+<h2 id="podcherkivaniya">Underscore separators for readability</h2>
+<p>In long numbers, it's easy to lose track of zeros. Python allows splitting the number
+    with underscores — they do not affect the value, only readability:</p>
+<div class="code-block">
+<div class="code-label"><span>naselenie.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>population = <span class="tok-num">38_000_000</span>
+<span class="tok-fn">print</span>(population)  <span class="tok-com"># 38000000</span></code></pre>
+</div>
+<h2 id="augmented">Shortened assignment</h2>
+<p>Operators like <code class="inline">+=</code> — this is a compact way to say 'recalculate and reassign,' not 'change the number in place':</p>
+<div class="code-block">
+<div class="code-label"><span>augmented.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>x = <span class="tok-num">10</span>
+x += <span class="tok-num">1</span>   <span class="tok-com"># same as x = x + 1</span>
+x -= <span class="tok-num">2</span>   <span class="tok-com"># the same as x = x - 2</span>
+x *= <span class="tok-num">3</span>   <span class="tok-com"># is the same as x = x * 3</span></code></pre>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: large numbers and int immutability</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="04-06"></div>
+</div>
+<a class="nc-btn" href="/en/practice/04-06/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["04-06"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="04-06"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-04/04-01-chisla-i-peremennye.html"><div class="dir">← Back</div><div class="lbl">What a number is for a computer</div></a><a class="next" href="/en/chapters/chapter-04/04-07-sistemy-schisleniya.html"><div class="dir">Next →</div><div class="lbl">Number systems</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

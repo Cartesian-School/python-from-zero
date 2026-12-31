@@ -39,6 +39,8 @@ WRAPPER_SCRIPTS = {
     ("ru", "epub"): SCRIPTS / "build_epub.py",
     ("pl", "pdf"): SCRIPTS / "build_pdf_pl.py",
     ("pl", "epub"): SCRIPTS / "build_epub_pl.py",
+    ("en", "pdf"): SCRIPTS / "build_pdf_en.py",
+    ("en", "epub"): SCRIPTS / "build_epub_en.py",
 }
 
 # Markers that would indicate a compatibility wrapper has grown independent
@@ -121,8 +123,9 @@ def test_language_is_an_input_parameter(monkeypatch) -> None:
 
     build_book(language="ru", output_format="pdf")
     build_book(language="pl", output_format="pdf")
+    build_book(language="en", output_format="pdf")
 
-    assert [config.language for config in seen_configs] == ["ru", "pl"]
+    assert [config.language for config in seen_configs] == ["ru", "pl", "en"]
     assert seen_configs[0] is get_locale("ru")
     assert seen_configs[1] is get_locale("pl")
 

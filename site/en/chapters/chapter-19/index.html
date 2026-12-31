@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Chapter 19. Project: the "Snake" game with Turtle — Python from Scratch — Cartesian School</title>
+<meta content="From the first working prototype to a game model with game tick, pause, restart, score, and checkable rules — classic “Snake” on Turtle as an introduction to real-time game programming." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<style>
+  .chapter-hero {
+    background: radial-gradient(ellipse 900px 500px at 20% -20%, #2a1470 0%, var(--navy-900) 45%, var(--navy-950) 100%);
+    color: var(--color-text-inverse);
+    padding: var(--spacing-4xl) var(--spacing-2xl);
+  }
+  .chapter-hero-inner { max-width: 900px; margin: 0 auto; }
+  .chapter-num { display: flex; align-items: flex-start; gap: 8px; font-family: 'JetBrains Mono', monospace; color: var(--blue-300); font-size: 15px; margin-bottom: var(--spacing-sm); }
+  .chapter-num img { width: 22px; height: 22px; display: block; flex-shrink: 0; }
+  .chapter-hero h1 { color: white; font-size: 44px; max-width: 640px; }
+  .chapter-hero p { color: var(--gray-400); font-size: 18px; max-width: 560px; margin-top: var(--spacing-md); }
+  .chapter-meta { display: flex; gap: var(--spacing-xl); margin-top: var(--spacing-xl); font-size: 14px; color: var(--blue-300); flex-wrap: wrap; }
+  .section-list { max-width: 900px; margin: var(--spacing-2xl) auto; padding: 0 var(--spacing-2xl); }
+  .section-item { display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin-bottom: var(--spacing-sm); text-decoration: none; color: var(--color-text-primary); }
+  .section-item:hover { border-color: var(--color-brand-blue); }
+  .section-item > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .section-item .si-num { font-family: 'JetBrains Mono', monospace; color: var(--color-text-muted); font-size: 13px; margin-right: var(--spacing-md); }
+  .section-item .si-page { flex: none; margin-left: var(--spacing-md); font-family: 'JetBrains Mono', monospace; color: var(--color-text-muted); font-size: 13px; }
+  .chapter-intro { max-width: 900px; margin: var(--spacing-2xl) auto 0; padding: 0 var(--spacing-2xl); }
+  @media (max-width: 860px) { .chapter-hero h1 { font-size: 30px; } }
+</style>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-19/index.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-19/index.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-19/index.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-19/index.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-19/index.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Chapter 19. Project: the &quot;Snake&quot; game with Turtle — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="From the first working prototype to a game model with game tick, pause, restart, score, and checkable rules — classic “Snake” on Turtle as an introduction to real-time game programming." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-19/index.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Chapter 19. Project: the &quot;Snake&quot; game with Turtle — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="From the first working prototype to a game model with game tick, pause, restart, score, and checkable rules — classic “Snake” on Turtle as an introduction to real-time game programming." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Chapter 19. Project: the \"Snake\" game with Turtle — Python from Scratch — Cartesian School","description":"From the first working prototype to a game model with game tick, pause, restart, score, and checkable rules — classic “Snake” on Turtle as an introduction to real-time game programming.","url":"https://www.cartesianschool.org/en/chapters/chapter-19/index.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"chapter","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-19/index.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-19/index.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<nav class="mobile-nav-panel" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-19/index.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-19/index.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<div class="chapter-hero">
+<div class="chapter-hero-inner">
+<div class="chapter-num"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>CHAPTER 19 · PAGE 1244</div>
+<h1>Project: Snake game with Turtle</h1>
+<p>From the first working prototype to a game model with game tick, pause, restart, score, and checkable rules — classic “Snake” on Turtle as an introduction to real-time game programming.</p>
+<div class="chapter-meta"><span><svg aria-hidden="true" class="cs-icon cs-icon--timer"><use href="/assets/icons/cartesian/icons.svg#icon-timer"></use></svg> ~8 hours</span><span><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> Turtle + game loop</span><span><svg aria-hidden="true" class="cs-icon cs-icon--game"><use href="/assets/icons/cartesian/icons.svg#icon-game"></use></svg> Snake Pro</span><span><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 30 exercises</span></div>
+</div>
+</div>
+<div class="chapter-intro">
+</div>
+<div class="section-list">
+<a class="section-item" href="/en/chapters/chapter-19/19-01-igra-import.html"><span><span class="si-num">19.1</span>Game "Snake"</span><span class="si-page">1246</span></a><a class="section-item" href="/en/chapters/chapter-19/19-02-ekran-peremennye.html"><span><span class="si-num">19.2</span>We configure the Turtle screen</span><span class="si-page">1247</span></a><a class="section-item" href="/en/chapters/chapter-19/19-03-golova-yabloko.html"><span><span class="si-num">19.3</span>Drawing the head</span><span class="si-page">1248</span></a><a class="section-item" href="/en/chapters/chapter-19/19-04-klavishi-dvizhenie.html"><span><span class="si-num">19.4</span>Keys and heading</span><span class="si-page">1250</span></a><a class="section-item" href="/en/chapters/chapter-19/19-05-tablo-scheta.html"><span><span class="si-num">19.5</span>Launching the scoreboard</span><span class="si-page">1252</span></a><a class="section-item" href="/en/chapters/chapter-19/19-06-eda-telo.html"><span><span class="si-num">19.6</span>Our snake eats!</span><span class="si-page">1253</span></a><a class="section-item" href="/en/chapters/chapter-19/19-07-stolknoveniya.html"><span><span class="si-num">19.7</span>Collision detection</span><span class="si-page">1255</span></a><a class="section-item" href="/en/chapters/chapter-19/19-08-polnyj-kod-itogi.html"><span><span class="si-num">19.8</span>Full code of the first prototype</span><span class="si-page">1256</span></a><a class="section-item" href="/en/chapters/chapter-19/19-09-mir-kak-setka.html"><span><span class="si-num">19.9</span>Game world as a grid</span><span class="si-page">1259</span></a><a class="section-item" href="/en/chapters/chapter-19/19-10-koordinaty-kletki.html"><span><span class="si-num">19.10</span>Cell and pixel coordinates Turtle</span><span class="si-page">1260</span></a><a class="section-item" href="/en/chapters/chapter-19/19-11-napravlenie-kak-vektor.html"><span><span class="si-num">19.11</span>Direction as a vector</span><span class="si-page">1262</span></a><a class="section-item" href="/en/chapters/chapter-19/19-12-odin-igrovoj-tik.html"><span><span class="si-num">19.12</span>One game tick</span><span class="si-page">1264</span></a><a class="section-item" href="/en/chapters/chapter-19/19-13-nastoyaschij-cikl.html"><span><span class="si-num">19.13</span>Real game loop</span><span class="si-page">1265</span></a><a class="section-item" href="/en/chapters/chapter-19/19-14-vremya-skorost.html"><span><span class="si-num">19.14</span>Time, speed, and delay</span><span class="si-page">1267</span></a><a class="section-item" href="/en/chapters/chapter-19/19-15-sostoyanie-igry.html"><span><span class="si-num">19.15</span>Game state</span><span class="si-page">1268</span></a><a class="section-item" href="/en/chapters/chapter-19/19-16-model-snake.html"><span><span class="si-num">19.16</span>Head, body, and Snake model</span><span class="si-page">1270</span></a><a class="section-item" href="/en/chapters/chapter-19/19-17-pochemu-s-hvosta.html"><span><span class="si-num">19.17</span>Why the body moves starting from the tail</span><span class="si-page">1271</span></a><a class="section-item" href="/en/chapters/chapter-19/19-18-eda-svobodnaya-kletka.html"><span><span class="si-num">19.18</span>Food and free cell</span><span class="si-page">1273</span></a><a class="section-item" href="/en/chapters/chapter-19/19-19-stolknovenie-so-stenoj.html"><span><span class="si-num">19.19</span>Collision with a wall</span><span class="si-page">1276</span></a><a class="section-item" href="/en/chapters/chapter-19/19-20-stolknovenie-s-soboj.html"><span><span class="si-num">19.20</span>Self-collision</span><span class="si-page">1277</span></a><a class="section-item" href="/en/chapters/chapter-19/19-21-game-over.html"><span><span class="si-num">19.21</span>Game Over as a state</span><span class="si-page">1278</span></a><a class="section-item" href="/en/chapters/chapter-19/19-22-pauza.html"><span><span class="si-num">19.22</span>Pause / Resume</span><span class="si-page">1279</span></a><a class="section-item" href="/en/chapters/chapter-19/19-23-restart.html"><span><span class="si-num">19.23</span>Restart / New Game</span><span class="si-page">1282</span></a><a class="section-item" href="/en/chapters/chapter-19/19-24-skorost-slozhnost.html"><span><span class="si-num">19.24</span>Speed and growth of complexity</span><span class="si-page">1284</span></a><a class="section-item" href="/en/chapters/chapter-19/19-25-high-score.html"><span><span class="si-num">19.25</span>High Score</span><span class="si-page">1285</span></a><a class="section-item" href="/en/chapters/chapter-19/19-26-chistaya-logika.html"><span><span class="si-num">19.26</span>Pure game logic without Turtle</span><span class="si-page">1286</span></a><a class="section-item" href="/en/chapters/chapter-19/19-27-gamestate-dataclass.html"><span><span class="si-num">19.27</span>GameState with dataclass</span><span class="si-page">1288</span></a><a class="section-item" href="/en/chapters/chapter-19/19-28-snakeapp-arhitektura.html"><span><span class="si-num">19.28</span>SnakeApp: separates the model from visualization</span><span class="si-page">1290</span></a><a class="section-item" href="/en/chapters/chapter-19/19-29-render-model.html"><span><span class="si-num">19.29</span>Render: model → Turtle</span><span class="si-page">1291</span></a><a class="section-item" href="/en/chapters/chapter-19/19-30-testiruem-pravila.html"><span><span class="si-num">19.30</span>Testing the rules of the game</span><span class="si-page">1293</span></a><a class="section-item" href="/en/chapters/chapter-19/19-31-debug-labs.html"><span><span class="si-num">19.31</span>Debug Labs</span><span class="si-page">1294</span></a><a class="section-item" href="/en/chapters/chapter-19/19-32-snake-pro-itogi.html"><span><span class="si-num">19.32</span>Snake Pro — final game</span><span class="si-page">1312</span></a><a class="section-item" href="/en/chapters/chapter-19/19-33-itogi-glavy.html"><span><span class="si-num">19.33</span>Chapter summary</span><span class="si-page">1315</span></a>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

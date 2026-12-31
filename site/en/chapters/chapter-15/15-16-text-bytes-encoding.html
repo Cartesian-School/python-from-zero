@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Text, bytes, and the UTF-8 encoding — Python from Scratch — Cartesian School</title>
+<meta content='str and bytes — different types; encode/decode turn one into the other; why explicit encoding="utf-8" makes program behavior predictable, and what happens with mismatched encodings.' name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-15/15-16-text-bytes-encoding.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-15/15-16-text-bytes-encoding.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-15/15-16-text-bytes-encoding.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-15/15-16-text-bytes-encoding.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-15/15-16-text-bytes-encoding.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Text, bytes, and the UTF-8 encoding — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="str and bytes — different types; encode/decode turn one into the other; why explicit encoding=&quot;utf-8&quot; makes program behavior predictable, and what happens with mismatched encodings." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-15/15-16-text-bytes-encoding.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Text, bytes, and the UTF-8 encoding — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="str and bytes — different types; encode/decode turn one into the other; why explicit encoding=&quot;utf-8&quot; makes program behavior predictable, and what happens with mismatched encodings." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Text, bytes, and the UTF-8 encoding — Python from Scratch — Cartesian School","description":"str and bytes — different types; encode/decode turn one into the other; why explicit encoding=\"utf-8\" makes program behavior predictable, and what happens with mismatched encodings.","url":"https://www.cartesianschool.org/en/chapters/chapter-15/15-16-text-bytes-encoding.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-15/15-16-text-bytes-encoding.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-15/15-16-text-bytes-encoding.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 15 · Files</div><ul class="toc-list"><li><a href="/en/chapters/chapter-15/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-15/15-01-zachem-fajly.html">Why do we need files? Opening and reading</a></li><li><a href="/en/chapters/chapter-15/15-02-stroka-za-strokoj.html">Line by line</a></li><li><a href="/en/chapters/chapter-15/15-03-sozdanie-fajlov.html">Creating new files</a></li><li><a href="/en/chapters/chapter-15/15-04-mini-proekt-itogi.html">Mini-project: notes diary</a></li><li><a href="/en/chapters/chapter-15/15-05-fajl-i-papka.html">File, folder, and file system</a></li><li><a href="/en/chapters/chapter-15/15-06-puti-absolyutnye-i-otnositelnye.html">Paths: absolute and relative</a></li><li><a href="/en/chapters/chapter-15/15-07-tekushaya-rabochaya-directoriya.html">Current working directory (CWD)</a></li><li><a href="/en/chapters/chapter-15/15-08-pochemu-pathlib.html">pathlib.Path: paths as objects</a></li><li><a href="/en/chapters/chapter-15/15-09-razbiraem-put.html">Parsing the path: name, stem, suffix, parent</a></li><li><a href="/en/chapters/chapter-15/15-10-praktika-puti-i-cwd.html">Practice: paths and the CWD</a></li><li><a href="/en/chapters/chapter-15/15-11-file-object.html">open() returns a file object</a></li><li><a href="/en/chapters/chapter-15/15-12-zhiznenny-cikl-i-with.html">File lifecycle and with</a></li><li><a href="/en/chapters/chapter-15/15-13-kursor-fajla.html">File cursor: tell() and seek()</a></li><li><a href="/en/chapters/chapter-15/15-14-chitaem-fajly.html">Reading files: read(), readline(), readlines()</a></li><li><a href="/en/chapters/chapter-15/15-15-pishem-i-rezhimy.html">Writing to files: write() and r/w/a/x modes</a></li><li><a class="active" href="/en/chapters/chapter-15/15-16-text-bytes-encoding.html">Text, bytes and UTF-8 encoding</a></li><li><a href="/en/chapters/chapter-15/15-17-binarnye-fajly-i-perevody-strok.html">Binary files and line breaks</a></li><li><a href="/en/chapters/chapter-15/15-18-pathlib-udobnye-metody.html">pathlib: read_text, write_text, read_bytes, write_bytes</a></li><li><a href="/en/chapters/chapter-15/15-19-papki-exists-mkdir.html">Folders: exists(), is_file(), mkdir()</a></li><li><a href="/en/chapters/chapter-15/15-20-poisk-fajlov-glob.html">File search: iterdir() and glob()</a></li><li><a href="/en/chapters/chapter-15/15-21-pereimenovanie-kopirovanie-udalenie.html">Renaming, copying, deletion</a></li><li><a href="/en/chapters/chapter-15/15-22-oshibki-fajlovoj-sistemy.html">File system errors</a></li><li><a href="/en/chapters/chapter-15/15-23-bolshie-fajly-i-potoki.html">Large files and streaming processing</a></li><li><a href="/en/chapters/chapter-15/15-24-kak-vybrat-format.html">How to choose a data storage format</a></li><li><a href="/en/chapters/chapter-15/15-25-json-serializatsiya.html">JSON: saving data structures</a></li><li><a href="/en/chapters/chapter-15/15-26-mini-proekt-save-player.html">Mini-project: saving Player</a></li><li><a href="/en/chapters/chapter-15/15-27-csv-tablitsy.html">CSV: table in text form</a></li><li><a href="/en/chapters/chapter-15/15-28-bezopasnaya-rabota-s-fajlami.html">Safe file handling</a></li><li><a href="/en/chapters/chapter-15/15-29-mini-proekt-rekordy-i-nastrojki.html">Mini-project: scoreboard</a></li><li><a href="/en/chapters/chapter-15/15-30-brauzer-vs-lokalny-disk.html">Browser and local disk: two file systems</a></li><li><a href="/en/chapters/chapter-15/15-31-itogi-glavy.html">Chapter summary: file-handling toolkit</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/15-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-01: Practice</a></li><li><a href="/en/practice/15-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-02: Practice</a></li><li><a href="/en/practice/15-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-03: Practice</a></li><li><a href="/en/practice/15-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-04: Practice</a></li><li><a href="/en/practice/15-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-05: Practice</a></li><li><a href="/en/practice/15-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-06: Practice</a></li><li><a href="/en/practice/15-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-07: Practice</a></li><li><a href="/en/practice/15-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-08: Practice</a></li><li><a href="/en/practice/15-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-09: Practice</a></li><li><a href="/en/practice/15-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-10: Practice</a></li><li><a href="/en/practice/15-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-11: Practice</a></li><li><a href="/en/practice/15-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-12: Practice</a></li><li><a href="/en/practice/15-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-13: Practice</a></li><li><a href="/en/practice/15-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-14: Practice</a></li><li><a href="/en/practice/15-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-15: Practice</a></li><li><a href="/en/practice/15-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-16: Practice</a></li><li><a href="/en/practice/15-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-17: Practice</a></li><li><a href="/en/practice/15-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-18: Practice</a></li><li><a href="/en/practice/15-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-19: Practice</a></li><li><a href="/en/practice/15-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-20: Practice</a></li><li><a href="/en/practice/15-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-21: Practice</a></li><li><a href="/en/practice/15-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-22: Practice</a></li><li><a href="/en/practice/15-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-23: Practice</a></li><li><a href="/en/practice/15-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-24: Practice</a></li><li><a href="/en/practice/15-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-25: Practice</a></li><li><a href="/en/practice/15-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-26: Practice</a></li><li><a href="/en/practice/15-27/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-27: Practice</a></li><li><a href="/en/practice/15-28/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-28: Practice</a></li><li><a href="/en/practice/15-29/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-29: Practice</a></li><li><a href="/en/practice/15-30/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-30: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-15/15-16-text-bytes-encoding.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-15/15-16-text-bytes-encoding.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-15/index.html">Chapter 15</a> / Text, bytes, UTF-8</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 15 · Python and files</div>
+<h1>Text, bytes and UTF-8 encoding</h1>
+<p class="lede">Files store bytes. How bytes turn into text is encoding, and it is not universal by default.</p>
+<h2>Text and bytes are different types</h2>
+<div class="code-block">
+<div class="code-label"><span>str_vs_bytes.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(<span class="tok-kw">type</span>(<span class="tok-str">"Python"</span>))     <span class="tok-com"># &lt;class 'str'&gt;</span>
+<span class="tok-fn">print</span>(<span class="tok-kw">type</span>(<span class="tok-str">b"Python"</span>))   <span class="tok-com"># &lt;class 'bytes'&gt;</span></code></pre>
+</div>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">bytes — not "string without Unicode"</div>
+<div class="callout-body"><code class="inline">bytes</code> — this is a sequence of integers from 0 to 255 (binary data), not a truncated version of a string. Text string (<code class="inline">str</code>) and binary data (<code class="inline">bytes</code>) — two different types with different purposes.</div>
+</div>
+</div>
+<h2>Encoding and decoding</h2>
+<p>To write text to a file, its string representation is converted into bytes — this is  
+    called <strong>by encoding (encode)</strong>. When reading, the opposite occurs —
+    <strong>decoding (decode)</strong>:</p>
+<div class="code-block">
+<div class="code-label"><span>encode_decode.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>text = <span class="tok-str">"Hello"</span>
+b = text.encode(<span class="tok-str">"utf-8"</span>)
+<span class="tok-fn">print</span>(b)              <span class="tok-com"># b'\\xd0\\x9f\\xd1\\x80\\xd0\\xb8\\xd0\\xb2\\xd0\\xb5\\xd1\\x82'</span>
+<span class="tok-fn">print</span>(<span class="tok-fn">len</span>(text))      <span class="tok-com"># 6  — six characters</span>
+<span class="tok-fn">print</span>(<span class="tok-fn">len</span>(b))         <span class="tok-com"># 12 — twelve bytes!</span>
+
+obratno = b.decode(<span class="tok-str">"utf-8"</span>)
+<span class="tok-fn">print</span>(obratno)        <span class="tok-com"># Hello</span></code></pre>
+</div>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><div style="display:flex;flex-direction:column;align-items:center"><div data-diagram-node="pipeline" style="min-width:220px;max-width:340px;padding:14px 20px;border-radius:4px;background:#EDE9FE;border:2px solid #5B24F9;text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:#5B24F9">str: "Hello"</div><div style="margin-top:8px;display:flex;flex-direction:column;gap:3px"><div style="font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#6B6B7D;text-align:center">6 characters</div></div></div><div style="display:flex;flex-direction:column;align-items:center;margin:2px 0"><div style="font-size:12px;font-family:Inter,sans-serif;color:#6B6B7D;margin:2px 0">encode("utf-8")</div><span style="font-size:20px;color:#B9A0FC">↓</span></div><div data-diagram-node="pipeline" style="min-width:220px;max-width:340px;padding:14px 20px;border-radius:4px;background:#FEF3C7;border:2px solid #B45309;text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:#B45309">bytes</div><div style="margin-top:8px;display:flex;flex-direction:column;gap:3px"><div style="font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#92603A;text-align:center">12 bytes</div></div></div><div style="display:flex;flex-direction:column;align-items:center;margin:2px 0"><div style="font-size:12px;font-family:Inter,sans-serif;color:#6B6B7D;margin:2px 0">decode("utf-8")</div><span style="font-size:20px;color:#B9A0FC">↓</span></div><div data-diagram-node="pipeline" style="min-width:220px;max-width:340px;padding:14px 20px;border-radius:4px;background:#EDE9FE;border:2px solid #5B24F9;text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:#5B24F9">str: "Hello"</div><div style="margin-top:8px;display:flex;flex-direction:column;gap:3px"><div style="font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#6B6B7D;text-align:center">6 characters</div></div></div></div><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:12px">Cyrillic in UTF-8 takes more bytes than characters — a genuinely run example.</figcaption></figure>
+<div class="callout callout-warning">
+<div>
+<div class="callout-title">Unicode ≠ UTF-8</div>
+<div class="callout-body">Unicode is a system that maps symbols to numerical codes (which symbol means which number). UTF-8 is just one way to record these numbers as bytes; there are other encodings. In this course, we always explicitly choose UTF-8 as the standard for text files — but this is a choice, not the only possible option.</div>
+</div>
+</div>
+<p>When the text format is known in advance as UTF-8 (and in this course it almost always is),
+    explicit specification <code class="inline">encoding="utf-8"</code> does the program's behavior
+    predictable and transferable — instead of relying on the default encoding, 
+    which is determined by the platform and execution environment settings.</p>
+<h2>Why encoding is important</h2>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 7: File opened without specifying encoding</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>bez_encoding.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">with</span> <span class="tok-fn">open</span>(<span class="tok-str">"hello.txt"</span>, <span class="tok-str">"w"</span>) <span class="tok-kw">as</span> f:   <span class="tok-com"># without encoding!</span>
+    f.write(<span class="tok-str">"Hello!"</span>)</code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Работает по-разному на разных компьютерах и системах —
+# кодировка по умолчанию НЕ гарантированно UTF-8 везде.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>Without explicit <code class="inline">encoding="utf-8"</code> Python uses a default encoding that depends on the platform and environment settings — UTF-8 is not guaranteed. A file written on one computer may be incorrectly read on another if their default encodings differ.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>s_encoding.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">with</span> <span class="tok-fn">open</span>(<span class="tok-str">"hello.txt"</span>, <span class="tok-str">"w"</span>, encoding=<span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:
+    f.write(<span class="tok-str">"Hello!"</span>)   <span class="tok-com"># encoding is explicitly specified and always predictable</span></code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 8: UnicodeDecodeError: incorrect encoding when reading</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>nevernaya_kodirovka.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>data = <span class="tok-str">"Hello"</span>.encode(<span class="tok-str">"utf-8"</span>)
+<span class="tok-kw">with</span> <span class="tok-fn">open</span>(<span class="tok-str">"message.bin"</span>, <span class="tok-str">"wb"</span>) <span class="tok-kw">as</span> f:
+    f.write(data)
+
+<span class="tok-com"># read as text in DIFFERENT encoding</span>
+<span class="tok-kw">with</span> <span class="tok-fn">open</span>(<span class="tok-str">"message.bin"</span>, <span class="tok-str">"r"</span>, encoding=<span class="tok-str">"ascii"</span>) <span class="tok-kw">as</span> f:
+    <span class="tok-fn">print</span>(f.read())</code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code>Traceback (most recent call last):
+UnicodeDecodeError: 'ascii' codec can't decode byte 0xd0 in position 0: ordinal not in range(128)</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>The bytes were encoded in UTF-8, but read as if in ASCII — the encodings didn’t match, and Python could not turn these bytes back into correct characters. The solution is to read the file in the same encoding in which it was written.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>pravilnaya_kodirovka.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">with</span> <span class="tok-fn">open</span>(<span class="tok-str">"message.bin"</span>, <span class="tok-str">"r"</span>, encoding=<span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> f:
+    <span class="tok-fn">print</span>(f.read())   <span class="tok-com"># Hello</span></code></pre>
+</div>
+</div>
+</div>
+<h2 id="errors"><svg aria-hidden="true" class="cs-icon cs-icon--experiment"><use href="/assets/icons/cartesian/icons.svg#icon-experiment"></use></svg> Slightly deeper: parameter errors=</h2>
+<p>At <code class="inline">open()</code> there is a parameter <code class="inline">errors</code>
+    (<code class="inline">"strict"</code> by default, also <code class="inline">"replace"</code>,
+    <code class="inline">"ignore"</code>) for cases of encoding mismatch.</p>
+<div class="callout callout-warning">
+<div>
+<div class="callout-title">errors="ignore" is not a universal solution</div>
+<div class="callout-body"><code class="inline">errors="ignore"</code> silently discards unrecognized bytes — this can unknowingly lose some data. Do not use it as a way to "just remove an error" without understanding what exactly is lost.</div>
+</div>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: text, bytes and UTF-8</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="15-16"></div>
+</div>
+<a class="nc-btn" href="/en/practice/15-16/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["15-16"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="15-16"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-15/15-15-pishem-i-rezhimy.html"><div class="dir">← Back</div><div class="lbl">Writing to files: write() and r/w/a/x modes</div></a><a class="next" href="/en/chapters/chapter-15/15-17-binarnye-fajly-i-perevody-strok.html"><div class="dir">Next →</div><div class="lbl">Binary files and line breaks</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Creating and running programs on Python — Python from Scratch — Cartesian School</title>
+<meta content="What a .py program file is, a simple execution model (source → bytecode → VM), and how to create and run the first program in VS Code and PyCharm." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-03/03-01-sozdanie-i-zapusk-programm.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-03/03-01-sozdanie-i-zapusk-programm.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-03/03-01-sozdanie-i-zapusk-programm.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-03/03-01-sozdanie-i-zapusk-programm.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-03/03-01-sozdanie-i-zapusk-programm.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Creating and running programs on Python — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="What a .py program file is, a simple execution model (source → bytecode → VM), and how to create and run the first program in VS Code and PyCharm." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-03/03-01-sozdanie-i-zapusk-programm.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Creating and running programs on Python — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="What a .py program file is, a simple execution model (source → bytecode → VM), and how to create and run the first program in VS Code and PyCharm." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Creating and running programs on Python — Python from Scratch — Cartesian School","description":"What a .py program file is, a simple execution model (source → bytecode → VM), and how to create and run the first program in VS Code and PyCharm.","url":"https://www.cartesianschool.org/en/chapters/chapter-03/03-01-sozdanie-i-zapusk-programm.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-03/03-01-sozdanie-i-zapusk-programm.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-03/03-01-sozdanie-i-zapusk-programm.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 3 · First program</div><ul class="toc-list"><li><a href="/en/chapters/chapter-03/index.html">Let's get started</a></li><li><a class="active" href="/en/chapters/chapter-03/03-01-sozdanie-i-zapusk-programm.html">Creating and running programs</a></li><li><a href="/en/chapters/chapter-03/03-06-terminal-shell-i-python-repl.html">Terminal, shell and Python REPL</a></li><li><a href="/en/chapters/chapter-03/03-07-semejstvo-obolochek.html">Family of command shells</a></li><li><a href="/en/chapters/chapter-03/03-08-pysh.html">PySH: Python-first shell</a></li><li><a href="/en/chapters/chapter-03/03-02-interaktivny-rezhim.html">Interactive mode (Python REPL)</a></li><li><a href="/en/chapters/chapter-03/03-09-repl-kak-instrument.html">REPL as a research tool</a></li><li><a href="/en/chapters/chapter-03/03-03-vyvod-dannyh.html">Displaying data using Python</a></li><li><a href="/en/chapters/chapter-03/03-10-input-i-dialog.html">input(): first dialogue</a></li><li><a href="/en/chapters/chapter-03/03-11-imena-i-znacheniya.html">Names and values</a></li><li><a href="/en/chapters/chapter-03/03-12-kommentarii-i-stil.html">Comments and readable code</a></li><li><a href="/en/chapters/chapter-03/03-04-idle.html">IDLE Script mode</a></li><li><a href="/en/chapters/chapter-03/03-05-praktika-itogi.html">Practice: output your name</a></li><li><a href="/en/chapters/chapter-03/03-13-oshibki-i-traceback.html">Errors, traceback and how to read them</a></li><li><a href="/en/chapters/chapter-03/03-14-debug-laboratorii.html">Debugging labs</a></li><li><a href="/en/chapters/chapter-03/03-15-otladchik-v-ide.html">First debugger in IDE</a></li><li><a href="/en/chapters/chapter-03/03-16-notebook-i-kernel.html">Notebook and kernel</a></li><li><a href="/en/chapters/chapter-03/03-17-mini-proekt-i-itogi.html">Mini-project and chapter summary</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/03-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-01: Practice</a></li><li><a href="/en/practice/03-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-02: Practice</a></li><li><a href="/en/practice/03-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-03: Practice</a></li><li><a href="/en/practice/03-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-04: Practice</a></li><li><a href="/en/practice/03-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-05: Practice</a></li><li><a href="/en/practice/03-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-06: Practice</a></li><li><a href="/en/practice/03-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-07: Practice</a></li><li><a href="/en/practice/03-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-08: Practice</a></li><li><a href="/en/practice/03-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-09: Practice</a></li><li><a href="/en/practice/03-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-10: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-03/03-01-sozdanie-i-zapusk-programm.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-03/03-01-sozdanie-i-zapusk-programm.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-03/index.html">Chapter 3</a> / Creating and running programs</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 3 · Your first program on Python</div>
+<h1>Creating and running programs on Python</h1>
+<p class="lede">A Python program starts with a normal text file. Let's analyze what this actually means — and how to create such a file and run it.</p>
+<p>A Python program is <strong>a plain text file</strong>. Nothing magical: the same bytes as in any <code class="inline">.txt</code>file, only Python is able to read them and turn them into actions.</p>
+<h2 id="chto-takoe-fajl">What a .py program file is</h2>
+<p>The program file has several parts that should be distinguished:</p>
+<ul>
+<li><strong>Source code</strong> (source code) — the program text itself, written by  
+        the person;</li>
+<li><strong>File name</strong> — for example, <code class="inline">hello.py</code>; extension <code class="inline">.py</code> — agreement by which editors and Python itself recognize a file with code in Python;</li>
+<li><strong>Project folder</strong> — disk location where the file is (and possibly other files of the same project);</li>
+<li><strong>Encoding</strong> — the way text is stored as bytes. Python by default reads the source code in <strong>UTF-8</strong> — a universal encoding that
+        supports almost any alphabet, including Cyrillic. That is why you can freely write Russian strings and comments in Python source code — no special
+        settings are needed.</li>
+</ul>
+<div class="callout callout-info">
+<div class="cs-icon-emblem cs-icon-emblem--idea"><svg aria-hidden="true" class="cs-icon cs-icon--idea"><use href="/assets/icons/cartesian/icons.svg#icon-idea"></use></svg></div>
+<div>
+<div class="callout-title">A file is not a program that "already works".</div>
+<div class="callout-body">While the file just sits on disk, nothing happens — it's just text. The program starts working only at the moment it is RUN — handed to the Python interpreter to execute. The difference between "file exists" and "file is running" is the same difference as between a recipe on paper and actually cooking a dish.</div>
+</div>
+</div>
+<h2 id="tekushaya-papka">Current folder and file path</h2>
+<p>To run a file, the shell (section 3.2) needs to know where it is. If you are
+    <em>in the same folder</em>, like the file, its name is sufficient. If not — a path is needed: full (from the root of the disk) or relative (from the current folder). We covered the path and the current folder in more detail in chapter 2.</p>
+<h2 id="model-vypolneniya">Simple model: how Python runs a program</h2>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><svg aria-label="Level 1: from file to result" data-diagram="process-flow" role="img" style="width:100%;height:auto;max-width:664px;" viewbox="0 0 664 152" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-12-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><rect fill="#EDE9FE" height="112" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="92.0" y="32">hello.py</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="92.0" y="78">text file on</tspan><tspan x="92.0" y="92">on disk</tspan></text><line marker-end="url(#en-svg-12-arrow)" stroke="#5B24F9" stroke-width="2" x1="190" x2="234" y1="66.0" y2="66.0"></line><rect fill="#EDE9FE" height="112" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="240" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="332.0" y="32">Python</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="332.0" y="78">the interpreter reads</tspan><tspan x="332.0" y="92">file</tspan></text><line marker-end="url(#en-svg-12-arrow)" stroke="#5B24F9" stroke-width="2" x1="430" x2="474" y1="66.0" y2="66.0"></line><rect fill="#EDE9FE" height="112" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="480" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="572.0" y="32">Program</tspan><tspan x="572.0" y="50">works</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="572.0" y="78">result on the screen</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">Level 1: from file to result</figcaption></figure>
+<p>Inside "how Python works" there's another level worth knowing at least in outline:</p>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><svg aria-label="Level 2: what CPython does inside — compiles and then runs" data-diagram="process-flow" role="img" style="width:100%;height:auto;max-width:664px;" viewbox="0 0 664 134" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-13-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><rect fill="#EDE9FE" height="94" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="92.0" y="32">Source code</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="92.0" y="60">.py file, an ordinary one</tspan><tspan x="92.0" y="74">text</tspan></text><line marker-end="url(#en-svg-13-arrow)" stroke="#5B24F9" stroke-width="2" x1="190" x2="234" y1="57.0" y2="57.0"></line><rect fill="#EDE9FE" height="94" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="240" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="332.0" y="32">Bytecode</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="332.0" y="60">compact instructions</tspan><tspan x="332.0" y="74">CPython</tspan></text><line marker-end="url(#en-svg-13-arrow)" stroke="#5B24F9" stroke-width="2" x1="430" x2="474" y1="57.0" y2="57.0"></line><rect fill="#EDE9FE" height="94" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="480" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="572.0" y="32">Python VM</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="572.0" y="60">executes bytecode</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">Level 2: what CPython does inside — compiles and then runs</figcaption></figure>
+<div class="callout callout-tip">
+<div class="cs-icon-emblem cs-icon-emblem--experiment"><svg aria-hidden="true" class="cs-icon cs-icon--experiment"><use href="/assets/icons/cartesian/icons.svg#icon-experiment"></use></svg></div>
+<div>
+<div class="callout-title">What actually happens</div>
+<div class="callout-body">CPython (implementation Python that we use) first translates your source code into an intermediate, more compact format — <strong>bytecode</strong> — and then executes it on its own virtual machine. This does not mean that Python "never compiles" — on the contrary: compilation to bytecode happens almost always, just unnoticed by you, in a fraction of a second before execution.</div>
+</div>
+</div>
+<div class="callout callout-info">
+<div class="cs-icon-emblem cs-icon-emblem--note"><svg aria-hidden="true" class="cs-icon cs-icon--note"><use href="/assets/icons/cartesian/icons.svg#icon-note"></use></svg></div>
+<div>
+<div class="callout-title">And what about __pycache__?</div>
+<div class="callout-body">When you later start <em>import</em> your files as modules into other files (the chapters on functions and modules), you will notice a folder <code class="inline">__pycache__</code> — there Python saves already compiled bytecode so as not to recalculate it every time it runs. For a file that you just run directly (like <code class="inline">hello.py</code> below), this folder is usually not created — don't be surprised if you don't see it yet.</div>
+</div>
+</div>
+<h2 id="vasha-pervaya-programma">Your first program</h2>
+<div class="code-block">
+<div class="code-label"><span>hello.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(<span class="tok-str">"Hi, Python!"</span>)</code></pre>
+</div>
+<p>Let's break down the launch command into parts:</p>
+<div class="code-block">
+<div class="code-label"><span>Terminal</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>python hello.py</code></pre>
+</div>
+<ul>
+<li><code class="inline">python</code> — executable file of the interpreter (we installed it in chapter 2);</li>
+<li><code class="inline">hello.py</code> — an argument: exactly which file to run.</li>
+</ul>
+<p>After running you should see:</p>
+<div class="code-block">
+<div class="code-label"><span>program output</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>Привет, Python!</code></pre>
+</div>
+<h2 id="vscode">Creating and running in VS Code</h2>
+<ol>
+<li>Open the project folder through <strong>File → Open Folder</strong> (we set up VS
+        Code in chapter 2 — the interpreter should already be selected for this folder).</li>
+<li>Create a new file <code class="inline">hello.py</code>.</li>
+<li>Type the code and click the triangle ▷ "Run Python File" in the top right corner — or open the built-in terminal (<code class="inline">Ctrl+`</code>) and type
+        <code class="inline">python hello.py</code>.</li>
+</ol>
+<h2 id="pycharm">Creation and launch in PyCharm</h2>
+<ol>
+<li>Open or create a project with the selected interpreter Python (chapter 2).</li>
+<li>Right-click the project folder in the left panel → <strong>New → Python
+        File</strong>, name it <code class="inline">hello</code>.</li>
+<li>Type the code and run through <strong>Run → Run 'hello'</strong> in the top menu, or
+        right-click in the editor and select <strong>Run</strong>.</li>
+</ol>
+<div class="callout callout-warning">
+<div class="cs-icon-emblem cs-icon-emblem--warning"><svg aria-hidden="true" class="cs-icon cs-icon--warning"><use href="/assets/icons/cartesian/icons.svg#icon-warning"></use></svg></div>
+<div>
+<div class="callout-title">About the green triangle next to if __name__</div>
+<div class="callout-body">In some other tutorials they ask to look for a green triangle ▷ exactly next to the line <code class="inline">if __name__ == "__main__":</code> — but for such a simple program as <code class="inline">hello.py</code>, this construction is not needed at all. For now, run the file through <strong>Run</strong> in the top menu or right-click — that is enough. What it means <code class="inline">if __name__ == "__main__":</code>, we will cover later, when it comes up in order properly.</div>
+</div>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: create and run your first program</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="03-01"></div>
+</div>
+<a class="nc-btn" href="/en/practice/03-01/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["03-01"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="03-01"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-03/index.html"><div class="dir">← Back</div><div class="lbl">Let's get started</div></a><a class="next" href="/en/chapters/chapter-03/03-06-terminal-shell-i-python-repl.html"><div class="dir">Next →</div><div class="lbl">Terminal, shell and Python REPL</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Basics of web application security — Python from Scratch — Cartesian School</title>
+<meta content="SQL-injection, XSS, CSRF, storing passwords and secrets — basic security principles at a level sufficient for the first application." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-22/22-32-bezopasnost.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-22/22-32-bezopasnost.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-22/22-32-bezopasnost.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-22/22-32-bezopasnost.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-22/22-32-bezopasnost.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Basics of web application security — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="SQL-injection, XSS, CSRF, storing passwords and secrets — basic security principles at a level sufficient for the first application." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-22/22-32-bezopasnost.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Basics of web application security — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="SQL-injection, XSS, CSRF, storing passwords and secrets — basic security principles at a level sufficient for the first application." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Basics of web application security — Python from Scratch — Cartesian School","description":"SQL-injection, XSS, CSRF, storing passwords and secrets — basic security principles at a level sufficient for the first application.","url":"https://www.cartesianschool.org/en/chapters/chapter-22/22-32-bezopasnost.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-22/22-32-bezopasnost.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-22/22-32-bezopasnost.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 22 · Web development</div><ul class="toc-list"><li><a href="/en/chapters/chapter-22/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-22/22-01-python-i-veb.html">Basics of web development: client, server and Python</a></li><li><a href="/en/chapters/chapter-22/22-02-html.html">HTML: structure of a web page</a></li><li><a href="/en/chapters/chapter-22/22-03-css.html">CSS: styling and layout of web page elements</a></li><li><a href="/en/chapters/chapter-22/22-04-javascript.html">JavaScript: programming in the browser</a></li><li><a href="/en/chapters/chapter-22/22-05-flask.html">First Flask web application</a></li><li><a href="/en/chapters/chapter-22/22-06-itogi.html">Results of the first web project</a></li><li><a href="/en/chapters/chapter-22/22-07-put-zaprosa.html">How a browser gets a web page</a></li><li><a href="/en/chapters/chapter-22/22-08-url-anatomiya.html">URL: domain, path, parameters, and fragment</a></li><li><a href="/en/chapters/chapter-22/22-09-http.html">HTTP: requests, responses, methods, and status codes</a></li><li><a href="/en/chapters/chapter-22/22-10-https.html">HTTPS: protecting the connection to a site</a></li><li><a href="/en/chapters/chapter-22/22-11-flask-marshrutizaciya.html">Routing in Flask: URL and handler functions</a></li><li><a href="/en/chapters/chapter-22/22-12-jinja-shablony.html">Jinja: templates HTML with data</a></li><li><a href="/en/chapters/chapter-22/22-13-formy.html">HTML-forms and sending data to the server</a></li><li><a href="/en/chapters/chapter-22/22-14-staticheskie-fajly.html">Static files: CSS, images, and JavaScript</a></li><li><a href="/en/chapters/chapter-22/22-15-json.html">JSON: data exchange format</a></li><li><a href="/en/chapters/chapter-22/22-16-api.html">HTTP API: data exchange between programs</a></li><li><a href="/en/chapters/chapter-22/22-17-veb-frejmvorki.html">Python web frameworks: Flask, Django, FastAPI and others</a></li><li><a href="/en/chapters/chapter-22/22-18-flask-django-fastapi.html">Comparison of Flask, Django and FastAPI</a></li><li><a href="/en/chapters/chapter-22/22-19-wsgi-asgi.html">WSGI and ASGI: the connection of the web application with the server</a></li><li><a href="/en/chapters/chapter-22/22-20-zachem-baza-dannyh.html">Why a web application needs a database</a></li><li><a href="/en/chapters/chapter-22/22-21-relyacionnaya-baza.html">Relational databases: tables, keys, and relationships</a></li><li><a href="/en/chapters/chapter-22/22-22-sql.html">SQL: we create, read, and modify data</a></li><li><a href="/en/chapters/chapter-22/22-23-sqlite.html">SQLite: embedded relational DBMS</a></li><li><a href="/en/chapters/chapter-22/22-24-postgresql-mysql-sqlite.html">PostgreSQL, MySQL/MariaDB, and SQLite: main differences</a></li><li><a href="/en/chapters/chapter-22/22-25-nosql.html">NoSQL: main types of non-relational databases</a></li><li><a href="/en/chapters/chapter-22/22-26-orm.html">ORM: working with the database through Python objects</a></li><li><a href="/en/chapters/chapter-22/22-27-migracii-shemy.html">Database schema migrations</a></li><li><a href="/en/chapters/chapter-22/22-28-perenos-dannyh.html">Data transfer between databases</a></li><li><a href="/en/chapters/chapter-22/22-29-flask-sqlite.html">Flask and SQLite: save data in the database</a></li><li><a href="/en/chapters/chapter-22/22-30-cookies-session.html">Cookies and sessions: state between HTTP requests</a></li><li><a href="/en/chapters/chapter-22/22-31-validaciya-oshibki.html">Input data checking and error handling</a></li><li><a class="active" href="/en/chapters/chapter-22/22-32-bezopasnost.html">Basics of web application security</a></li><li><a href="/en/chapters/chapter-22/22-33-testiruem-flask.html">Automated testing of Flask applications</a></li><li><a href="/en/chapters/chapter-22/22-34-razvyortyvanie.html">Deploying a Flask application</a></li><li><a href="/en/chapters/chapter-22/22-35-itogovyj-proekt.html">Final project: list tasks on Flask and SQLite</a></li><li><a href="/en/chapters/chapter-22/22-36-chto-dalshe.html">Further study of web development on Python</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/22-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-02: Practice</a></li><li><a href="/en/practice/22-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-05: Practice</a></li><li><a href="/en/practice/22-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-08: Practice</a></li><li><a href="/en/practice/22-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-09: Practice</a></li><li><a href="/en/practice/22-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-11: Practice</a></li><li><a href="/en/practice/22-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-12: Practice</a></li><li><a href="/en/practice/22-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-13: Practice</a></li><li><a href="/en/practice/22-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-15: Practice</a></li><li><a href="/en/practice/22-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-16: Practice</a></li><li><a href="/en/practice/22-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-18: Practice</a></li><li><a href="/en/practice/22-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-19: Practice</a></li><li><a href="/en/practice/22-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-22: Practice</a></li><li><a href="/en/practice/22-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-23: Practice</a></li><li><a href="/en/practice/22-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-26: Practice</a></li><li><a href="/en/practice/22-27/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-27: Practice</a></li><li><a href="/en/practice/22-28/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-28: Practice</a></li><li><a href="/en/practice/22-29/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-29: Practice</a></li><li><a href="/en/practice/22-30/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-30: Practice</a></li><li><a href="/en/practice/22-31/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-31: Practice</a></li><li><a href="/en/practice/22-32/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-32: Practice</a></li><li><a href="/en/practice/22-33/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-33: Practice</a></li><li><a href="/en/practice/22-35/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-35: Practice</a></li></ul><div class="sidebar-title">Source code</div><ul class="toc-list"><li><a href="../../../projects/flask/todo-app/app.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> projects/flask/todo-app/</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-22/22-32-bezopasnost.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-22/22-32-bezopasnost.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-22/index.html">Chapter 22</a> / Basics of security</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 22 · Web development with Python</div>
+<h1>Basics of web application security</h1>
+<p class="lede">Several common mistakes and principles to know even in a small project.</p>
+<p>Web security is a big topic; this section covers only the most common mistakes and the principles you need to know even in a small project. In-depth study is left to a future specialized course (section 22.36).</p>
+<h2>SQL injection</h2>
+<p>If you build an SQL query by concatenating strings with user input, part of the entered text may be treated as part of the query itself, not as data:</p>
+<div class="code-block">
+<div class="code-label"><span>opasno.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-com"># THIS SHOULD NOT BE DONE</span>
+db.execute(<span class="tok-str">f"</span><span class="tok-str">SELECT * FROM tasks WHERE title = '{</span>{<span class="tok-str">user_input}</span>}<span class="tok-str">'</span><span class="tok-str">"</span>)</code></pre>
+</div>
+<div class="code-block">
+<div class="code-label"><span>bezopasno.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>db.execute(<span class="tok-str">"SELECT * FROM tasks WHERE title = ?"</span>, (user_input,))</code></pre>
+</div>
+<div class="callout callout-warning">
+<div>
+<div class="callout-title">The execute() restriction doesn't make f-strings safe</div>
+<div class="callout-body">Method <code class="inline">sqlite3.execute()</code> in Python does not allow multiple SQL statements in one call: a composite attack like <code class="inline">x'; DROP TABLE tasks; --</code> will end with an error <code class="inline">ProgrammingError</code>. This is a limitation of a specific Python driver, not a universal protection SQL. It does not protect against single-instruction injections: input <code class="inline">' OR '1'='1</code> changes the condition <code class="inline">WHERE</code> and returns all strings. Never insert untrusted input into SQL text — pass it only as a parameter.</div>
+</div>
+</div>
+<p>Section 22.22 already showed this technique — <strong>parameterized query</strong>,
+    where the value is passed separately from the text SQL and never mixed with it. Module
+    <code class="inline">sqlite3</code> itself ensures that the value remains as data,
+    whatever is in it — even a fragment resembling SQL.</p>
+<h2>XSS — cross-site scripting</h2>
+<p>If outside text ends up in an HTML page without processing, it may contain
+    executable code that will run in another user's browser, for example,
+    <code class="inline">&lt;script&gt;...&lt;/script&gt;</code> in the task name. Section
+    22.12 has already shown protection: in an autoescaped HTML context, Jinja replaces special
+    characters HTML corresponding escape-sequences, so the entered text does not
+    is interpreted as markup. This does not make it safe to insert the value anywhere — 
+    for example, inside the attribute <code class="inline">&lt;script&gt;</code> or URL already needs 
+    another protection, — that's exactly why the filter <code class="inline">|safe</code>, which at all
+    disables shielding, cannot be applied to input you do not fully control
+    Alone.</p>
+<h2>CSRF — cross-site request forgery</h2>
+<p>CSRF (Cross-Site Request Forgery) is relevant where the browser automatically attaches credentials (for example, cookie session, section 22.30) to requests, and the request itself changes the state on the server: the user, logged into the site, opens another, malicious page, and that page could theoretically send a request on their behalf to your site without notice — the browser will attach the same cookie. itself) As long as there is no user login in the chapters project, the risk CSRF is limited, but for applications where authorization or state relies on automatically sent browser cookie, state-changing requests must be protected from CSRF by an appropriate mechanism — usually provided by the framework or extension itself.</p>
+<h2>Passwords</h2>
+<p>Passwords are never stored as plain text — only as a hash obtained through
+    a verified, purpose-built password tool. There is no need or reason to invent your own
+    password hashing scheme — there are ready-made, thoroughly
+    tested libraries for this. The project in this chapter does not store passwords at all: section 22.30 already
+    explained why full user login is beyond this chapter.</p>
+<h2>Secrets</h2>
+<p><code class="inline">SECRET_KEY</code> applications, database passwords, external API keys
+    — none of this must ever end up in public source code. How such values are usually
+    passed through environment variables instead of being written directly into the code file — see section 22.34.</p>
+<h2>HTTPS — once again, briefly</h2>
+<p>Section 22.10 has already explained: HTTPS protects data <em>along the way</em> between the browser and
+    the server, but does not eliminate mistakes inside the application itself — HTTPS will not stop SQL injection, XSS, or secret
+    leaks. These are different, complementary layers of protection.</p>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: parameterization versus injection</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="22-32"></div>
+</div>
+<a class="nc-btn" href="/en/practice/22-32/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["22-32"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="22-32"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-22/22-31-validaciya-oshibki.html"><div class="dir">← Back</div><div class="lbl">Input data checking and error handling</div></a><a class="next" href="/en/chapters/chapter-22/22-33-testiruem-flask.html"><div class="dir">Next →</div><div class="lbl">Automated testing of Flask applications</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

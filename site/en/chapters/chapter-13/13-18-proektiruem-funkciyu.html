@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Designing a good function — Python from Scratch — Cartesian School</title>
+<meta content="Good function names, single responsibility, function contract (input/output/side effects), preconditions, design checklist." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-13/13-18-proektiruem-funkciyu.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-13/13-18-proektiruem-funkciyu.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-13/13-18-proektiruem-funkciyu.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-13/13-18-proektiruem-funkciyu.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-13/13-18-proektiruem-funkciyu.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Designing a good function — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Good function names, single responsibility, function contract (input/output/side effects), preconditions, design checklist." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-13/13-18-proektiruem-funkciyu.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Designing a good function — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Good function names, single responsibility, function contract (input/output/side effects), preconditions, design checklist." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Designing a good function — Python from Scratch — Cartesian School","description":"Good function names, single responsibility, function contract (input/output/side effects), preconditions, design checklist.","url":"https://www.cartesianschool.org/en/chapters/chapter-13/13-18-proektiruem-funkciyu.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-13/13-18-proektiruem-funkciyu.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-13/13-18-proektiruem-funkciyu.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 13 · Functions</div><ul class="toc-list"><li><a href="/en/chapters/chapter-13/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-13/13-09-zachem-programme-funkcii.html">Why a program needs functions</a></li><li><a href="/en/chapters/chapter-13/13-01-nastoyashaya-avtomatizaciya.html">Real automation. First function</a></li><li><a href="/en/chapters/chapter-13/13-10-vyzov-i-vozvrat-upravlenie.html">What happens during the call</a></li><li><a href="/en/chapters/chapter-13/13-02-zachem-funkcii.html">Parameter and argument</a></li><li><a href="/en/chapters/chapter-13/13-11-izmenyaemye-i-nezmenyaemye-argumenty.html">Mutable and immutable arguments</a></li><li><a href="/en/chapters/chapter-13/13-12-pozicionnye-i-imennye.html">Positional and named arguments</a></li><li><a href="/en/chapters/chapter-13/13-04-argumenty.html">Default values and *args</a></li><li><a href="/en/chapters/chapter-13/13-13-args-kwargs-raspakovka.html">*args, **kwargs and unpacking</a></li><li><a href="/en/chapters/chapter-13/13-14-positional-only-keyword-only.html">Positional-only and keyword-only</a></li><li><a href="/en/chapters/chapter-13/13-03-vozvrashaem-otvet.html">Returning the answer</a></li><li><a href="/en/chapters/chapter-13/13-15-funkcii-vhod-vyhod.html">Input, process, output: pure functions</a></li><li><a href="/en/chapters/chapter-13/13-05-globalnye-lokalnye.html">Global and local variables</a></li><li><a href="/en/chapters/chapter-13/13-16-vlozhennye-funkcii-nonlocal.html">Nested functions and nonlocal</a></li><li><a href="/en/chapters/chapter-13/13-17-stek-vyzovov.html">Call stack and traceback</a></li><li><a class="active" href="/en/chapters/chapter-13/13-18-proektiruem-funkciyu.html">We design a good function</a></li><li><a href="/en/chapters/chapter-13/13-19-dokumentaciya-i-tipy.html">Docstrings and type hints</a></li><li><a href="/en/chapters/chapter-13/13-20-funkcii-kak-obekty.html">Functions as objects</a></li><li><a href="/en/chapters/chapter-13/13-06-lambda.html">Lambda functions</a></li><li><a href="/en/chapters/chapter-13/13-21-funkcii-kak-konvejer.html">Functions as a pipeline</a></li><li><a href="/en/chapters/chapter-13/13-22-refaktoring-glavy-12.html">Refactoring the Chapter 12 projects</a></li><li><a href="/en/chapters/chapter-13/13-23-debug-lab-funkcii.html">Debug Lab: typical function errors</a></li><li><a href="/en/chapters/chapter-13/13-24-testirovanie-funkcij.html">Testing functions</a></li><li><a href="/en/chapters/chapter-13/13-07-mini-proekt-domashka.html">Mini-project: math homework</a></li><li><a href="/en/chapters/chapter-13/13-25-mini-proekt-analizator-v2.html">Mini-project: text analyzer v2</a></li><li><a href="/en/chapters/chapter-13/13-26-mini-proekt-konverter-i-utility.html">Mini-projects: converter and collection utilities</a></li><li><a href="/en/chapters/chapter-13/13-08-mini-proekt-figury-itogi.html">Mini-project: Turtle Function Studio and results</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/13-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-09: Practice</a></li><li><a href="/en/practice/13-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-01: Practice</a></li><li><a href="/en/practice/13-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-10: Practice</a></li><li><a href="/en/practice/13-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-02: Practice</a></li><li><a href="/en/practice/13-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-11: Practice</a></li><li><a href="/en/practice/13-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-12: Practice</a></li><li><a href="/en/practice/13-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-04: Practice</a></li><li><a href="/en/practice/13-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-13: Practice</a></li><li><a href="/en/practice/13-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-14: Practice</a></li><li><a href="/en/practice/13-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-03: Practice</a></li><li><a href="/en/practice/13-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-15: Practice</a></li><li><a href="/en/practice/13-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-05: Practice</a></li><li><a href="/en/practice/13-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-16: Practice</a></li><li><a href="/en/practice/13-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-17: Practice</a></li><li><a href="/en/practice/13-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-18: Practice</a></li><li><a href="/en/practice/13-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-19: Practice</a></li><li><a href="/en/practice/13-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-20: Practice</a></li><li><a href="/en/practice/13-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-06: Practice</a></li><li><a href="/en/practice/13-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-21: Practice</a></li><li><a href="/en/practice/13-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-22: Practice</a></li><li><a href="/en/practice/13-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-23: Practice</a></li><li><a href="/en/practice/13-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-24: Practice</a></li><li><a href="/en/practice/13-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-07: Practice</a></li><li><a href="/en/practice/13-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-25: Practice</a></li><li><a href="/en/practice/13-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-26: Practice</a></li><li><a href="/en/practice/13-27/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-27: Practice</a></li><li><a href="/en/practice/13-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 13-08: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-13/13-18-proektiruem-funkciyu.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-13/13-18-proektiruem-funkciyu.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-13/index.html">Chapter 13</a> / Designing a function</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 13 · Automation using functions</div>
+<h1>We design a good function</h1>
+<p class="lede">Before writing the implementation, design the function first: one clear responsibility, a meaningful name, a clear contract.</p>
+<h2>Good names — action verbs</h2>
+<div style="overflow-x:auto;margin:20px 0">
+<table class="compare-table">
+<thead><tr><th>Okay</th><th>Bad</th></tr></thead>
+<tbody><tr><td><code class="inline">calculate_total()</code></td><td><code class="inline">do_it()</code></td></tr><tr><td><code class="inline">normalize_text()</code></td><td><code class="inline">func1()</code></td></tr><tr><td><code class="inline">draw_polygon()</code></td><td><code class="inline">thing()</code></td></tr><tr><td><code class="inline">find_max_score()</code></td><td><code class="inline">test2()</code></td></tr></tbody>
+</table>
+</div>
+<p>Functions usually represent ACTION — the name should be a verb or a verb phrase.
+    For functions that return <code class="inline">True</code>/<code class="inline">False</code>,
+    prefixes work well <code class="inline">is_</code>, <code class="inline">has_</code>,
+    <code class="inline">can_</code>, <code class="inline">contains_</code> — they directly
+    report that they will return a Boolean value.</p>
+<h2>One function — one clear duty</h2>
+<div class="code-block">
+<div class="code-label"><span>plohaya_dekompoziciya.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> process_everything():
+    <span class="tok-com"># prompts for input</span>
+    <span class="tok-com"># checks</span>
+    <span class="tok-com"># counts</span>
+    <span class="tok-com"># prints</span>
+    <span class="tok-com"># draws</span>
+    <span class="tok-com"># updates five data structures</span>
+    ...</code></pre>
+</div>
+<div class="code-block">
+<div class="code-label"><span>horoshaya_dekompoziciya.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> read_answer(): ...
+<span class="tok-kw">def</span> normalize_answer(answer): ...
+<span class="tok-kw">def</span> check_answer(answer, correct): ...
+<span class="tok-kw">def</span> show_result(correct): ...</code></pre>
+</div>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">This is a guideline, not a dogma</div>
+<div class="callout-body">Small programs can quite reasonably combine several simple actions into one function — there is no need to break each line into a separate function artificially (an example of what NOT to do, — in §13.19). The goal is clarity, not the number of functions.</div>
+</div>
+</div>
+<h2>How many lines should the function take?</h2>
+<p>There is no rule like 'maximum 10 lines'. Instead of the number of lines, ask:</p>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px)"><div style="text-align:center;font-family:Sora,sans-serif;font-weight:700;font-size:18px;margin-bottom:16px;color:#0D0230">Questions instead of the number of lines</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px"><div style="background:var(--color-bg-canvas,#fff);border:1.5px solid var(--color-border-default,#E4E1F5);border-radius:16px;padding:18px 20px"><div style="font-family:Sora,sans-serif;font-weight:700;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:#5B24F9;margin-bottom:10px">1</div><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#0D0230;line-height:1.7">Does it have one clear goal?</div></div><div style="background:var(--color-bg-canvas,#fff);border:1.5px solid var(--color-border-default,#E4E1F5);border-radius:16px;padding:18px 20px"><div style="font-family:Sora,sans-serif;font-weight:700;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:#5B24F9;margin-bottom:10px">2</div><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#0D0230;line-height:1.7">Does the name explain what it does?</div></div><div style="background:var(--color-bg-canvas,#fff);border:1.5px solid var(--color-border-default,#E4E1F5);border-radius:16px;padding:18px 20px"><div style="font-family:Sora,sans-serif;font-weight:700;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:#5B24F9;margin-bottom:10px">3</div><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#0D0230;line-height:1.7">Is it easy to test it separately?</div></div><div style="background:var(--color-bg-canvas,#fff);border:1.5px solid var(--color-border-default,#E4E1F5);border-radius:16px;padding:18px 20px"><div style="font-family:Sora,sans-serif;font-weight:700;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:#5B24F9;margin-bottom:10px">4</div><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#0D0230;line-height:1.7">Is there heavily repetitive logic inside?</div></div><div style="background:var(--color-bg-canvas,#fff);border:1.5px solid var(--color-border-default,#E4E1F5);border-radius:16px;padding:18px 20px"><div style="font-family:Sora,sans-serif;font-weight:700;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:#5B24F9;margin-bottom:10px">5</div><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#0D0230;line-height:1.7">Are the inputs and outputs clear to the reader?</div></div></div></figure>
+<h2>Function contract</h2>
+<p>Before writing the implementation, state the contract explicitly — what the function 
+    takes, what it returns, and whether it has side effects:</p>
+<div style="overflow-x:auto;margin:20px 0">
+<table class="compare-table">
+<thead><tr><th>Part of the contract</th><th>calculate_discount(price, percent)</th></tr></thead>
+<tbody><tr><td>Input</td><td>price: number, percent: number</td></tr><tr><td>Exit</td><td>discounted price</td></tr><tr><td>Side effects</td><td>no</td></tr><tr><td>Example</td><td><code class="inline">calculate_discount(100, 10) → 90</code></td></tr></tbody>
+</table>
+</div>
+<h2>Preconditions</h2>
+<p>Some functions expect meaningful input — for example, <code class="inline">draw_polygon(sides,
+    length)</code> assumes <code class="inline">sides &gt;= 3</code> and
+    <code class="inline">length &gt; 0</code>. This is <strong>preconditions</strong> — requirements for
+    input data, which should be checked with ordinary conditions:</p>
+<div class="code-block">
+<div class="code-label"><span>predusloviya.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> polygon_angle(sides):
+    <span class="tok-kw">if</span> sides &lt; <span class="tok-num">3</span>:
+        <span class="tok-kw">return</span> <span class="tok-kw">None</span>
+
+    <span class="tok-kw">return</span> <span class="tok-num">360</span> / sides</code></pre>
+</div>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">None — not the only option</div>
+<div class="callout-body">Return <code class="inline">None</code> on incorrect input — a simple and working option at this level of the course. Stricter methods (for example, raising an exception) are covered in the chapters on error handling.</div>
+</div>
+</div>
+<h2>Function design checklist</h2>
+<div class="summary-box">
+<h3>Before writing def</h3>
+<ul><li>What ONE job does it do?</li><li>What data does it need? These are the parameters.</li><li>Does it return a result — and which one?</li><li>Does it change anything intentionally (side effect)?</li><li>How to name it so that the name explains the action?</li><li>On which input data should it be tested?</li></ul>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: designing a function according to the contract</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="13-18"></div>
+</div>
+<a class="nc-btn" href="/en/practice/13-18/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["13-18"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="13-18"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-13/13-17-stek-vyzovov.html"><div class="dir">← Back</div><div class="lbl">Call stack and traceback</div></a><a class="next" href="/en/chapters/chapter-13/13-19-dokumentaciya-i-tipy.html"><div class="dir">Next →</div><div class="lbl">Docstrings and type hints</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

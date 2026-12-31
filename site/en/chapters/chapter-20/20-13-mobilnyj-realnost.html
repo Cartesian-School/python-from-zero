@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Constraints of mobile games: battery, memory, and lifecycle — Python from Scratch — Cartesian School</title>
+<meta content="Battery, overheating, memory, application lifecycle, and the current state of publishing Pygame games on Android and iOS." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-20/20-13-mobilnyj-realnost.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-20/20-13-mobilnyj-realnost.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-20/20-13-mobilnyj-realnost.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-20/20-13-mobilnyj-realnost.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-20/20-13-mobilnyj-realnost.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Constraints of mobile games: battery, memory, and lifecycle — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Battery, overheating, memory, application lifecycle, and the current state of publishing Pygame games on Android and iOS." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-20/20-13-mobilnyj-realnost.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Constraints of mobile games: battery, memory, and lifecycle — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Battery, overheating, memory, application lifecycle, and the current state of publishing Pygame games on Android and iOS." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Constraints of mobile games: battery, memory, and lifecycle — Python from Scratch — Cartesian School","description":"Battery, overheating, memory, application lifecycle, and the current state of publishing Pygame games on Android and iOS.","url":"https://www.cartesianschool.org/en/chapters/chapter-20/20-13-mobilnyj-realnost.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-20/20-13-mobilnyj-realnost.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-20/20-13-mobilnyj-realnost.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 20 · Pygame</div><ul class="toc-list"><li><a href="/en/chapters/chapter-20/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-20/20-01-chto-takoe-pygame.html">Pygame and pygame-ce</a></li><li><a href="/en/chapters/chapter-20/20-02-igrovoj-ekran.html">Window and game loop</a></li><li><a href="/en/chapters/chapter-20/20-03-personazhi.html">First game objects</a></li><li><a href="/en/chapters/chapter-20/20-04-peremeshenie-klavishi.html">Keyboard control</a></li><li><a href="/en/chapters/chapter-20/20-05-mini-proekt-myach-itogi.html">Mini-project: bouncing ball</a></li><li><a href="/en/chapters/chapter-20/20-06-mir-gejmdeva.html">How game development works</a></li><li><a href="/en/chapters/chapter-20/20-07-zhanry-igr.html">Genres and game mechanics</a></li><li><a href="/en/chapters/chapter-20/20-08-dvizhok-ili-biblioteka.html">Library, framework, engine</a></li><li><a href="/en/chapters/chapter-20/20-09-platformy-desktop-konsoli.html">Computers and consoles</a></li><li><a href="/en/chapters/chapter-20/20-10-platformy-veb-oblako.html">Web, XR, cloud</a></li><li><a href="/en/chapters/chapter-20/20-11-mobilnyj-vvod.html">Touch input</a></li><li><a href="/en/chapters/chapter-20/20-12-mobilnyj-ekran.html">Mobile game screen</a></li><li><a class="active" href="/en/chapters/chapter-20/20-13-mobilnyj-realnost.html">Limitations of mobile games</a></li><li><a href="/en/chapters/chapter-20/20-14-igrovoj-cikl.html">Game loop</a></li><li><a href="/en/chapters/chapter-20/20-15-fps-i-vremya-kadra.html">FPS and frame time</a></li><li><a href="/en/chapters/chapter-20/20-16-delta-time.html">Delta time</a></li><li><a href="/en/chapters/chapter-20/20-17-surface.html">Surface</a></li><li><a href="/en/chapters/chapter-20/20-18-rect-i-koordinaty.html">Rect and coordinates</a></li><li><a href="/en/chapters/chapter-20/20-19-sprajty-i-assety.html">Sprites and resources</a></li><li><a href="/en/chapters/chapter-20/20-20-vvod-sobytiya-sostoyanie.html">Events and key holding</a></li><li><a href="/en/chapters/chapter-20/20-21-stolknoveniya.html">Collisions and hitboxes</a></li><li><a href="/en/chapters/chapter-20/20-22-prostaya-fizika.html">Fundamentals of game physics</a></li><li><a href="/en/chapters/chapter-20/20-23-animatsiya.html">Sprite animation</a></li><li><a href="/en/chapters/chapter-20/20-24-zvuk.html">Sound and music</a></li><li><a href="/en/chapters/chapter-20/20-25-sostoyaniya-igry.html">Game states</a></li><li><a href="/en/chapters/chapter-20/20-26-arhitektura-class-game.html">Game structure: the Game class</a></li><li><a href="/en/chapters/chapter-20/20-27-proizvoditelnost.html">FPS and staff budget</a></li><li><a href="/en/chapters/chapter-20/20-28-otladka-igr.html">Game debugging</a></li><li><a href="/en/chapters/chapter-20/20-29-upakovka-desktop.html">Desktop version of the game</a></li><li><a href="/en/chapters/chapter-20/20-30-publikatsiya-veb.html">Game in the browser</a></li><li><a href="/en/chapters/chapter-20/20-31-mobilnye-konsolnye-sborki.html">Android, iOS, consoles</a></li><li><a href="/en/chapters/chapter-20/20-32-karyera-v-gejmdeve.html">Professions and portfolio</a></li><li><a href="/en/chapters/chapter-20/20-33-finalnyj-proekt-myach-pro.html">Final project</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/20-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-02: Practice</a></li><li><a href="/en/practice/20-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-03: Practice</a></li><li><a href="/en/practice/20-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-04: Practice</a></li><li><a href="/en/practice/20-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-05: Practice</a></li><li><a href="/en/practice/20-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-14: Practice</a></li><li><a href="/en/practice/20-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-15: Practice</a></li><li><a href="/en/practice/20-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-16: Practice</a></li><li><a href="/en/practice/20-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-17: Practice</a></li><li><a href="/en/practice/20-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-18: Practice</a></li><li><a href="/en/practice/20-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-19: Practice</a></li><li><a href="/en/practice/20-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-20: Practice</a></li><li><a href="/en/practice/20-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-21: Practice</a></li><li><a href="/en/practice/20-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-22: Practice</a></li><li><a href="/en/practice/20-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-23: Practice</a></li><li><a href="/en/practice/20-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-24: Practice</a></li><li><a href="/en/practice/20-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-25: Practice</a></li><li><a href="/en/practice/20-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-26: Practice</a></li><li><a href="/en/practice/20-27/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-27: Practice</a></li><li><a href="/en/practice/20-28/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-28: Practice</a></li><li><a href="/en/practice/20-33/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-33: Practice</a></li></ul><div class="sidebar-title">Source code</div><ul class="toc-list"><li><a href="../../../projects/pygame/bouncing-ball/bouncing_ball_basic.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> bouncing_ball_basic.py — first prototype (20.5)</a></li><li><a href="../../../projects/pygame/bouncing-ball/bouncing_ball.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> bouncing_ball.py — final version Pro (20.33)</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-20/20-13-mobilnyj-realnost.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-20/20-13-mobilnyj-realnost.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-20/index.html">Chapter 20</a> / Mobile game limitations</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 20 · Game Development with Pygame</div>
+<h1>Constraints of mobile games: battery, memory, and lifecycle</h1>
+<p class="lede">Battery, overheating, memory, application lifecycle — and the real answer to the question about publishing Pygame-games in App Store and Google Play.</p>
+<p>Let's examine mobile development limitations that are not visible at first glance, and the question
+    that sooner or later arises for everyone who reaches this point: is it possible to simply
+    take and publish a Pygame project in App Store and Google Play?</p>
+<h2>Battery and overheating</h2>
+<p>A phone runs on a limited battery and has a limited thermal budget — noticeably  
+    tighter than a laptop, which is often plugged in or carries a larger  
+    capacity battery. A game loop that keeps the processor running at full power without stopping  
+    (see section 20.15 about <code class="inline">clock.tick()</code>), sustained high load
+    CPU/GPU drains the battery faster and may lead to thermal throttling — the system lowering
+    the CPU frequency to protect against overheating, which makes the game lag not because of
+    bad code, but because of this very protection.</p>
+<h2>Memory</h2>
+<p>Mobile devices usually have significantly less RAM than a desktop computer, and the operating system monitors applications that use too much more aggressively.</p>
+<h2>Application lifecycle</h2>
+<p>Desktop applications also do not work in a vacuum: they can lose focus, fall asleep along with the computer, or close due to a crash. But on the phone, the operating system manages the application lifecycle noticeably more actively and frequently: it can at any moment send the game to the background (a call came, the player minimized the app) and later either return it exactly from the same place, or — if there is not enough memory — unload it completely from memory, and when relaunched, the game starts again. A mobile game must correctly survive transitions between foreground and background. If losing the current state is important to the player, the application should save the necessary progress or checkpoint before the possible process termination.</p>
+<h2>App stores, ads, and in-game purchases</h2>
+<p>Publishing on a phone almost always means publishing through an app store — Google
+    Play for Android or App Store for iOS. Both have a review process before publishing,
+    rules for setting up the app page and (for many categories of games) a typical business model
+    through showing ads or in-game purchases (in-app purchases, IAP) — this is a separate, major
+    topic in the mobile-game business, beyond the scope of this book, but it's useful to know that it
+    exists and affects how many mobile games are path together "under the hood".</p>
+<h2 id="realnost">Publishing Pygame-game on Android and iOS</h2>
+<div class="callout callout-warning">
+<div>
+<div class="callout-title">Pygame does not have built-in export to Android and iOS</div>
+<div class="callout-body">Pygame and pygame-ce do not have an official built-in command "assemble APK" or "assemble an application for iOS." At the time of checking in the main repository of the third-party tool <code class="inline">python-for-android</code> there is no officially accepted recipe pygame-ce — there are only open community pull requests and user recipes, so an experimental build on Android is possible, but it cannot be considered a standard or guaranteed supported path. Publication on iOS is possible through a separate community tool (project template plus build in Xcode), whose author describes it as insufficiently tested and not ready for production, and builds for App Store he personally has not checked. Both paths require noticeably more steps than <code class="inline">pip install</code>, and the result should be checked on a real device, not just assumed based on the tool documentation.</div>
+</div>
+</div>
+<p>This does not mean that a mobile Pygame project is impossible — section 20.31 looks in detail at
+    both paths (for Android and for iOS) and how they look in practice). But it is important to lay
+    this into the project plan in advance, not at the last moment: if the end goal is app stores,
+    the limitations of this section (power consumption, memory, lifecycle, building
+    through community tools) should be taken into account from the very beginning of working on the project, not
+    tried to fix afterwards, when the game is already written under desktop assumptions.</p>
+<div style="overflow-x:auto;margin:20px 0">
+<table class="compare-table">
+<thead><tr><th>Limitation</th><th>Desktop</th><th>Mobile</th></tr></thead>
+<tbody><tr><td>Power source</td><td>Often a power outlet or a battery designed for long use</td><td>The battery is always limited</td></tr><tr><td>Load response</td><td>Rarely becomes a problem</td><td>Overheating reduces performance</td></tr><tr><td>RAM</td><td>Usually a lot</td><td>Noticeably smaller, stricter limits</td></tr><tr><td>Lifecycle management from the OS side</td><td>Less active</td><td>Active — background, unload, restart</td></tr><tr><td>Publication path</td><td>Direct file or Steam</td><td>App store plus third-party tool build</td></tr></tbody>
+</table>
+</div>
+<div class="section-nav"><a href="/en/chapters/chapter-20/20-12-mobilnyj-ekran.html"><div class="dir">← Back</div><div class="lbl">Mobile game screen</div></a><a class="next" href="/en/chapters/chapter-20/20-14-igrovoj-cikl.html"><div class="dir">Next →</div><div class="lbl">Game loop</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

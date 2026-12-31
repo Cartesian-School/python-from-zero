@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>String formatting — Python from Scratch — Cartesian School</title>
+<meta content="f-strings in depth: substitution, expressions, number formatting, width and alignment — plus historical context % and .format()." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-08/08-06-formatirovanie-strok.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-08/08-06-formatirovanie-strok.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-08/08-06-formatirovanie-strok.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-08/08-06-formatirovanie-strok.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-08/08-06-formatirovanie-strok.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="String formatting — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="f-strings in depth: substitution, expressions, number formatting, width and alignment — plus historical context % and .format()." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-08/08-06-formatirovanie-strok.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="String formatting — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="f-strings in depth: substitution, expressions, number formatting, width and alignment — plus historical context % and .format()." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"String formatting — Python from Scratch — Cartesian School","description":"f-strings in depth: substitution, expressions, number formatting, width and alignment — plus historical context % and .format().","url":"https://www.cartesianschool.org/en/chapters/chapter-08/08-06-formatirovanie-strok.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-08/08-06-formatirovanie-strok.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-08/08-06-formatirovanie-strok.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 8 · Strings</div><ul class="toc-list"><li><a href="/en/chapters/chapter-08/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-08/08-01-chto-takoe-stroki.html">What are strings?</a></li><li><a href="/en/chapters/chapter-08/08-11-ekranirovanie.html">Escaping: \n, \t and others</a></li><li><a href="/en/chapters/chapter-08/08-12-mnogostrochnye-i-raw-stroki.html">Multiline and raw-strings</a></li><li><a href="/en/chapters/chapter-08/08-02-kavychki-konkatenaciya.html">Quotes, concatenation, repetition</a></li><li><a href="/en/chapters/chapter-08/08-13-dlina-stroki.html">String length: len()</a></li><li><a href="/en/chapters/chapter-08/08-03-dostup-k-simvolam.html">String indexes</a></li><li><a href="/en/chapters/chapter-08/08-14-srezy-stroki.html">String slices</a></li><li><a href="/en/chapters/chapter-08/08-15-neizmenyaemost.html">Lines cannot be changed</a></li><li><a href="/en/chapters/chapter-08/08-04-metody-strok.html">String methods: case and spaces</a></li><li><a href="/en/chapters/chapter-08/08-16-metody-strok-poisk-i-razbor.html">String methods: search and parse</a></li><li><a href="/en/chapters/chapter-08/08-17-metody-proverki.html">Verification methods: isalpha and others</a></li><li><a href="/en/chapters/chapter-08/08-05-istina-lozh.html">in, comparison and truth</a></li><li><a href="/en/chapters/chapter-08/08-18-cikl-po-stroke.html">Iterating over a string in a loop</a></li><li><a class="active" href="/en/chapters/chapter-08/08-06-formatirovanie-strok.html">String formatting</a></li><li><a href="/en/chapters/chapter-08/08-07-vvod-polzovatelya.html">User input</a></li><li><a href="/en/chapters/chapter-08/08-19-unikod-i-emodzi.html">Cyrillic, Unicode, and emojis</a></li><li><a href="/en/chapters/chapter-08/08-20-otladka-strok.html">Debugging problems with strings</a></li><li><a href="/en/chapters/chapter-08/08-08-mini-proekt-turtle-tekst.html">Mini-project: text Turtle</a></li><li><a href="/en/chapters/chapter-08/08-21-mini-proekt-privetstvie-i-imya.html">Mini-project: greeting and full name</a></li><li><a href="/en/chapters/chapter-08/08-09-mini-proekty-krik-perevorot.html">Mini-projects: scream and flip</a></li><li><a href="/en/chapters/chapter-08/08-22-mini-proekt-parol-i-email.html">Mini-project: password and e-mail</a></li><li><a href="/en/chapters/chapter-08/08-23-mini-proekt-schetchik-slov.html">Mini-project: word counter</a></li><li><a href="/en/chapters/chapter-08/08-10-mini-proekt-matematika-itogi.html">Mini-project: dynamic mathematics and results</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/08-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-01: Practice</a></li><li><a href="/en/practice/08-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-11: Practice</a></li><li><a href="/en/practice/08-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-12: Practice</a></li><li><a href="/en/practice/08-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-13: Practice</a></li><li><a href="/en/practice/08-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-14: Practice</a></li><li><a href="/en/practice/08-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-04: Practice</a></li><li><a href="/en/practice/08-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-16: Practice</a></li><li><a href="/en/practice/08-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-17: Practice</a></li><li><a href="/en/practice/08-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-03: Practice</a></li><li><a href="/en/practice/08-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-18: Practice</a></li><li><a href="/en/practice/08-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-06: Practice</a></li><li><a href="/en/practice/08-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-07: Practice</a></li><li><a href="/en/practice/08-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-20: Practice</a></li><li><a href="/en/practice/08-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-21: Practice</a></li><li><a href="/en/practice/08-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-09: Practice</a></li><li><a href="/en/practice/08-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-22: Practice</a></li><li><a href="/en/practice/08-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-23: Practice</a></li><li><a href="/en/practice/08-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-10: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-08/08-06-formatirovanie-strok.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-08/08-06-formatirovanie-strok.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-08/index.html">Chapter 8</a> / String formatting</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 8 · Playing with letters and words</div>
+<h1>String formatting</h1>
+<p class="lede">f-strings are the main modern tool for inserting values into text. Let's analyze them fully: from simple substitution to column alignment.</p>
+<p>We have already used f-strings starting from chapter 4 — now we will examine string formatting
+    properly and fully.</p>
+<h2>f-string — simple substitution</h2>
+<p>A letter is placed before the opening quotation mark <code class="inline">f</code>, and inside
+    curly braces <code class="inline">{}</code> — variable name. Python will substitute
+    the value there:</p>
+<div class="code-block">
+<div class="code-label"><span>f_stroka_prostaya.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>name = <span class="tok-str">"Ada"</span>
+<span class="tok-fn">print</span>(<span class="tok-str">f"</span><span class="tok-str">Hello, </span>{name}<span class="tok-str">!</span><span class="tok-str">"</span>)
+<span class="tok-com"># Hello, Ada!</span></code></pre>
+</div>
+<h2>Inside {} you can write expressions</h2>
+<p>This is not just name substitution — inside the parentheses ANY Python-expression works: arithmetic, method call, anything:</p>
+<div class="code-block">
+<div class="code-label"><span>f_stroka_vyrazheniya.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>age = <span class="tok-num">5</span>
+<span class="tok-fn">print</span>(<span class="tok-str">f"</span><span class="tok-str">In a year it will be </span>{age + <span class="tok-num">1</span>}<span class="tok-str">.</span><span class="tok-str">"</span>)           <span class="tok-com"># In a year it will be 6.</span>
+
+name = <span class="tok-str">"cartesian"</span>
+<span class="tok-fn">print</span>(<span class="tok-str">f"</span><span class="tok-str">Capital letters: </span>{name.upper()}<span class="tok-str">"</span>)            <span class="tok-com"># In uppercase: CARTESIAN</span></code></pre>
+</div>
+<h2>Number formatting: precision and separators</h2>
+<p>After the value, you can path a colon and <strong>format specifier</strong> — how exactly to display a number:</p>
+<div class="code-block">
+<div class="code-label"><span>format_specifikatory.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>pi = <span class="tok-num">3.14159265</span>
+<span class="tok-fn">print</span>(<span class="tok-str">f"</span><span class="tok-str">Pi rounded: </span>{pi:<span class="tok-str">.2f</span>}<span class="tok-str">"</span>)   <span class="tok-com"># Pi rounded: 3.14 — 2 decimal places</span>
+<span class="tok-fn">print</span>(<span class="tok-str">f"</span>{<span class="tok-num">1234567</span>:<span class="tok-str">,</span>}<span class="tok-str">"</span>)               <span class="tok-com"># 1,234,567 — thousands separator</span>
+<span class="tok-fn">print</span>(<span class="tok-str">f"</span>{<span class="tok-num">0.4567</span>:<span class="tok-str">.1%</span>}<span class="tok-str">"</span>)              <span class="tok-com"># 45.7% — share as a percentage</span></code></pre>
+</div>
+<p><code class="inline">.2f</code> is read as: <code class="inline">f</code> — a floating point number, <code class="inline">.2</code> — round to 2 decimal places.</p>
+<h2>Alignment and width</h2>
+<p>The number after the colon (without a dot) sets the minimum field width — convenient for aligning text in a column:</p>
+<div class="code-block">
+<div class="code-label"><span>vyravnivanie.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">for</span> name, score <span class="tok-kw">in</span> [(<span class="tok-str">"Ada"</span>, <span class="tok-num">98</span>), (<span class="tok-str">"Alan"</span>, <span class="tok-num">87</span>), (<span class="tok-str">'Grace'</span>, <span class="tok-num">100</span>)]:
+    <span class="tok-fn">print</span>(<span class="tok-str">f"</span>{name:<span class="tok-str">&lt;8</span>}<span class="tok-str"> </span>{score:<span class="tok-str">&gt;5</span>}<span class="tok-str">"</span>)
+<span class="tok-com"># Ada        98</span>
+<span class="tok-com"># Alan       87</span>
+<span class="tok-com"># Grace     100</span></code></pre>
+</div>
+<div class="compare-table-wrap" style="overflow-x:auto">
+<table class="compare-table">
+<thead><tr><th>Specifier</th><th>Value</th></tr></thead>
+<tbody>
+<tr><td><code class="inline">{value:&lt;10}</code></td><td>left-aligned, field width 10</td></tr>
+<tr><td><code class="inline">{value:&gt;10}</code></td><td>aligned to the right edge, field width 10</td></tr>
+<tr><td><code class="inline">{value:^10}</code></td><td>centered, field width 10</td></tr>
+<tr><td><code class="inline">{value:.2f}</code></td><td>fractional number, 2 digits after the decimal point</td></tr>
+<tr><td><code class="inline">{value:,}</code></td><td>thousand separator comma</td></tr>
+</tbody>
+</table>
+</div>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">Debug trick: f"{{value=}}"</div>
+<div class="callout-body">If inside the f-string after the expression, path a mark <code class="inline">=</code> — Python will output both the expression itself and its value. Perfect for quick checking: <code class="inline">print(f"{{age=}}")</code> will output <code class="inline">age=28</code> — without manually typing 'age ='.</div>
+</div>
+</div>
+<div class="cvm">
+<div class="cvm-header">String formatting: % → .format() → f-strings</div>
+<div class="cvm-grid">
+<div class="cvm-col classic">
+<div class="cvm-label">Classic approach (% and .format())</div>
+<pre><code>name = <span class="tok-str">"Cartesian"</span>
+age = <span class="tok-num">5</span>
+
+<span class="tok-com"># the % operator — the oldest approach</span>
+<span class="tok-fn">print</span>(<span class="tok-str">'Hello, %s! You are %d years old.'</span> % (name, age))
+
+<span class="tok-com"># .format() — newer, but still verbose</span>
+<span class="tok-fn">print</span>(<span class="tok-str">"Hello, {}! You are {} years old."</span>.format(name, age))</code></pre>
+</div>
+<div class="cvm-col modern">
+<div class="cvm-label">Modern Python 3.14 (f-strings)</div>
+<pre><code>name = <span class="tok-str">"Cartesian"</span>
+age = <span class="tok-num">5</span>
+
+<span class="tok-com"># f-string — values directly inside {}</span>
+<span class="tok-fn">print</span>(<span class="tok-str">f"</span><span class="tok-str">Hello, </span>{name}<span class="tok-str">! You </span>{age}<span class="tok-str"> years.</span><span class="tok-str">"</span>)
+
+<span class="tok-com"># expressions work too, not just variables:</span>
+<span class="tok-fn">print</span>(<span class="tok-str">f"</span><span class="tok-str">In a year it will be </span>{age + <span class="tok-num">1</span>}<span class="tok-str">.</span><span class="tok-str">"</span>)</code></pre>
+</div>
+</div>
+<div class="cvm-verdict"><strong>What to use today:</strong> f-strings — they appeared in Python 3.6 and have been standard ever since. The operator <code class="inline">%</code> — the oldest method inherited from the C language, still found in old code. <code class="inline">.format()</code> — an intermediate step between them. f-strings are best read: the value is seen right where it will be substituted, and you can write any expressions, not just variable names.</div>
+</div>
+<div class="exercise">
+<div class="exercise-stars">★★ Independent task</div>
+<div class="exercise-title">Check "on the table"</div>
+<p>Output the string "Total: 1234.5 → 1 234.50 ₽" (using :,.2f) for the amount 1234.5, and separately — "Discount: 15.0%" for the fraction 0.15 (using :.1%).</p>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: %, .format(), and f-strings</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="08-06"></div>
+</div>
+<a class="nc-btn" href="/en/practice/08-06/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["08-06"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="08-06"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-08/08-18-cikl-po-stroke.html"><div class="dir">← Back</div><div class="lbl">Loop over the string</div></a><a class="next" href="/en/chapters/chapter-08/08-07-vvod-polzovatelya.html"><div class="dir">Next →</div><div class="lbl">User input</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

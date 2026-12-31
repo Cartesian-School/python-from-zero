@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>How IDE, Python, and the environment are connected — Python from Scratch — Cartesian School</title>
+<meta content="Overview: why the IDE does not own your environment, a simple model of code execution, and the difference between a notebook and a kernel in Jupyter." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-02/02-15-ide-i-okruzheniya.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-02/02-15-ide-i-okruzheniya.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-02/02-15-ide-i-okruzheniya.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-02/02-15-ide-i-okruzheniya.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-02/02-15-ide-i-okruzheniya.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="How IDE, Python, and the environment are connected — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Overview: why the IDE does not own your environment, a simple model of code execution, and the difference between a notebook and a kernel in Jupyter." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-02/02-15-ide-i-okruzheniya.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How IDE, Python, and the environment are connected — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Overview: why the IDE does not own your environment, a simple model of code execution, and the difference between a notebook and a kernel in Jupyter." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"How IDE, Python, and the environment are connected — Python from Scratch — Cartesian School","description":"Overview: why the IDE does not own your environment, a simple model of code execution, and the difference between a notebook and a kernel in Jupyter.","url":"https://www.cartesianschool.org/en/chapters/chapter-02/02-15-ide-i-okruzheniya.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-02/02-15-ide-i-okruzheniya.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-02/02-15-ide-i-okruzheniya.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 2 · Installing Python</div><ul class="toc-list"><li><a href="/en/chapters/chapter-02/index.html">Let's get started</a></li><li><a href="/en/chapters/chapter-02/02-01-govorim-na-yazyke-kompyutera.html">What exactly are we installing?</a></li><li><a href="/en/chapters/chapter-02/02-04-terminal-shell-i-path.html">Terminal, shell and PATH</a></li><li><a href="/en/chapters/chapter-02/02-02-windows.html">Setting on Windows</a></li><li><a href="/en/chapters/chapter-02/02-03-mac.html">Installation on macOS</a></li><li><a href="/en/chapters/chapter-02/02-05-linux.html">Installation on Linux</a></li><li><a href="/en/chapters/chapter-02/02-06-kakoj-python-zapushen.html">Which Python is actually running</a></li><li><a href="/en/chapters/chapter-02/02-07-vscode-ustanovka-i-rasshireniya.html">VS Code: installation and extensions</a></li><li><a href="/en/chapters/chapter-02/02-08-vscode-konfiguraciya.html">VS Code: interpreter and workflow</a></li><li><a href="/en/chapters/chapter-02/02-09-pycharm.html">PyCharm: project, interpreter, environment</a></li><li><a href="/en/chapters/chapter-02/02-10-zachem-nuzhny-venv.html">Virtual environments — why they are needed</a></li><li><a href="/en/chapters/chapter-02/02-11-sozdanie-venv.html">Creating .venv</a></li><li><a href="/en/chapters/chapter-02/02-12-pervyj-paket.html">Installing your first package</a></li><li><a href="/en/chapters/chapter-02/02-13-pip-pipx-venv-virtualenv-uv.html">pip, pipx, venv, virtualenv, uv</a></li><li><a href="/en/chapters/chapter-02/02-14-conda-i-anaconda.html">conda, Miniconda, Miniforge, Anaconda</a></li><li><a class="active" href="/en/chapters/chapter-02/02-15-ide-i-okruzheniya.html">How IDE, Python and the environment are connected</a></li><li><a href="/en/chapters/chapter-02/02-16-diagnostika.html">Typical problems and diagnostics</a></li><li><a href="/en/chapters/chapter-02/02-17-rekomendacii-i-itogi.html">Recommendations Cartesian School and results</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-02/02-15-ide-i-okruzheniya.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-02/02-15-ide-i-okruzheniya.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-02/index.html">Chapter 2</a> / IDE and environments</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 2 · Let's install Python!</div>
+<h1>How IDE, Python and the environment are connected</h1>
+<p class="lede">We bring all the parts of the chapter together into one coherent picture — including a common source of confusion: the difference between a notebook and the Jupyter kernel.</p>
+<p>We have installed Python (2.3–2.5) and a code editor (2.7–2.9) and learned to create environments
+    (2.10–2.12). Now let's path it all together into one coherent picture — how these parts are actually
+    connected.</p>
+<h2 id="ide-ne-vladeet">Main idea: IDE does not own the environment</h2>
+<p>This should be stated directly: <strong>VS Code and PyCharm do not "contain" Python and  
+    packages</strong> — they just find on the disk an already existing interpreter (and its environment) and launch it in its name. The same environment <code class="inline">.venv</code>
+    can be equally used from VS Code, PyCharm, or a regular terminal — and the result will be the same, because what really works is not the editor, but the interpreter.</p>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto;display:flex;flex-direction:column;align-items:center"><svg aria-label="Three different “frontends” — the same environment behind them" data-diagram="block-diagram" role="img" style="width:100%;height:auto;max-width:516px" viewbox="0 0 516 240" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-1-arrowc" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#B9A0FC"></path></marker></defs><rect fill="#DBEAFE" height="60" rx="4" stroke="#2563EB" stroke-width="2" width="156" x="0.0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="13" font-weight="700" text-anchor="middle"><tspan x="78.0" y="44.0">VS Code</tspan></text><line stroke="#B9A0FC" stroke-width="2.5" x1="78.0" x2="78.0" y1="70" y2="120"></line><rect fill="#DBEAFE" height="60" rx="4" stroke="#2563EB" stroke-width="2" width="156" x="180.0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="13" font-weight="700" text-anchor="middle"><tspan x="258.0" y="44.0">PyCharm</tspan></text><line stroke="#B9A0FC" stroke-width="2.5" x1="258.0" x2="258.0" y1="70" y2="120"></line><rect fill="#DBEAFE" height="60" rx="4" stroke="#2563EB" stroke-width="2" width="156" x="360.0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="13" font-weight="700" text-anchor="middle"><tspan x="438.0" y="44.0">Standard terminal</tspan></text><line stroke="#B9A0FC" stroke-width="2.5" x1="438.0" x2="438.0" y1="70" y2="120"></line><line stroke="#B9A0FC" stroke-width="2.5" x1="78.0" x2="438.0" y1="120" y2="120"></line><path d="M258.0,120 V170" fill="none" marker-end="url(#en-svg-1-arrowc)" stroke="#5B24F9" stroke-width="2.5"></path><rect fill="#5B24F9" height="60" rx="4" stroke="#3B0FBF" stroke-width="2" width="240" x="138.0" y="170"></rect><text fill="#fff" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" text-anchor="middle"><tspan x="258.0" y="205.0">.venv project</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">Three different “frontends” — the same environment behind them</figcaption></figure>
+<h2 id="prostaya-model">Simple process model</h2>
+<p>When you run a file — it doesn't matter which editor or terminal — the same thing happens:</p>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><svg aria-label="Simple model: the interpreter searches for a package only in its own environment" data-diagram="process-flow" role="img" style="width:100%;height:auto;max-width:664px;" viewbox="0 0 664 152" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-2-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><rect fill="#EDE9FE" height="112" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="92.0" y="32">You write import</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="92.0" y="78">import requests</tspan></text><line marker-end="url(#en-svg-2-arrow)" stroke="#5B24F9" stroke-width="2" x1="190" x2="234" y1="66.0" y2="66.0"></line><rect fill="#EDE9FE" height="112" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="240" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="332.0" y="32">Interpreter</tspan><tspan x="332.0" y="50">searches for a package</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="332.0" y="78">in site-packages</tspan><tspan x="332.0" y="92">active environment</tspan></text><line marker-end="url(#en-svg-2-arrow)" stroke="#5B24F9" stroke-width="2" x1="430" x2="474" y1="66.0" y2="66.0"></line><rect fill="#EDE9FE" height="112" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="480" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="572.0" y="32">Found</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="572.0" y="78">→ code executes</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">Simple model: the interpreter searches for a package only in its own environment</figcaption></figure>
+<h2 id="jupyter-kernel">Notebooks: a notebook and a kernel are not the same thing either</h2>
+<p>With notebooks (<code class="inline">.ipynb</code>) another layer is added, which often
+    confuses: <strong>notebook</strong> — is the file itself with code and text cells, and
+    <strong>kernel</strong> (kernel) is a Python process running in the background that actually executes the code from the cells. The same notebook file can be opened and connected to different kernels — for example, to the kernel from project A's environment or project B's.</p>
+<p>Extension Jupyter in VS Code (section 2.7) directly warns: it <strong>is not
+    the core</strong> itself is just an interface that displays cells and sends their
+    code to the selected kernel. For a kernel to appear in the selection list at all, the corresponding environment
+    must have the package <code class="inline">jupyter</code>:</p>
+<div class="code-block">
+<div class="code-label"><span>Terminal (environment activated)</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>pip install jupyter</code></pre>
+</div>
+<p>After this, when opening <code class="inline">.ipynb</code>-file in VS Code, in the top-right corner you can select the kernel — the list will show something like
+    <code class="inline">Python 3.14.7 ('.venv': venv)</code>, clearly showing which exact environment it was taken from.</p>
+<div class="callout callout-debug">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div>
+<div class="callout-title">"Different packages in the notebook than in the terminal"</div>
+<div class="callout-body">If <code class="inline">import</code> works in a regular .py file but not in the notebook (or vice versa) — almost always a different kernel, that is, a different environment, is selected for the notebook. Check the kernel selection in the top-right corner of the notebook, just as you checked "Select Interpreter" in section 2.8.</div>
+</div>
+</div>
+<h2 id="itog-svyazi">The chapter in full</h2>
+<div class="summary-box">
+<h3>Who is who</h3>
+<ul><li><strong>The Python interpreter</strong> — a program that actually runs code.</li><li><strong>Virtual environment</strong> — an isolated set of packages tied to the interpreter.</li><li><strong>VS Code / PyCharm</strong> — editors that find and use the interpreter + environment but do not contain them inside themselves.</li><li><strong>pip / uv</strong> — install packages in the current active environment.</li><li><strong>Notebook</strong> — file with cells; <strong>kernel</strong> — process Python that executes them.</li></ul>
+</div>
+<div class="section-nav"><a href="/en/chapters/chapter-02/02-14-conda-i-anaconda.html"><div class="dir">← Back</div><div class="lbl">conda / Anaconda</div></a><a class="next" href="/en/chapters/chapter-02/02-16-diagnostika.html"><div class="dir">Next →</div><div class="lbl">Typical problems and diagnostics</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

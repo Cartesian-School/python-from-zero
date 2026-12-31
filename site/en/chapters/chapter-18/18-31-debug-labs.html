@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Debug Labs — typical drawing errors — Python from Scratch — Cartesian School</title>
+<meta content="Sixteen dissected bugs of the drawing app on Canvas: coordinates, preview, undo/redo, dialogs, JSON." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-18/18-31-debug-labs.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-18/18-31-debug-labs.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-18/18-31-debug-labs.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-18/18-31-debug-labs.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-18/18-31-debug-labs.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Debug Labs — typical drawing errors — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Sixteen dissected bugs of the drawing app on Canvas: coordinates, preview, undo/redo, dialogs, JSON." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-18/18-31-debug-labs.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Debug Labs — typical drawing errors — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Sixteen dissected bugs of the drawing app on Canvas: coordinates, preview, undo/redo, dialogs, JSON." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Debug Labs — typical drawing errors — Python from Scratch — Cartesian School","description":"Sixteen dissected bugs of the drawing app on Canvas: coordinates, preview, undo/redo, dialogs, JSON.","url":"https://www.cartesianschool.org/en/chapters/chapter-18/18-31-debug-labs.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-18/18-31-debug-labs.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-18/18-31-debug-labs.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 18 · Drawing</div><ul class="toc-list"><li><a href="/en/chapters/chapter-18/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-18/18-01-obyasnenie-nachalo.html">What are we building? Getting started</a></li><li><a href="/en/chapters/chapter-18/18-02-ekran-holst.html">Screen and canvas (Canvas)</a></li><li><a href="/en/chapters/chapter-18/18-03-menu-parametry.html">Toolbar and options</a></li><li><a href="/en/chapters/chapter-18/18-04-mysh-linii.html">Mouse position and drawing lines</a></li><li><a href="/en/chapters/chapter-18/18-05-figury.html">Squares, rectangles, circles, and ovals</a></li><li><a href="/en/chapters/chapter-18/18-06-razmer-cveta.html">Choose size and color</a></li><li><a href="/en/chapters/chapter-18/18-07-polnaya-programma-itogi.html">First complete program</a></li><li><a href="/en/chapters/chapter-18/18-08-mentalnaya-model.html">Canvas stores objects, not pixels</a></li><li><a href="/en/chapters/chapter-18/18-09-sistema-koordinat.html">Coordinate system Canvas</a></li><li><a href="/en/chapters/chapter-18/18-10-item-id.html">Item ID: that returns create_*</a></li><li><a href="/en/chapters/chapter-18/18-11-tegi.html">Tags: grouping and selecting elements</a></li><li><a href="/en/chapters/chapter-18/18-12-zhest-myshi.html">Life cycle of a mouse gesture</a></li><li><a href="/en/chapters/chapter-18/18-13-sostoyanie-risovaniya.html">Drawing state</a></li><li><a href="/en/chapters/chapter-18/18-14-karandash.html">Pencil: continuous stroke</a></li><li><a href="/en/chapters/chapter-18/18-15-instrument-liniya.html">"Line" tool</a></li><li><a href="/en/chapters/chapter-18/18-16-geometriya-pryamougolnika.html">Geometry of a rectangle</a></li><li><a href="/en/chapters/chapter-18/18-17-geometriya-ovala.html">Oval geometry</a></li><li><a href="/en/chapters/chapter-18/18-18-zhivoe-prevyu.html">Live preview: coords()</a></li><li><a href="/en/chapters/chapter-18/18-19-redaktirovanie-elementov.html">itemconfig, move, delete</a></li><li><a href="/en/chapters/chapter-18/18-20-poryadok-sloev.html">Order of overlay</a></li><li><a href="/en/chapters/chapter-18/18-21-sistema-cveta.html">Color system</a></li><li><a href="/en/chapters/chapter-18/18-22-tolschina-kisti.html">Brush thickness</a></li><li><a href="/en/chapters/chapter-18/18-23-lastik.html">Eraser</a></li><li><a href="/en/chapters/chapter-18/18-24-otmena-deystviy.html">Undo actions (Undo)</a></li><li><a href="/en/chapters/chapter-18/18-25-povtor-deystviy.html">Repeating actions (Redo)</a></li><li><a href="/en/chapters/chapter-18/18-26-ochistka-holsta.html">Clearing the canvas</a></li><li><a href="/en/chapters/chapter-18/18-27-goryachie-klavishi.html">Hotkeys</a></li><li><a href="/en/chapters/chapter-18/18-28-stroka-sostoyaniya.html">Status line</a></li><li><a href="/en/chapters/chapter-18/18-29-arhitektura-paintapp.html">Architecture PaintApp</a></li><li><a href="/en/chapters/chapter-18/18-30-sohranenie-json.html">Saving and loading JSON</a></li><li><a class="active" href="/en/chapters/chapter-18/18-31-debug-labs.html">Debug Labs</a></li><li><a href="/en/chapters/chapter-18/18-32-paint-pro-itogi.html">Paint Pro — chapter summary</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/18-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-02: Practice</a></li><li><a href="/en/practice/18-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-03: Practice</a></li><li><a href="/en/practice/18-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-04: Practice</a></li><li><a href="/en/practice/18-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-05: Practice</a></li><li><a href="/en/practice/18-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-06: Practice</a></li><li><a href="/en/practice/18-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-07: Practice</a></li><li><a href="/en/practice/18-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-09: Practice</a></li><li><a href="/en/practice/18-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-10: Practice</a></li><li><a href="/en/practice/18-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-11: Practice</a></li><li><a href="/en/practice/18-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-12: Practice</a></li><li><a href="/en/practice/18-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-13: Practice</a></li><li><a href="/en/practice/18-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-14: Practice</a></li><li><a href="/en/practice/18-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-15: Practice</a></li><li><a href="/en/practice/18-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-16: Practice</a></li><li><a href="/en/practice/18-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-17: Practice</a></li><li><a href="/en/practice/18-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-18: Practice</a></li><li><a href="/en/practice/18-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-19: Practice</a></li><li><a href="/en/practice/18-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-20: Practice</a></li><li><a href="/en/practice/18-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-21: Practice</a></li><li><a href="/en/practice/18-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-22: Practice</a></li><li><a href="/en/practice/18-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-23: Practice</a></li><li><a href="/en/practice/18-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-24: Practice</a></li><li><a href="/en/practice/18-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-25: Practice</a></li><li><a href="/en/practice/18-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-26: Practice</a></li><li><a href="/en/practice/18-27/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-27: Practice</a></li><li><a href="/en/practice/18-28/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-28: Practice</a></li><li><a href="/en/practice/18-29/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-29: Practice</a></li><li><a href="/en/practice/18-30/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-30: Practice</a></li><li><a href="/en/practice/18-31/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-31: Practice</a></li><li><a href="/en/practice/18-32/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-32: Practice</a></li></ul><div class="sidebar-title">Source code</div><ul class="toc-list"><li><a href="../../../projects/tkinter/paint-app/paint_app_basic.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> paint_app_basic.py — first prototype (18.7)</a></li><li><a href="../../../projects/tkinter/paint-app/paint_app.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> paint_app.py — final version Pro (18.32)</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-18/18-31-debug-labs.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-18/18-31-debug-labs.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-18/index.html">Chapter 18</a> / Debug Labs</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 18 · Testing</div>
+<h1>Debug Labs — typical drawing program errors</h1>
+<p class="lede">Every bug here occurs in real student projects — learn to recognize the symptom before you open the debugger.</p>
+<p>A small collection of typical bugs in Canvas drawing programs — each with a symptom and
+    a fix. You have already seen some of them earlier in the chapter; here they are collected as reference.</p>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 1: Y grows upward, like Turtle</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>turtle_privychka.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> on_drag(event):
+    <span class="tok-com"># 'usual' logic: the higher on the screen, the MORE Y</span>
+    <span class="tok-kw">if</span> event.y &gt; start_y:
+        status.config(text=<span class="tok-str">"Moving UP"</span>)  <span class="tok-com"># incorrect for Canvas!</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Курсор двигается вниз по экрану, а статус говорит 'ВВЕРХ' —
+# логика была написана в терминах Turtle, а не Canvas.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>On a Canvas, Y increases DOWN (section 18.9) — <code class="inline">event.y &gt; start_y</code> means "the cursor is lower than it was", not higher. Carrying over your Turtle intuition without flipping the sign is a common mistake, especially for people who already drew confidently with Turtle in Chapters 6–7.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>canvas_napravlenie.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> on_drag(event):
+    <span class="tok-kw">if</span> event.y &gt; start_y:
+        status.config(text=<span class="tok-str">"Moving DOWN"</span>)  <span class="tok-com"># correct: Y grows downward</span></code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 2: Did not remember the start point of the gesture</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>zabyli_start.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> on_press(event):
+    <span class="tok-kw">pass</span>  <span class="tok-com"># forgot to save event.x, event.y</span>
+
+<span class="tok-kw">def</span> on_drag(event):
+    canvas.create_line(start_x, start_y, event.x, event.y)  <span class="tok-com"># start_x is not defined</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># NameError: name 'start_x' is not defined —
+# программа падает на первом же движении мыши после нажатия.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p><code class="inline">on_press()</code> must preserve the starting point (section 18.12) — without it <code class="inline">on_drag()</code> simply cannot know where to draw the line or the shape preview.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>sohranili_start.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> on_press(event):
+    <span class="tok-kw">global</span> start_x, start_y
+    start_x, start_y = event.x, event.y</code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 3: &amp;lt;Motion&amp;gt; instead of &amp;lt;B1-Motion&amp;gt;</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>lyuboe_dvizhenie.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>canvas.bind(<span class="tok-str">"&lt;Motion&gt;"</span>, on_drag)   <span class="tok-com"># will trigger on ANY mouse movement</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Линия рисуется, даже если кнопка мыши вообще не нажата —
+# достаточно просто провести курсором над холстом.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p><code class="inline">&lt;Motion&gt;</code> reacts to any mouse movement over the widget. For drawing only during dragging, you need exactly <code class="inline">&lt;B1-Motion&gt;</code> — section 18.12 explains the difference.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>b1_motion.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>canvas.bind(<span class="tok-str">"&lt;B1-Motion&gt;"</span>, on_drag)   <span class="tok-com"># only when holding down the left button</span></code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 4: Thousands of unconnected points instead of a line</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>tochki_vmesto_linii.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> on_drag(event):
+    canvas.create_oval(
+        event.x - <span class="tok-num">2</span>, event.y - <span class="tok-num">2</span>, event.x + <span class="tok-num">2</span>, event.y + <span class="tok-num">2</span>,
+        fill=<span class="tok-str">"black"</span>,
+    )</code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Быстрое движение мыши оставляет заметные разрывы между кружками —
+# штрих выглядит рваным, а не гладким.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>The circle for each individual event does not consider the path BETWEEN two consecutive points. Section 18.14 shows the solution — connect the new point to the previous one via <code class="inline">create_line()</code>.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>linii_mezhdu_tochkami.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> on_drag(event):
+    canvas.create_line(last_x, last_y, event.x, event.y, width=<span class="tok-num">3</span>, capstyle=tk.ROUND)
+    <span class="tok-com"># last_x, last_y are updated after each segment</span></code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 5: The preview is recreated for each Motion unnecessarily</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>peresozdanie_prevyu.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> on_drag(event):
+    canvas.delete(preview_id)
+    preview_id = canvas.create_rectangle(start_x, start_y, event.x, event.y)</code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Работает, но на каждое из десятков событий Motion в секунду
+# Canvas выбрасывает и заново строит один и тот же элемент.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>Delete and recreate — not an error in the sense of "broken", but extra work: Canvas already has <code class="inline">coords()</code> specifically for updating an existing element (section 18.18) — without recreating.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>coords_vmesto_peresozdaniya.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> on_drag(event):
+    canvas.coords(preview_id, start_x, start_y, event.x, event.y)</code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 6: Lost id preview shapes</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>poteryan_id.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> on_press(event):
+    canvas.create_rectangle(event.x, event.y, event.x, event.y, dash=(<span class="tok-num">4</span>, <span class="tok-num">2</span>))
+    <span class="tok-com"># id not saved — preview_id did not appear anywhere</span>
+
+<span class="tok-kw">def</span> on_drag(event):
+    canvas.coords(preview_id, ...)  <span class="tok-com"># NameError: preview_id is not defined</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># NameError на первом же движении мыши —
+# ссылаться не на что, id черновой фигуры потерян.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p><code class="inline">create_*()</code> returns <code class="inline">item_id</code> (section 18.10), but only if it is SAVED — otherwise, the figure will be drawn, but there will be nothing to refer to it later.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>sohranili_id.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> on_press(event):
+    <span class="tok-kw">global</span> preview_id
+    preview_id = canvas.create_rectangle(event.x, event.y, event.x, event.y, dash=(<span class="tok-num">4</span>, <span class="tok-num">2</span>))</code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 7: Rectangle 'flips' when dragged up-left</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>ne_normalizovano.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> get_bounds():
+    <span class="tok-kw">return</span> start_x, start_y, current_x, current_y  <span class="tok-com"># regardless of direction</span>
+
+left, top, right, bottom = get_bounds()
+<span class="tok-kw">if</span> left &gt; right:
+    <span class="tok-kw">raise</span> ValueError(<span class="tok-str">"it is impossible"</span>)  <span class="tok-com"># but dragging up-left gives exactly this!</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Приложение падает с ValueError, если пользователь начал
+# перетаскивание из правого нижнего угла будущей фигуры.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>The mouse can be dragged in any of the four directions (section 18.16) — code expecting <code class="inline">left &lt;= right</code> without prior normalization, works only for one of the four directions.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>normalizovano.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>left, top, right, bottom = normalize_bounds(start_x, start_y, current_x, current_y)
+<span class="tok-com"># now left &lt;= right and top &lt;= bottom are guaranteed, regardless of direction</span></code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 8: item_id used as a list index</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>id_kak_indeks.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>shapes = []
+item_id = canvas.create_rectangle(<span class="tok-num">10</span>, <span class="tok-num">10</span>, <span class="tok-num">50</span>, <span class="tok-num">50</span>)
+shapes.append(<span class="tok-str">"rectangle"</span>)
+<span class="tok-fn">print</span>(shapes[item_id])   <span class="tok-com"># IndexError if item_id is greater than len(shapes) - 1</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># IndexError: list index out of range —
+# item_id не совпадает с порядковым номером в собственном списке кода.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p><code class="inline">item_id</code> — internal number Canvas (section 18.10), not the position in your own list of shapes. Use it as an index <code class="inline">shapes[item_id]</code> will match only by chance.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>id_kak_klyuch_slovarya.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>shapes_by_id = {}
+item_id = canvas.create_rectangle(<span class="tok-num">10</span>, <span class="tok-num">10</span>, <span class="tok-num">50</span>, <span class="tok-num">50</span>)
+shapes_by_id[item_id] = <span class="tok-str">"rectangle"</span>   <span class="tok-com"># dictionary — id as KEY, not an index</span></code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 9: Undo only removes the last segment of the stroke, not the entire stroke</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>chastichnaya_otmena.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> undo(self):
+    item_id = self.undo_stack.pop()   <span class="tok-com"># assumes ONE id per action</span>
+    self.canvas.delete(item_id)</code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># После Ctrl+Z длинный карандашный штрих теряет только
+# последний маленький отрезок, а не исчезает целиком.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>One pencil stroke is MANY segments <code class="inline">create_line()</code> (section 18.14), not a single element. Undo must store list id (or shapes) for EACH action entirely, not just one id (section 18.24).</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>otmena_celym_deystviem.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> undo(self):
+    shapes = self.undo_stack.pop()   <span class="tok-com"># list of shapes for ONE action</span>
+    <span class="tok-kw">del</span> self.document[<span class="tok-fn">len</span>(self.document) - <span class="tok-fn">len</span>(shapes):]
+    self.render_document()</code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 10: Redo resurrects an unrelated action</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>redo_bez_ochistki.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> _commit_action(self, shapes):
+    self.document.extend(shapes)
+    self.undo_stack.append(shapes)
+    <span class="tok-com"># forgot self.redo_stack.clear()</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Undo, затем новый рисунок, затем Redo —
+# и на холсте внезапно появляется фигура, никак не связанная с текущим рисунком.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>If after Undo something new is drawn, the old branch redo no longer corresponds to the current document. Section 18.25 requires explicitly clearing <code class="inline">redo_stack</code> on any new action.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>redo_s_ochistkoj.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> _commit_action(self, shapes):
+    self.document.extend(shapes)
+    self.undo_stack.append(shapes)
+    self.redo_stack.clear()</code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 11: Cleared the canvas, but not the history</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>ochistka_bez_istorii.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> clear_canvas(self):
+    self.canvas.delete(<span class="tok-str">"all"</span>)
+    self.document.clear()
+    <span class="tok-com"># undo_stack and redo_stack are untouched!</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># После 'Очистить' нажатие Ctrl+Z не делает ничего видимого —
+# а следующий Ctrl+Y возвращает на холст фигуры, которые
+# пользователь только что удалил кнопкой 'Очистить'.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>Silent error: <code class="inline">del document[len(document) - len(shapes):]</code> on an empty document — this is <code class="inline">del document[-3:]</code>, which deletes nothing and breaks nothing. But the undone "action" goes to <code class="inline">redo_stack</code>, and the next Ctrl+Y returns shapes deleted by the “Clear” button to the canvas. History describes a document that no longer exists: as soon as <code class="inline">document</code> cleaned up, <code class="inline">undo_stack</code> and <code class="inline">redo_stack</code> must be cleared together with it (section 18.26).</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>ochistka_s_istoriej.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> clear_canvas(self):
+    self.document.clear()
+    self.undo_stack.clear()
+    self.redo_stack.clear()
+    self.render_document()</code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 12: Cancel colorchooser records None as color</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>otmena_colorchooser.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> choose_custom_color(self):
+    _rgb, hex_color = colorchooser.askcolor()
+    self.set_color(hex_color)   <span class="tok-com"># did not check hex_color on None!</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Пользователь нажал 'Отмена' в диалоге —
+# следующая же попытка нарисовать линию падает: fill=None недопустим.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p><code class="inline">askcolor()</code> returns <code class="inline">(None, None)</code> if it is cancelled (section 18.21), assigning that as the current color without checking would break drawing at the very next attempt.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>proverka_otmeny.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> choose_custom_color(self):
+    _rgb, hex_color = colorchooser.askcolor()
+    <span class="tok-kw">if</span> hex_color <span class="tok-kw">is</span> <span class="tok-kw">not</span> <span class="tok-kw">None</span>:
+        self.set_color(hex_color)</code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 13: Cancel the save dialog — Path('') instead of exiting</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>otmena_sohraneniya.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> save_document(self):
+    path_str = filedialog.asksaveasfilename()
+    Path(path_str).write_text(...)   <span class="tok-com"># did not check for empty string!</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Пользователь нажал 'Отмена' в диалоге сохранения —
+# программа пытается записать файл по пути текущей директории.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p><code class="inline">asksaveasfilename()</code>/<code class="inline">askopenfilename()</code> returns an empty string on cancel, rather than <code class="inline">None</code> and not exception (section 18.30) — the code must check this before using the path.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>proverka_otmeny_faila.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> save_document(self):
+    path_str = filedialog.asksaveasfilename()
+    <span class="tok-kw">if</span> <span class="tok-kw">not</span> path_str:
+        <span class="tok-kw">return</span>
+    Path(path_str).write_text(...)</code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 14: JSON loaded, but Canvas not redrawn</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>zagruzka_bez_render.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> load_from_path(self, path):
+    data = json.loads(path.read_text(encoding=<span class="tok-str">"utf-8"</span>))
+    self.document = [Shape.from_dict(item) <span class="tok-kw">for</span> item <span class="tok-kw">in</span> data[<span class="tok-str">"items"</span>]]
+    <span class="tok-com"># forgot self.render_document()!</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># self.document правильно заполнен новыми фигурами,
+# но на экране всё ещё виден старый рисунок — или пустой холст.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>As in Chapter 17: changing the model without calling a render does not reach the screen. <code class="inline">load_from_path()</code> must end <code class="inline">render_document()</code> (section 18.30).</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>zagruzka_s_render.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> load_from_path(self, path):
+    data = json.loads(path.read_text(encoding=<span class="tok-str">"utf-8"</span>))
+    shapes = [Shape.from_dict(item) <span class="tok-kw">for</span> item <span class="tok-kw">in</span> data[<span class="tok-str">"items"</span>]]
+    self.document = shapes
+    self.undo_stack.clear()
+    self.redo_stack.clear()
+    self.render_document()   <span class="tok-com"># without this line, the screen won't recognize the load</span>
+    <span class="tok-com"># (full version with damaged file handling — in section 18.30)</span></code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 16: A corrupted file erases the current drawing</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>zagruzka_bez_proverki.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> load_from_path(self, path):
+    data = json.loads(path.read_text(encoding=<span class="tok-str">"utf-8"</span>))
+    self.document = [Shape.from_dict(i) <span class="tok-kw">for</span> i <span class="tok-kw">in</span> data[<span class="tok-str">"items"</span>]]  <span class="tok-com"># already replaced!</span>
+    self.undo_stack.clear()
+    self.render_document()   <span class="tok-com"># ...and only here do we fall on bad color</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Открыли чужой JSON — рисунок, над которым работали час, исчез,
+# Ctrl+Z его не возвращает, а каждая новая линия снова падает:
+# _tkinter.TclError: unknown color name "not-a-color"</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>Document replaced BEFORE it became known that the file is being drawn. Parse the file into a local variable and assign <code class="inline">self.document</code> only after success (section 18.30) — otherwise one attempt to open the wrong file takes away the drawing, history, and the ability to continue drawing.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>zagruzka_s_proverkoj.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> load_from_path(self, path):
+    <span class="tok-kw">try</span>:
+        data = json.loads(path.read_text(encoding=<span class="tok-str">"utf-8"</span>))
+        shapes = [Shape.from_dict(i) <span class="tok-kw">for</span> i <span class="tok-kw">in</span> data[<span class="tok-str">"items"</span>]]
+        <span class="tok-kw">for</span> shape <span class="tok-kw">in</span> shapes:
+            self.canvas.winfo_rgb(shape.color)
+    <span class="tok-kw">except</span> (json.JSONDecodeError, KeyError, TypeError, ValueError, tk.TclError) <span class="tok-kw">as</span> exc:
+        messagebox.showerror(<span class="tok-str">'Failed to open file'</span>, <span class="tok-fn">str</span>(exc))
+        <span class="tok-kw">return</span>
+    self.document = shapes
+    self.render_document()</code></pre>
+</div>
+</div>
+</div>
+<figure style="margin:24px 0">
+<img alt="Real window: the same application in enlarged form — the canvas takes up more space, but previously drawn shapes remain the same size in the same absolute coordinates" src="/assets/img/chapter-18/output/resized-window.png" style="width:100%;height:auto;border-radius:var(--radius-lg,20px);border:1px solid var(--color-border-default,#ddd);display:block" width="460"/>
+<figcaption style="text-align:center;font-size:13px;color:var(--color-text-muted,#6B6B7D);margin-top:8px">Real window after scaling: the canvas became larger, but the drawn figures did not grow with it — exactly what Debug Lab 15 below shows.</figcaption>
+</figure>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 15: Resizing the window does not scale the drawing</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>resize_kak_masshtab.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-com"># expectation: if you stretch the window, the old shapes will grow along with it</span>
+canvas.grid(row=<span class="tok-num">1</span>, column=<span class="tok-num">0</span>, sticky=<span class="tok-str">"nsew"</span>)
+<span class="tok-com"># ...but nobody recalculates the existing create_line/rectangle/oval coordinates</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Сам виджет Canvas становится больше вместе с окном —
+# но уже нарисованные фигуры остаются в прежних абсолютных координатах, не растут.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p><code class="inline">sticky="nsew"</code> and row/column weights (chapter 17) make the WIDGET grow itself Canvas — it is not the same as automatic scaling of coordinates of already drawn shapes. Section 18.29 clearly analyzes this difference: an enlarged canvas does not automatically mean an enlarged drawing.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>resize_kak_bolshe_mesta.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-com"># Honest model: an enlarged window gives MORE SPACE for new pieces,</span>
+<span class="tok-com"># and does not stretch the existing ones — if you need the latter, the coordinates</span>
+<span class="tok-com"># would have to be recalculated manually when resizing.</span></code></pre>
+</div>
+</div>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: reproducing and fixing drawing-app bugs</div>
+<div class="nc-sub">Automatic check — Debug Lab 11 (cleaning and history) and Debug Lab 10 (redo after new action)</div>
+<div class="practice-inline-status" data-lesson-id="18-31"></div>
+</div>
+<a class="nc-btn" href="/en/practice/18-31/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["18-31"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="18-31"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-18/18-30-sohranenie-json.html"><div class="dir">← Back</div><div class="lbl">Saving and loading</div></a><a class="next" href="/en/chapters/chapter-18/18-32-paint-pro-itogi.html"><div class="dir">Next →</div><div class="lbl">Paint Pro — chapter summary</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

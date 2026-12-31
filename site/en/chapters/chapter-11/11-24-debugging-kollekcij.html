@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Debugging collections: 14 typical errors — Python from Scratch — Cartesian School</title>
+<meta content="14 named typical mistakes when working with lists, tuples, sets, and dictionaries — with examples and explanations." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-11/11-24-debugging-kollekcij.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-11/11-24-debugging-kollekcij.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-11/11-24-debugging-kollekcij.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-11/11-24-debugging-kollekcij.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-11/11-24-debugging-kollekcij.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Debugging collections: 14 typical errors — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="14 named typical mistakes when working with lists, tuples, sets, and dictionaries — with examples and explanations." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-11/11-24-debugging-kollekcij.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Debugging collections: 14 typical errors — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="14 named typical mistakes when working with lists, tuples, sets, and dictionaries — with examples and explanations." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Debugging collections: 14 typical errors — Python from Scratch — Cartesian School","description":"14 named typical mistakes when working with lists, tuples, sets, and dictionaries — with examples and explanations.","url":"https://www.cartesianschool.org/en/chapters/chapter-11/11-24-debugging-kollekcij.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-11/11-24-debugging-kollekcij.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-11/11-24-debugging-kollekcij.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 11 · Data</div><ul class="toc-list"><li><a href="/en/chapters/chapter-11/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-11/11-11-zachem-hranit-mnogo.html">Why store many values</a></li><li><a href="/en/chapters/chapter-11/11-01-spiski-osnovy.html">Lists: basics</a></li><li><a href="/en/chapters/chapter-11/11-02-srezy-spiskov.html">List slices</a></li><li><a href="/en/chapters/chapter-11/11-12-izmenyaem-spisok.html">Changing list</a></li><li><a href="/en/chapters/chapter-11/11-13-append-extend-insert.html">append, extend, insert</a></li><li><a href="/en/chapters/chapter-11/11-14-remove-pop-clear.html">remove, pop, clear, del</a></li><li><a href="/en/chapters/chapter-11/11-03-operacii-so-spiskami.html">Powerful list operations</a></li><li><a href="/en/chapters/chapter-11/11-15-spiski-i-cikly.html">Lists and Loops</a></li><li><a href="/en/chapters/chapter-11/11-16-ssylki-aliasing.html">References, aliasing, == and is</a></li><li><a href="/en/chapters/chapter-11/11-17-kopirovanie-spiskov.html">Copying lists</a></li><li><a href="/en/chapters/chapter-11/11-04-eshche-o-spiskah.html">More about lists</a></li><li><a href="/en/chapters/chapter-11/11-05-mini-proekt-zvezda.html">Mini-project: multicolored star</a></li><li><a href="/en/chapters/chapter-11/11-06-kortezhi.html">Tuples</a></li><li><a href="/en/chapters/chapter-11/11-18-zip-i-raspakovka.html">zip() and unpacking</a></li><li><a href="/en/chapters/chapter-11/11-07-mnozhestva.html">Sets</a></li><li><a href="/en/chapters/chapter-11/11-19-mnozhestva-operacii.html">Set operations and hashability</a></li><li><a href="/en/chapters/chapter-11/11-08-slovari.html">Dictionaries</a></li><li><a href="/en/chapters/chapter-11/11-20-slovari-metody.html">Dictionary methods</a></li><li><a href="/en/chapters/chapter-11/11-21-vlozhennye-struktury.html">Nested structures</a></li><li><a href="/en/chapters/chapter-11/11-22-preobrazovaniya-i-comprehensions.html">Transformations and comprehensions</a></li><li><a href="/en/chapters/chapter-11/11-09-mini-proekt-cveta.html">Mini-project: infinite colors</a></li><li><a href="/en/chapters/chapter-11/11-23-vybor-struktury.html">How to choose the correct structure</a></li><li><a class="active" href="/en/chapters/chapter-11/11-24-debugging-kollekcij.html">Debugging collections</a></li><li><a href="/en/chapters/chapter-11/11-25-slovar-chastoty-slov.html">Mini-project: word frequency</a></li><li><a href="/en/chapters/chapter-11/11-26-mini-proekty-kollekcii.html">Mini-projects with collections</a></li><li><a href="/en/chapters/chapter-11/11-10-mini-proekt-perestanovka-itogi.html">Name permutation and results</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/11-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-11: Practice</a></li><li><a href="/en/practice/11-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-01: Practice</a></li><li><a href="/en/practice/11-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-02: Practice</a></li><li><a href="/en/practice/11-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-12: Practice</a></li><li><a href="/en/practice/11-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-13: Practice</a></li><li><a href="/en/practice/11-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-14: Practice</a></li><li><a href="/en/practice/11-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-03: Practice</a></li><li><a href="/en/practice/11-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-15: Practice</a></li><li><a href="/en/practice/11-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-16: Practice</a></li><li><a href="/en/practice/11-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-17: Practice</a></li><li><a href="/en/practice/11-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-04: Practice</a></li><li><a href="/en/practice/11-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-05: Practice</a></li><li><a href="/en/practice/11-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-06: Practice</a></li><li><a href="/en/practice/11-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-18: Practice</a></li><li><a href="/en/practice/11-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-07: Practice</a></li><li><a href="/en/practice/11-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-19: Practice</a></li><li><a href="/en/practice/11-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-08: Practice</a></li><li><a href="/en/practice/11-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-20: Practice</a></li><li><a href="/en/practice/11-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-21: Practice</a></li><li><a href="/en/practice/11-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-22: Practice</a></li><li><a href="/en/practice/11-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-09: Practice</a></li><li><a href="/en/practice/11-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-23: Practice</a></li><li><a href="/en/practice/11-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-24: Practice</a></li><li><a href="/en/practice/11-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-25: Practice</a></li><li><a href="/en/practice/11-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-26: Practice</a></li><li><a href="/en/practice/11-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-10: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-11/11-24-debugging-kollekcij.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-11/11-24-debugging-kollekcij.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-11/index.html">Chapter 11</a> / Debugging collections</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 11 · A lot of information!</div>
+<h1>Debugging Collections: 14 Common Mistakes</h1>
+<p class="lede">IndexError, KeyError, confusion append/extend, aliasing, shallow copy, and other traps — in one place, with examples and analysis.</p>
+<p>14 typical mistakes when working with lists, tuples, sets, and dictionaries — each with
+    example and explanation. The first two will be analyzed separately with the diagram, the rest — compactly.</p>
+<h2>IndexError — visually</h2>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><div style="display:flex;justify-content:center"><div style="display:inline-block"><svg aria-label="items = ['A', 'B', 'C'] — allowed indices are only 0, 1, 2 (and -1, -2, -3)" role="img" style="width:100%;height:auto;max-width:188px" viewbox="0 0 188 114" xmlns="http://www.w3.org/2000/svg"><rect fill="#fff" height="52" rx="10" stroke="#0D0230" stroke-width="1.5" width="52" x="10" y="26"></rect><text fill="#0D0230" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="700" text-anchor="middle" x="36.0" y="58.0">A</text><text fill="#5B24F9" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="middle" x="36.0" y="17">0</text><text fill="#DB2777" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="middle" x="36.0" y="96">-3</text><rect fill="#fff" height="52" rx="10" stroke="#0D0230" stroke-width="1.5" width="52" x="68" y="26"></rect><text fill="#0D0230" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="700" text-anchor="middle" x="94.0" y="58.0">B</text><text fill="#5B24F9" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="middle" x="94.0" y="17">1</text><text fill="#DB2777" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="middle" x="94.0" y="96">-2</text><rect fill="#fff" height="52" rx="10" stroke="#0D0230" stroke-width="1.5" width="52" x="126" y="26"></rect><text fill="#0D0230" font-family="'JetBrains Mono', monospace" font-size="15" font-weight="700" text-anchor="middle" x="152.0" y="58.0">C</text><text fill="#5B24F9" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="middle" x="152.0" y="17">2</text><text fill="#DB2777" font-family="'JetBrains Mono', monospace" font-size="12" font-weight="700" text-anchor="middle" x="152.0" y="96">-1</text></svg></div></div><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">items = ['A', 'B', 'C'] — allowed indices are only 0, 1, 2 (and -1, -2, -3)</figcaption></figure>
+<div class="code-block">
+<div class="code-label"><span>indexerror.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>items = [<span class="tok-str">'A'</span>, <span class="tok-str">'B'</span>, <span class="tok-str">'C'</span>]
+<span class="tok-fn">print</span>(items[<span class="tok-num">3</span>])
+<span class="tok-com"># IndexError: list index out of range</span></code></pre>
+</div>
+<h2>KeyError — visually</h2>
+<figure style="margin:24px 0;padding:20px 20px 12px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto;display:flex;flex-direction:column;align-items:center"><svg aria-label="student only has the key 'name' — accessing by the key 'email' finds nothing and causes KeyError" data-diagram="reference-diagram" role="img" style="width:100%;height:auto;max-width:370px" viewbox="0 0 370 90" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-28-arrowns" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700"><tspan x="0" y="45.0">'name'</tspan></text><line marker-end="url(#en-svg-28-arrowns)" stroke="#5B24F9" stroke-width="2.5" x1="140" x2="192" y1="39.0" y2="39.0"></line><rect fill="#EDE9FE" height="46" rx="4" stroke="#5B24F9" stroke-width="2" width="160" x="200" y="16"></rect><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle"><tspan x="280.0" y="44.0">'Anna'</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">student only has the key 'name' — accessing by the key 'email' finds nothing and causes KeyError</figcaption></figure>
+<div class="code-block">
+<div class="code-label"><span>keyerror.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>student = {<span class="tok-str">'name'</span>: <span class="tok-str">'Anna'</span>}
+<span class="tok-fn">print</span>(student[<span class="tok-str">'email'</span>])
+<span class="tok-com"># KeyError: 'email'</span></code></pre>
+</div>
+<h2>Another 12 typical mistakes</h2>
+<div style="margin:20px 0;padding:18px 20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px)">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:15px;color:#DB2777;margin-bottom:10px">1 · IndexError</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>items = [<span class="tok-str">'A'</span>, <span class="tok-str">'B'</span>, <span class="tok-str">'C'</span>]
+<span class="tok-fn">print</span>(items[<span class="tok-num">3</span>])</code></pre>
+</div>
+<p style="margin-top:10px">Acceptable indices — from 0 to len(items)-1 = 2. Index 3 does not exist.</p>
+</div>
+<div style="margin:20px 0;padding:18px 20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px)">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:15px;color:#DB2777;margin-bottom:10px">2 · KeyError</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>student = {<span class="tok-str">'name'</span>: <span class="tok-str">'Anna'</span>}
+<span class="tok-fn">print</span>(student[<span class="tok-str">'email'</span>])</code></pre>
+</div>
+<p style="margin-top:10px">There is no such key in the dictionary. Safer: student.get('email').</p>
+</div>
+<div style="margin:20px 0;padding:18px 20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px)">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:15px;color:#DB2777;margin-bottom:10px">3 · ValueError from index()/remove()</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>fruits = [<span class="tok-str">'apple'</span>, <span class="tok-str">'banana'</span>]
+fruits.remove(<span class="tok-str">'cherry'</span>)</code></pre>
+</div>
+<p style="margin-top:10px">'cherry' is not in the list — remove() searches by value and does not find it. Check through in before calling.</p>
+</div>
+<div style="margin:20px 0;padding:18px 20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px)">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:15px;color:#DB2777;margin-bottom:10px">4 · TypeError: unhashable type</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>bad = {[<span class="tok-num">1</span>, <span class="tok-num">2</span>]: <span class="tok-str">'value'</span>}</code></pre>
+</div>
+<p style="margin-top:10px">A list cannot be used as a dictionary key (or a set element) — it is modified, and therefore not hashed (§11.16).</p>
+</div>
+<div style="margin:20px 0;padding:18px 20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px)">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:15px;color:#DB2777;margin-bottom:10px">5 · append() instead of extend()</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>a = [<span class="tok-num">1</span>, <span class="tok-num">2</span>]
+a.append([<span class="tok-num">3</span>, <span class="tok-num">4</span>])
+<span class="tok-fn">print</span>(a)   <span class="tok-com"># [1, 2, [3, 4]], not [1, 2, 3, 4]</span></code></pre>
+</div>
+<p style="margin-top:10px">append() always adds one object. To add items FROM the list — you need extend().</p>
+</div>
+<div style="margin:20px 0;padding:18px 20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px)">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:15px;color:#DB2777;margin-bottom:10px">6 · x = x.sort() — loss of the list</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>numbers = [<span class="tok-num">3</span>, <span class="tok-num">1</span>, <span class="tok-num">2</span>]
+numbers = numbers.sort()
+<span class="tok-fn">print</span>(numbers)   <span class="tok-com"># None</span></code></pre>
+</div>
+<p style="margin-top:10px">sort() mutates list in place and returns None. Assigning the result back erases list.</p>
+</div>
+<div style="margin:20px 0;padding:18px 20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px)">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:15px;color:#DB2777;margin-bottom:10px">7 · Aliasing instead of a copy</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>a = [<span class="tok-num">1</span>, <span class="tok-num">2</span>, <span class="tok-num">3</span>]
+b = a
+b.append(<span class="tok-num">4</span>)
+<span class="tok-fn">print</span>(a)   <span class="tok-com"># also [1, 2, 3, 4]!</span></code></pre>
+</div>
+<p style="margin-top:10px">b = a does not copy list — both names refer to the same object (§11.9). You need b = a.copy().</p>
+</div>
+<div style="margin:20px 0;padding:18px 20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px)">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:15px;color:#DB2777;margin-bottom:10px">8 · Shallow copy and nested list</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>original = [[<span class="tok-num">1</span>, <span class="tok-num">2</span>]]
+copy_ = original.copy()
+copy_[<span class="tok-num">0</span>][<span class="tok-num">0</span>] = <span class="tok-num">99</span>
+<span class="tok-fn">print</span>(original)   <span class="tok-com"># [[99, 2]] — also changed!</span></code></pre>
+</div>
+<p style="margin-top:10px">.copy() copies only the outer list — nested lists remain shared (§11.10). copy.deepcopy(). is needed</p>
+</div>
+<div style="margin:20px 0;padding:18px 20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px)">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:15px;color:#DB2777;margin-bottom:10px">9 · [[0]*3]*3 — a shared row</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>grid = [[<span class="tok-num">0</span>] * <span class="tok-num">3</span>] * <span class="tok-num">3</span>
+grid[<span class="tok-num">0</span>][<span class="tok-num">0</span>] = <span class="tok-num">1</span>
+<span class="tok-fn">print</span>(grid)   <span class="tok-com"># ALL lines changed</span></code></pre>
+</div>
+<p style="margin-top:10px">*3 copies a reference to the same internal list three times. Use [[0]*3 for _ in range(3)].</p>
+</div>
+<div style="margin:20px 0;padding:18px 20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px)">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:15px;color:#DB2777;margin-bottom:10px">10 · Changing the list during iteration</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>items = [<span class="tok-num">1</span>, <span class="tok-num">2</span>, <span class="tok-num">3</span>, <span class="tok-num">4</span>]
+<span class="tok-kw">for</span> x <span class="tok-kw">in</span> items:
+    <span class="tok-kw">if</span> x % <span class="tok-num">2</span> == <span class="tok-num">0</span>:
+        items.remove(x)
+<span class="tok-fn">print</span>(items)   <span class="tok-com"># not what was expected</span></code></pre>
+</div>
+<p style="margin-top:10px">Deleting an element shifts indices right during iteration — some values are skipped. Build a new list or iterate over a copy.</p>
+</div>
+<div style="margin:20px 0;padding:18px 20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px)">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:15px;color:#DB2777;margin-bottom:10px">11 · {} instead of set()</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>empty = {}
+<span class="tok-fn">print</span>(<span class="tok-kw">type</span>(empty))   <span class="tok-com"># &lt;class 'dict'&gt;, not a set!</span></code></pre>
+</div>
+<p style="margin-top:10px">Empty dictionary and empty set look different only in their non-empty form. Empty set — always set().</p>
+</div>
+<div style="margin:20px 0;padding:18px 20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px)">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:15px;color:#DB2777;margin-bottom:10px">12 · Tuple with a single element without a comma</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>point = (<span class="tok-num">42</span>)
+<span class="tok-fn">print</span>(<span class="tok-kw">type</span>(point))   <span class="tok-com"># &lt;class 'int'&gt;</span></code></pre>
+</div>
+<p style="margin-top:10px">A tuple is created by a comma, not parentheses. Needed (42,).</p>
+</div>
+<div style="margin:20px 0;padding:18px 20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px)">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:15px;color:#DB2777;margin-bottom:10px">13 · in checks keys in a dictionary, not values</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>student = {<span class="tok-str">'name'</span>: <span class="tok-str">'Anna'</span>}
+<span class="tok-fn">print</span>(<span class="tok-str">'Anna'</span> <span class="tok-kw">in</span> student)   <span class="tok-com"># False!</span></code></pre>
+</div>
+<p style="margin-top:10px">'Anna' — a value, not a key. To check values: 'Anna' in student.values().</p>
+</div>
+<div style="margin:20px 0;padding:18px 20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px)">
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:15px;color:#DB2777;margin-bottom:10px">14 · Nested index order confused</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>matrix = [[<span class="tok-num">1</span>, <span class="tok-num">2</span>, <span class="tok-num">3</span>], [<span class="tok-num">4</span>, <span class="tok-num">5</span>, <span class="tok-num">6</span>]]
+<span class="tok-fn">print</span>(matrix[<span class="tok-num">2</span>][<span class="tok-num">0</span>])   <span class="tok-com"># IndexError</span></code></pre>
+</div>
+<p style="margin-top:10px">matrix has only 2 rows (indices 0 and 1) with 3 columns — first string, then the column, not the other way around.</p>
+</div>
+<div class="summary-box">
+<h3>Debugging method: step-by-step trace</h3>
+<ul><li>Before running, predict what will be in the variable — then compare to the actual output.</li><li>For index/key errors, explicitly write out the valid range or list of keys.</li><li>If the result is "weird but without error" — suspect aliasing or a shallow copy.</li><li>print() after each step — the most reliable way to find the moment when expectation diverged from reality.</li></ul>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: finding and fixing errors in collections</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="11-24"></div>
+</div>
+<a class="nc-btn" href="/en/practice/11-24/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["11-24"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="11-24"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-11/11-23-vybor-struktury.html"><div class="dir">← Back</div><div class="lbl">How to choose the correct structure</div></a><a class="next" href="/en/chapters/chapter-11/11-25-slovar-chastoty-slov.html"><div class="dir">Next →</div><div class="lbl">Mini-project: word frequency</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>How to make a game easy to test automatically — Python from Scratch — Cartesian School</title>
+<meta content="Pure functions, implementation of a random number generator with a predictable (deterministic) result, and running the game without a window for automated tests." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-21/21-24-testiruemost.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-21/21-24-testiruemost.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-21/21-24-testiruemost.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-21/21-24-testiruemost.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-21/21-24-testiruemost.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="How to make a game easy to test automatically — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Pure functions, implementation of a random number generator with a predictable (deterministic) result, and running the game without a window for automated tests." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-21/21-24-testiruemost.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How to make a game easy to test automatically — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Pure functions, implementation of a random number generator with a predictable (deterministic) result, and running the game without a window for automated tests." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"How to make a game easy to test automatically — Python from Scratch — Cartesian School","description":"Pure functions, implementation of a random number generator with a predictable (deterministic) result, and running the game without a window for automated tests.","url":"https://www.cartesianschool.org/en/chapters/chapter-21/21-24-testiruemost.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-21/21-24-testiruemost.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-21/21-24-testiruemost.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 21 · Space Shooter</div><ul class="toc-list"><li><a href="/en/chapters/chapter-21/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-21/21-01-igra-import-init.html">Game plan and project preparation</a></li><li><a href="/en/chapters/chapter-21/21-02-cikl-korabl.html">Game loop and player’s ship</a></li><li><a href="/en/chapters/chapter-21/21-03-dvizhenie-vragi.html">Ship movement and enemy appearance</a></li><li><a href="/en/chapters/chapter-21/21-04-strelba.html">Shooting: creating and moving bullets</a></li><li><a href="/en/chapters/chapter-21/21-05-tablo-scheta.html">Score and information on the screen</a></li><li><a href="/en/chapters/chapter-21/21-06-unichtozhenie.html">Hits and collisions</a></li><li><a href="/en/chapters/chapter-21/21-07-game-over.html">Game over and "Game Over" screen</a></li><li><a href="/en/chapters/chapter-21/21-08-polnyj-kod-itogi.html">First working version of the game</a></li><li><a href="/en/chapters/chapter-21/21-09-arhitektura-proekta.html">Dividing the game into classes</a></li><li><a href="/en/chapters/chapter-21/21-10-assety-i-zvuk.html">Game resources: graphics and sound</a></li><li><a href="/en/chapters/chapter-21/21-11-vector2-tochnoe-dvizhenie.html">Precise movement with Vector2</a></li><li><a href="/en/chapters/chapter-21/21-12-igrovoe-pole-i-hud.html">Game field and player interface</a></li><li><a href="/en/chapters/chapter-21/21-13-skorostrelnost.html">Firing rate and interval between shots</a></li><li><a href="/en/chapters/chapter-21/21-14-poyavlenie-vragov.html">How enemies appear</a></li><li><a href="/en/chapters/chapter-21/21-15-stolknoveniya-i-schet.html">Hits on enemies and scoring points</a></li><li><a href="/en/chapters/chapter-21/21-16-uron-i-neuyazvimost.html">Life, damage, and temporary invulnerability</a></li><li><a href="/en/chapters/chapter-21/21-17-slozhnost-i-volny.html">How game complexity grows</a></li><li><a href="/en/chapters/chapter-21/21-18-sostoyaniya-igry.html">Menu, game, pause and completion</a></li><li><a href="/en/chapters/chapter-21/21-19-perezapusk.html">Restarting the game without restarting the program</a></li><li><a href="/en/chapters/chapter-21/21-20-animatsiya-vzryva.html">Explosion animation</a></li><li><a href="/en/chapters/chapter-21/21-21-zvukovye-effekty.html">Sounds of shooting, hitting, and explosion</a></li><li><a href="/en/chapters/chapter-21/21-22-zvyozdnyj-fon.html">Starry background and drawing order</a></li><li><a href="/en/chapters/chapter-21/21-23-otladka-shutera.html">How to find and fix errors in a shooter</a></li><li><a class="active" href="/en/chapters/chapter-21/21-24-testiruemost.html">How to make a game convenient for automated tests</a></li><li><a href="/en/chapters/chapter-21/21-25-finalnaya-arhitektura.html">Putting together the final version of the game</a></li><li><a href="/en/chapters/chapter-21/21-26-itogi-proekta.html">What we have built and how to develop the game further</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/21-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-01: Practice</a></li><li><a href="/en/practice/21-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-02: Practice</a></li><li><a href="/en/practice/21-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-03: Practice</a></li><li><a href="/en/practice/21-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-04: Practice</a></li><li><a href="/en/practice/21-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-06: Practice</a></li><li><a href="/en/practice/21-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-08: Practice</a></li><li><a href="/en/practice/21-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-09: Practice</a></li><li><a href="/en/practice/21-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-11: Practice</a></li><li><a href="/en/practice/21-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-13: Practice</a></li><li><a href="/en/practice/21-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-14: Practice</a></li><li><a href="/en/practice/21-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-15: Practice</a></li><li><a href="/en/practice/21-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-16: Practice</a></li><li><a href="/en/practice/21-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-17: Practice</a></li><li><a href="/en/practice/21-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-20: Practice</a></li><li><a href="/en/practice/21-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-25: Practice</a></li></ul><div class="sidebar-title">Source code</div><ul class="toc-list"><li><a href="../../../projects/pygame/space-shooter/space_shooter.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> space_shooter.py</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-21/21-24-testiruemost.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-21/21-24-testiruemost.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-21/index.html">Chapter 21</a> / How to make a game easy to test automatically</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 21 · Project: Space Shooter</div>
+<h1>How to make a game convenient for automated tests</h1>
+<p class="lede">Pure functions, Game(rng=...) and run without a window — a game that can be checked automatically.</p>
+<p>A game the size of this project cannot be tested only by manual launch — too many state combinations. The final version is written so it can be tested automatically without a single real window.</p>
+<h2>Pure functions: logic without Pygame</h2>
+<p>Complexity formulas (section 21.17), enemy spawn coordinate (section 21.14) and score counting (section 21.15) are ordinary functions of numbers and lists, without referring to
+    <code class="inline">self</code> or screen:</p>
+<div class="code-block">
+<div class="code-label"><span>fragment_pure_functions.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> points_for_destroyed(enemies):
+    <span class="tok-kw">return</span> <span class="tok-fn">sum</span>(enemy.points <span class="tok-kw">for</span> enemy <span class="tok-kw">in</span> enemies)
+
+<span class="tok-com"># A pure function does not need a real Enemy with a sprite and image —</span>
+<span class="tok-com"># any object with a points attribute is enough:</span>
+<span class="tok-kw">class</span> Enemy_decoy:
+    <span class="tok-kw">def</span> __init__(self, points):
+        self.points = points
+
+<span class="tok-kw">assert</span> points_for_destroyed([]) == <span class="tok-num">0</span>
+<span class="tok-kw">assert</span> points_for_destroyed(
+    [Enemy_decoy(points=<span class="tok-num">100</span>), Enemy_decoy(points=<span class="tok-num">200</span>)]
+) == <span class="tok-num">300</span></code></pre>
+</div>
+<p>This is not a rule bypass, but a direct consequence that <code class="inline">points_for_destroyed</code>
+    does not check at all what class the passed objects are — it only needs an attribute
+    <code class="inline">.points</code> each. Such a function can be tested by any
+    object with this attribute, even a simple stub, without running Pygame and without creating
+    real enemies.</p>
+<h2>Controlled randomness: Game(rng=...)</h2>
+<p>The game takes a random number generator as an explicit parameter instead of accessing the global one
+    <code class="inline">random</code> directly:</p>
+<div class="code-block">
+<div class="code-label"><span>fragment_rng_injection.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">class</span> Game:
+    <span class="tok-kw">def</span> __init__(self, *, rng=<span class="tok-kw">None</span>):
+        self.rng = rng <span class="tok-kw">if</span> rng <span class="tok-kw">is</span> <span class="tok-kw">not</span> <span class="tok-kw">None</span> <span class="tok-kw">else</span> random.Random()
+
+<span class="tok-com"># in the real game is a common unpredictable coincidence:</span>
+game = Game()
+
+<span class="tok-com"># in tests and when generating screenshots — reproducible:</span>
+game = Game(rng=random.Random(<span class="tok-num">42</span>))</code></pre>
+</div>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">The same seed — the same result</div>
+<div class="callout-body"><code class="inline">random.Random(42)</code> with a fixed seed (seed) gives the same sequence of random numbers on each run — so the appearance of enemies, their type and position become reproducible: convenient both for tests and for deterministic scenarios — for example, for screenshots taken from a specific, pre-known game state).</div>
+</div>
+</div>
+<h2>Running without a window: the "dummy" SDL driver (headless)</h2>
+<p>The same technique as in all the tests in Chapter 20: environment variables switch Pygame to SDL's “empty” (dummy) video and audio drivers — the window does not appear physically anywhere, but all logic (Surface, Rect, collisions, sound) works for real. In English, such a launch is called headless — literally “headless”, meaning without a screen and without a user interface.</p>
+<div class="code-block">
+<div class="code-label"><span>fragment_headless_env.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">import</span> os
+
+os.environ.setdefault(<span class="tok-str">"SDL_VIDEODRIVER"</span>, <span class="tok-str">"dummy"</span>)
+os.environ.setdefault(<span class="tok-str">"SDL_AUDIODRIVER"</span>, <span class="tok-str">"dummy"</span>)
+
+<span class="tok-kw">import</span> space_shooter <span class="tok-kw">as</span> ss
+
+game = ss.Game()   <span class="tok-com"># the real Game, without an actual window</span></code></pre>
+</div>
+<div class="callout callout-warning">
+<div>
+<div class="callout-title">No heavy work with simple module import</div>
+<div class="callout-body"><code class="inline">space_shooter.py</code> does not cause <code class="inline">pygame.init()</code> or <code class="inline">Game().run()</code> at the module level — all initialization occurs inside <code class="inline">Game.__init__()</code>, and the infinite loop — only inside <code class="inline">if __name__ == "__main__":</code>. Otherwise just <code class="inline">import space_shooter</code> in the test would run a real game.</div>
+</div>
+</div>
+<div class="section-nav"><a href="/en/chapters/chapter-21/21-23-otladka-shutera.html"><div class="dir">← Back</div><div class="lbl">How to find and fix errors in a shooter</div></a><a class="next" href="/en/chapters/chapter-21/21-25-finalnaya-arhitektura.html"><div class="dir">Next →</div><div class="lbl">Putting together the final version of the game</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

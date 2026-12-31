@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Game states — Python from Scratch — Cartesian School</title>
+<meta content="Menu, game, pause, game over as explicit states via enum.Enum, and what transitions between them are allowed." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-20/20-25-sostoyaniya-igry.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-20/20-25-sostoyaniya-igry.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-20/20-25-sostoyaniya-igry.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-20/20-25-sostoyaniya-igry.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-20/20-25-sostoyaniya-igry.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Game states — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Menu, game, pause, game over as explicit states via enum.Enum, and what transitions between them are allowed." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-20/20-25-sostoyaniya-igry.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Game states — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Menu, game, pause, game over as explicit states via enum.Enum, and what transitions between them are allowed." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Game states — Python from Scratch — Cartesian School","description":"Menu, game, pause, game over as explicit states via enum.Enum, and what transitions between them are allowed.","url":"https://www.cartesianschool.org/en/chapters/chapter-20/20-25-sostoyaniya-igry.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-20/20-25-sostoyaniya-igry.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-20/20-25-sostoyaniya-igry.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 20 · Pygame</div><ul class="toc-list"><li><a href="/en/chapters/chapter-20/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-20/20-01-chto-takoe-pygame.html">Pygame and pygame-ce</a></li><li><a href="/en/chapters/chapter-20/20-02-igrovoj-ekran.html">Window and game loop</a></li><li><a href="/en/chapters/chapter-20/20-03-personazhi.html">First game objects</a></li><li><a href="/en/chapters/chapter-20/20-04-peremeshenie-klavishi.html">Keyboard control</a></li><li><a href="/en/chapters/chapter-20/20-05-mini-proekt-myach-itogi.html">Mini-project: bouncing ball</a></li><li><a href="/en/chapters/chapter-20/20-06-mir-gejmdeva.html">How game development works</a></li><li><a href="/en/chapters/chapter-20/20-07-zhanry-igr.html">Genres and game mechanics</a></li><li><a href="/en/chapters/chapter-20/20-08-dvizhok-ili-biblioteka.html">Library, framework, engine</a></li><li><a href="/en/chapters/chapter-20/20-09-platformy-desktop-konsoli.html">Computers and consoles</a></li><li><a href="/en/chapters/chapter-20/20-10-platformy-veb-oblako.html">Web, XR, cloud</a></li><li><a href="/en/chapters/chapter-20/20-11-mobilnyj-vvod.html">Touch input</a></li><li><a href="/en/chapters/chapter-20/20-12-mobilnyj-ekran.html">Mobile game screen</a></li><li><a href="/en/chapters/chapter-20/20-13-mobilnyj-realnost.html">Limitations of mobile games</a></li><li><a href="/en/chapters/chapter-20/20-14-igrovoj-cikl.html">Game loop</a></li><li><a href="/en/chapters/chapter-20/20-15-fps-i-vremya-kadra.html">FPS and frame time</a></li><li><a href="/en/chapters/chapter-20/20-16-delta-time.html">Delta time</a></li><li><a href="/en/chapters/chapter-20/20-17-surface.html">Surface</a></li><li><a href="/en/chapters/chapter-20/20-18-rect-i-koordinaty.html">Rect and coordinates</a></li><li><a href="/en/chapters/chapter-20/20-19-sprajty-i-assety.html">Sprites and resources</a></li><li><a href="/en/chapters/chapter-20/20-20-vvod-sobytiya-sostoyanie.html">Events and key holding</a></li><li><a href="/en/chapters/chapter-20/20-21-stolknoveniya.html">Collisions and hitboxes</a></li><li><a href="/en/chapters/chapter-20/20-22-prostaya-fizika.html">Fundamentals of game physics</a></li><li><a href="/en/chapters/chapter-20/20-23-animatsiya.html">Sprite animation</a></li><li><a href="/en/chapters/chapter-20/20-24-zvuk.html">Sound and music</a></li><li><a class="active" href="/en/chapters/chapter-20/20-25-sostoyaniya-igry.html">Game states</a></li><li><a href="/en/chapters/chapter-20/20-26-arhitektura-class-game.html">Game structure: the Game class</a></li><li><a href="/en/chapters/chapter-20/20-27-proizvoditelnost.html">FPS and staff budget</a></li><li><a href="/en/chapters/chapter-20/20-28-otladka-igr.html">Game debugging</a></li><li><a href="/en/chapters/chapter-20/20-29-upakovka-desktop.html">Desktop version of the game</a></li><li><a href="/en/chapters/chapter-20/20-30-publikatsiya-veb.html">Game in the browser</a></li><li><a href="/en/chapters/chapter-20/20-31-mobilnye-konsolnye-sborki.html">Android, iOS, consoles</a></li><li><a href="/en/chapters/chapter-20/20-32-karyera-v-gejmdeve.html">Professions and portfolio</a></li><li><a href="/en/chapters/chapter-20/20-33-finalnyj-proekt-myach-pro.html">Final project</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/20-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-02: Practice</a></li><li><a href="/en/practice/20-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-03: Practice</a></li><li><a href="/en/practice/20-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-04: Practice</a></li><li><a href="/en/practice/20-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-05: Practice</a></li><li><a href="/en/practice/20-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-14: Practice</a></li><li><a href="/en/practice/20-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-15: Practice</a></li><li><a href="/en/practice/20-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-16: Practice</a></li><li><a href="/en/practice/20-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-17: Practice</a></li><li><a href="/en/practice/20-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-18: Practice</a></li><li><a href="/en/practice/20-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-19: Practice</a></li><li><a href="/en/practice/20-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-20: Practice</a></li><li><a href="/en/practice/20-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-21: Practice</a></li><li><a href="/en/practice/20-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-22: Practice</a></li><li><a href="/en/practice/20-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-23: Practice</a></li><li><a href="/en/practice/20-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-24: Practice</a></li><li><a href="/en/practice/20-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-25: Practice</a></li><li><a href="/en/practice/20-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-26: Practice</a></li><li><a href="/en/practice/20-27/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-27: Practice</a></li><li><a href="/en/practice/20-28/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-28: Practice</a></li><li><a href="/en/practice/20-33/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-33: Practice</a></li></ul><div class="sidebar-title">Source code</div><ul class="toc-list"><li><a href="../../../projects/pygame/bouncing-ball/bouncing_ball_basic.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> bouncing_ball_basic.py — first prototype (20.5)</a></li><li><a href="../../../projects/pygame/bouncing-ball/bouncing_ball.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> bouncing_ball.py — final version Pro (20.33)</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-20/20-25-sostoyaniya-igry.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-20/20-25-sostoyaniya-igry.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-20/index.html">Chapter 20</a> / Game states</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 20 · Game Development with Pygame</div>
+<h1>Game states</h1>
+<p class="lede">Menu, gameplay, pause, and game over — these are different game states, and the code must explicitly know which one it is in right now.</p>
+<p>Already now your projects have at least one implicit state — "the game is running." In
+    practice, almost any game goes through several clearly distinguishable states, and in each
+    behaves differently.</p>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px)"><div style="text-align:center;font-family:Sora,sans-serif;font-weight:700;font-size:18px;margin-bottom:16px;color:#0D0230">Typical game states</div><div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px"><div style="background:var(--color-bg-canvas,#fff);border:1.5px solid var(--color-border-default,#E4E1F5);border-radius:16px;padding:18px 20px"><div style="font-family:Sora,sans-serif;font-weight:700;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:#5B24F9;margin-bottom:10px">Menu</div><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#0D0230;line-height:1.7">Shows the title and the "Play" button</div><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#0D0230;line-height:1.7">Does not move any game objects</div><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#0D0230;line-height:1.7">Waits for a key press or click</div></div><div style="background:var(--color-bg-canvas,#fff);border:1.5px solid var(--color-border-default,#E4E1F5);border-radius:16px;padding:18px 20px"><div style="font-family:Sora,sans-serif;font-weight:700;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:#5B24F9;margin-bottom:10px">The game is on</div><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#0D0230;line-height:1.7">Updates positions, checks collisions</div><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#0D0230;line-height:1.7">Responds to player control</div><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#0D0230;line-height:1.7">Main gameplay state</div></div><div style="background:var(--color-bg-canvas,#fff);border:1.5px solid var(--color-border-default,#E4E1F5);border-radius:16px;padding:18px 20px"><div style="font-family:Sora,sans-serif;font-weight:700;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:#5B24F9;margin-bottom:10px">Pause</div><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#0D0230;line-height:1.7">Does not update object positions</div><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#0D0230;line-height:1.7">Continues rendering the last frame</div><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#0D0230;line-height:1.7">Waiting for resume command</div></div><div style="background:var(--color-bg-canvas,#fff);border:1.5px solid var(--color-border-default,#E4E1F5);border-radius:16px;padding:18px 20px"><div style="font-family:Sora,sans-serif;font-weight:700;font-size:14px;letter-spacing:.02em;text-transform:uppercase;color:#5B24F9;margin-bottom:10px">Game Over</div><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#0D0230;line-height:1.7">Shows the final score</div><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#0D0230;line-height:1.7">Does not accept game control</div><div style="font-family:'JetBrains Mono',monospace;font-size:14px;color:#0D0230;line-height:1.7">Suggests starting over</div></div></div></figure>
+<h2>State as an enumeration</h2>
+<p>Familiar from chapter 19 technique — store the current state as a value
+    <code class="inline">enum.Enum</code> (chapter 18), and not as several independent boolean flags like <code class="inline">na_pauze</code> and <code class="inline">game_over</code>
+    separately. An enumeration cannot be in two states at the same time —
+    a separate boolean flag can accidentally have such an error:</p>
+<div class="code-block">
+<div class="code-label"><span>sostoyaniya_enum.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">from</span> enum <span class="tok-kw">import</span> Enum, auto
+
+<span class="tok-kw">class</span> Stangry(Enum):
+    MENU = auto()
+    GAME = auto()
+    PAUZA = auto()
+    GAME_OVER = auto()
+
+current_state = Stangry.MENU</code></pre>
+</div>
+<h2>State Transitions</h2>
+<p>The states of this mini-game form not a straight line, but a graph: from <code class="inline">PAUZA
+    </code> the game returns back to <code class="inline">GAME</code>, but does not go further
+    forward, and the same with returning from <code class="inline">GAME_OVER</code> in
+    <code class="inline">MENU</code>. Explicit list allowed transitions are more reliably drawn with a table "from → to", where each row has its own, unmistakable trigger:</p>
+<div style="overflow-x:auto;margin:20px 0">
+<table class="compare-table">
+<thead><tr><th>From state</th><th>Into the state</th><th>When</th></tr></thead>
+<tbody><tr><td>MENU</td><td>GAME</td><td>pressed "Play"</td></tr><tr><td>GAME</td><td>PAUZA</td><td>pressed pause</td></tr><tr><td>GAME</td><td>GAME_OVER</td><td>collision / defeat</td></tr><tr><td>PAUZA</td><td>GAME</td><td>pressed pause again (resume)</td></tr><tr><td>GAME_OVER</td><td>MENU</td><td>pressed "Restart"</td></tr></tbody>
+</table>
+</div>
+<p>It is important that not every transition is allowed: from <code class="inline">MENU</code> you cannot get
+directly into <code class="inline">GAME_OVER</code>, bypassing the game itself, and from
+    <code class="inline">PAUZA</code> cannot get into <code class="inline">GAME_OVER</code>
+    directly — first the game must return to <code class="inline">GAME</code>. Code that
+    handles input and update must explicitly check the current state before
+    performing actions allowed only in it — this is exactly the same reason an explicit
+    was needed in chapter 19 <code class="inline">GameStatus</code> for the snake.</p>
+<figure style="margin:24px 0">
+<img alt="Four real windows side by side: a menu screen with text and a hint, gameplay with a ball and score, a ball with a yellow PAUSE overlay in the center, and the GAME OVER screen with the final score" src="/assets/img/chapter-20/output/game-states-strip.png" style="width:100%;height:auto;border-radius:var(--radius-lg,20px);border:1px solid var(--color-border-default,#ddd);display:block" width="680"/>
+<figcaption style="text-align:center;font-size:13px;color:var(--color-text-muted,#6B6B7D);margin-top:8px">Real window: four states of the mini-game — menu, game, pause, game over. These are four separate snapshots, not one continuous run, so the score does not continue between them.</figcaption>
+</figure>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: game states and transitions</div>
+<div class="nc-sub">Checked directly in the browser — installing Pygame is not required</div>
+<div class="practice-inline-status" data-lesson-id="20-25"></div>
+</div>
+<a class="nc-btn" href="/en/practice/20-25/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["20-25"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="20-25"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-20/20-24-zvuk.html"><div class="dir">← Back</div><div class="lbl">Sound effects and music</div></a><a class="next" href="/en/chapters/chapter-20/20-26-arhitektura-class-game.html"><div class="dir">Next →</div><div class="lbl">Game structure: the Game class</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

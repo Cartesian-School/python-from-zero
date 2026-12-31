@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Mini-project: notes editor — Python from Scratch — Cartesian School</title>
+<meta content='A full-featured notes editor built on ScrolledText, a "File" menu, and filedialog + pathlib from Chapter 15 — a direct continuation of the notes diary.' name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-16/16-30-mini-proekt-zametki.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-16/16-30-mini-proekt-zametki.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-16/16-30-mini-proekt-zametki.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-16/16-30-mini-proekt-zametki.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-16/16-30-mini-proekt-zametki.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Mini-project: notes editor — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="A full-featured notes editor built on ScrolledText, a &quot;File&quot; menu, and filedialog + pathlib from Chapter 15 — a direct continuation of the notes diary." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-16/16-30-mini-proekt-zametki.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Mini-project: notes editor — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="A full-featured notes editor built on ScrolledText, a &quot;File&quot; menu, and filedialog + pathlib from Chapter 15 — a direct continuation of the notes diary." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Mini-project: notes editor — Python from Scratch — Cartesian School","description":"A full-featured notes editor built on ScrolledText, a \"File\" menu, and filedialog + pathlib from Chapter 15 — a direct continuation of the notes diary.","url":"https://www.cartesianschool.org/en/chapters/chapter-16/16-30-mini-proekt-zametki.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-16/16-30-mini-proekt-zametki.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-16/16-30-mini-proekt-zametki.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 16 · Tkinter</div><ul class="toc-list"><li><a href="/en/chapters/chapter-16/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-16/16-01-nastraivaem-tkinter.html">Tkinter — we set everything up correctly!</a></li><li><a href="/en/chapters/chapter-16/16-02-metki-knopki-pack.html">Labels, buttons, and pack</a></li><li><a href="/en/chapters/chapter-16/16-03-polya-vvoda.html">Input fields</a></li><li><a href="/en/chapters/chapter-16/16-04-peremennye-tkinter.html">Tkinter variables</a></li><li><a href="/en/chapters/chapter-16/16-05-mnozhestvo-variantov.html">Many options!</a></li><li><a href="/en/chapters/chapter-16/16-06-menu.html">Menu</a></li><li><a href="/en/chapters/chapter-16/16-07-grid.html">Rows and columns — grid</a></li><li><a href="/en/chapters/chapter-16/16-08-mini-proekt-chaevye-itogi.html">Mini-project: type calculator</a></li><li><a href="/en/chapters/chapter-16/16-09-ot-terminala-k-gui.html">From the terminal to GUI: event model</a></li><li><a href="/en/chapters/chapter-16/16-10-event-loop-i-mainloop.html">How the event loop and mainloop work</a></li><li><a href="/en/chapters/chapter-16/16-11-derevo-widgetov.html">Widget and interface tree</a></li><li><a href="/en/chapters/chapter-16/16-12-tk-i-ttk.html">tk and ttk: classic and themed widgets</a></li><li><a href="/en/chapters/chapter-16/16-13-frame-i-labelframe.html">Frame and LabelFrame: we organize the interface</a></li><li><a href="/en/chapters/chapter-16/16-14-pack-podrobno.html">pack in detail: fill, expand and nested frames</a></li><li><a href="/en/chapters/chapter-16/16-15-adaptivny-grid.html">Adaptive grid: sticky and weight</a></li><li><a href="/en/chapters/chapter-16/16-16-widgety-vybora.html">Selection widgets: Combobox, Listbox, Spinbox, Scale</a></li><li><a href="/en/chapters/chapter-16/16-17-progressbar-i-notebook.html">Progressbar and Notebook tabs</a></li><li><a href="/en/chapters/chapter-16/16-18-messagebox-i-dialogi.html">Messagebox and dialogs</a></li><li><a href="/en/chapters/chapter-16/16-19-filedialog-i-pathlib.html">Opening and saving files: filedialog and pathlib</a></li><li><a href="/en/chapters/chapter-16/16-20-toplevel.html">Toplevel: several windows</a></li><li><a href="/en/chapters/chapter-16/16-21-focus-i-dostupnost.html">Focus, keyboard, and accessibility basics</a></li><li><a href="/en/chapters/chapter-16/16-22-after-tajmery.html">after(): non-blocking timers</a></li><li><a href="/en/chapters/chapter-16/16-23-validatsiya-vvoda.html">Input validation and feedback</a></li><li><a href="/en/chapters/chapter-16/16-24-arhitektura-prilozheniya.html">Application architecture: logic separated from widgets</a></li><li><a href="/en/chapters/chapter-16/16-25-klass-prilozheniya-i-nastrojki.html">Application class and persistent settings</a></li><li><a href="/en/chapters/chapter-16/16-26-mini-proekt-schetchik-klikov.html">Mini-project: click counter</a></li><li><a href="/en/chapters/chapter-16/16-27-mini-proekt-konverter-temperatur.html">Mini-project: temperature converter</a></li><li><a href="/en/chapters/chapter-16/16-28-mini-proekt-tajmer.html">Mini-project: countdown timer</a></li><li><a href="/en/chapters/chapter-16/16-29-mini-proekt-todo.html">Mini-project: list tasks</a></li><li><a class="active" href="/en/chapters/chapter-16/16-30-mini-proekt-zametki.html">Mini-project: note editor</a></li><li><a href="/en/chapters/chapter-16/16-31-tip-calculator-pro.html">Tip Calculator Pro: final version</a></li><li><a href="/en/chapters/chapter-16/16-32-debugging-i-kachestvo.html">Interface debugging and quality GUI</a></li><li><a href="/en/chapters/chapter-16/16-33-itogi-glavy.html">Chapter summary: the Tkinter toolkit</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/16-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-01: Practice</a></li><li><a href="/en/practice/16-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-02: Practice</a></li><li><a href="/en/practice/16-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-03: Practice</a></li><li><a href="/en/practice/16-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-04: Practice</a></li><li><a href="/en/practice/16-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-05: Practice</a></li><li><a href="/en/practice/16-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-06: Practice</a></li><li><a href="/en/practice/16-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-07: Practice</a></li><li><a href="/en/practice/16-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-08: Practice</a></li><li><a href="/en/practice/16-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-09: Practice</a></li><li><a href="/en/practice/16-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-10: Practice</a></li><li><a href="/en/practice/16-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-11: Practice</a></li><li><a href="/en/practice/16-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-12: Practice</a></li><li><a href="/en/practice/16-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-13: Practice</a></li><li><a href="/en/practice/16-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-14: Practice</a></li><li><a href="/en/practice/16-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-15: Practice</a></li><li><a href="/en/practice/16-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-16: Practice</a></li><li><a href="/en/practice/16-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-17: Practice</a></li><li><a href="/en/practice/16-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-18: Practice</a></li><li><a href="/en/practice/16-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-19: Practice</a></li><li><a href="/en/practice/16-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-20: Practice</a></li><li><a href="/en/practice/16-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-21: Practice</a></li><li><a href="/en/practice/16-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-22: Practice</a></li><li><a href="/en/practice/16-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-23: Practice</a></li><li><a href="/en/practice/16-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-24: Practice</a></li><li><a href="/en/practice/16-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-25: Practice</a></li><li><a href="/en/practice/16-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-26: Practice</a></li><li><a href="/en/practice/16-27/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-27: Practice</a></li><li><a href="/en/practice/16-28/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-28: Practice</a></li><li><a href="/en/practice/16-29/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-29: Practice</a></li><li><a href="/en/practice/16-30/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-30: Practice</a></li><li><a href="/en/practice/16-31/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-31: Practice</a></li><li><a href="/en/practice/16-32/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 16-32: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-16/16-30-mini-proekt-zametki.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-16/16-30-mini-proekt-zametki.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-16/index.html">Chapter 16</a> / Notes editor</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 16 · Creating cool applications with Tkinter</div>
+<h1>Mini-project: note editor</h1>
+<p class="lede">The note journal from Chapter 15 finally gets a real window and menu.</p>
+<p>Direct continuation of the notes diary from chapter 15 (15.4) — now with a real window, 
+    a multiline field and the "File" menu.</p>
+<figure style="margin:24px 0">
+<img alt="Note editor window with note text" src="/assets/img/chapter-16/output/notes-editor.png" style="width:100%;height:auto;border-radius:var(--radius-lg,20px);border:1px solid var(--color-border-default,#ddd);display:block" width="360"/>
+<figcaption style="text-align:center;font-size:13px;color:var(--color-text-muted,#6B6B7D);margin-top:8px">The result of executing the code below. Example of appearance in the course environment. On your OS, fonts, sizes, and theme may differ slightly.</figcaption>
+</figure>
+<div class="code-block">
+<div class="code-label"><span>redaktor_zametok.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">class</span> NotesEditorApp:
+    <span class="tok-kw">def</span> __init__(self, root):
+        self.root = root
+        self.current_path = <span class="tok-kw">None</span>
+        self.dirty = <span class="tok-kw">False</span>
+        self.text_widget = ScrolledText(root, wrap=<span class="tok-str">"word"</span>)
+        self.text_widget.pack(fill=<span class="tok-str">"both"</span>, expand=<span class="tok-kw">True</span>)
+        self.text_widget.bind(<span class="tok-str">"&lt;&lt;Modified&gt;&gt;"</span>, self.on_text_modified)
+        self.build_menu()
+        self.root.protocol(<span class="tok-str">"WM_DELETE_WINDOW"</span>, self.on_exit)
+
+    <span class="tok-kw">def</span> on_text_modified(self, event):
+        self.dirty = <span class="tok-kw">True</span>
+        self.text_widget.edit_modified(<span class="tok-kw">False</span>)   <span class="tok-com"># reset Tk's built-in flag</span>
+
+    <span class="tok-kw">def</span> confirm_discard_if_dirty(self):
+        <span class="tok-str">"""True — can continue (New/Open/Exit). False — the user changed their mind."""</span>
+        <span class="tok-kw">if</span> <span class="tok-kw">not</span> self.dirty:
+            <span class="tok-kw">return</span> <span class="tok-kw">True</span>
+        answer = messagebox.askyesnocancel(
+            <span class="tok-str">"Unsaved changes"</span>,
+            <span class="tok-str">"Save changes before continuing?"</span>,
+        )
+        <span class="tok-kw">if</span> answer <span class="tok-kw">is</span> <span class="tok-kw">None</span>:   <span class="tok-com"># Cancel — stop the current action</span>
+            <span class="tok-kw">return</span> <span class="tok-kw">False</span>
+        <span class="tok-kw">if</span> answer:           <span class="tok-com"># Yes — continue only if the saving was actually successful</span>
+            <span class="tok-kw">return</span> self.save_as()
+        <span class="tok-kw">return</span> <span class="tok-kw">True</span>          <span class="tok-com"># No — continue without saving</span>
+
+    <span class="tok-kw">def</span> on_exit(self):
+        <span class="tok-kw">if</span> self.confirm_discard_if_dirty():
+            self.root.destroy()
+
+    <span class="tok-kw">def</span> save_as(self):
+        <span class="tok-str">"""True — file saved. False — user canceled the 'Save as' dialog."""</span>
+        filename = filedialog.asksaveasfilename(defaultextension=<span class="tok-str">".txt"</span>)
+        <span class="tok-kw">if</span> <span class="tok-kw">not</span> filename:
+            <span class="tok-kw">return</span> <span class="tok-kw">False</span>
+        self.current_path = Path(filename)
+        self.current_path.write_text(self.text_widget.get(<span class="tok-str">"1.0"</span>, <span class="tok-str">"end-1c"</span>), encoding=<span class="tok-str">"utf-8"</span>)
+        self.dirty = <span class="tok-kw">False</span>
+        <span class="tok-kw">return</span> <span class="tok-kw">True</span></code></pre>
+</div>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">Three outcomes of a single question</div>
+<div class="callout-body"><code class="inline">messagebox.askyesnocancel(...)</code> returns <code class="inline">True</code> (Yes — save), <code class="inline">False</code> (No — do not save) or <code class="inline">None</code> (Cancel/close dialog — fully interrupt the current action). Common <code class="inline">askyesno</code> only knows the first two options — for "Exit with unsaved changes" the third one is needed: the ability to change your mind about closing the application entirely.</div>
+</div>
+</div>
+<div class="callout callout-warning">
+<div>
+<div class="callout-title">Yes — this is not saved yet</div>
+<div class="callout-body">If the user selected "Yes" but then clicked "Cancel" in the dialog <code class="inline">asksaveasfilename</code>, the file is not saved — and you cannot continue the action (close the window, open another file), otherwise unsaved text will be lost. Therefore <code class="inline">confirm_discard_if_dirty()</code> returns the result itself <code class="inline">save_as()</code>, not <code class="inline">True</code> immediately after calling "Yes."</div>
+</div>
+</div>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">Nothing fundamentally new about files</div>
+<div class="callout-body"><code class="inline">filedialog</code> (16.19), <code class="inline">Path.read_text/write_text(encoding="utf-8")</code> (chapter 15), <code class="inline">ScrolledText</code> (ready-made bundle <code class="inline">Text</code> + <code class="inline">Scrollbar</code>) — all the parts are already familiar, here they are just gathered in one application.</div>
+</div>
+</div>
+<div class="exercise">
+<div class="exercise-stars">★★ Independent task</div>
+<div class="exercise-title">New and Open also ask</div>
+<p>Add the new_file() and open_file() methods, each of which first calls confirm_discard_if_dirty() — and continues only if it returns True.</p>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: note editor</div>
+<div class="nc-sub">Module tkinter opens a native Python window — run locally in VS Code, PyCharm or Jupyter</div>
+<div class="practice-inline-status" data-lesson-id="16-30">Practice runs locally</div>
+</div>
+<a class="nc-btn" href="/en/practice/16-30/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["16-30"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="16-30"]');
+        if (entry && entry.status === "completed-local" && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Done locally\u003c/strong> — result was not checked automatically";
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-16/16-29-mini-proekt-todo.html"><div class="dir">← Back</div><div class="lbl">Mini-project: list tasks</div></a><a class="next" href="/en/chapters/chapter-16/16-31-tip-calculator-pro.html"><div class="dir">Next →</div><div class="lbl">Tip Calculator Pro: final version</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

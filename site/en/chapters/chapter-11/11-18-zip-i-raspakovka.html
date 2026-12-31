@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>zip() and unpacking — Python from Scratch — Cartesian School</title>
+<meta content="zip() combines multiple lists elementwise; dict(zip(...)) builds a dictionary; unpacking tuples in loops." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-11/11-18-zip-i-raspakovka.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-11/11-18-zip-i-raspakovka.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-11/11-18-zip-i-raspakovka.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-11/11-18-zip-i-raspakovka.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-11/11-18-zip-i-raspakovka.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="zip() and unpacking — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="zip() combines multiple lists elementwise; dict(zip(...)) builds a dictionary; unpacking tuples in loops." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-11/11-18-zip-i-raspakovka.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="zip() and unpacking — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="zip() combines multiple lists elementwise; dict(zip(...)) builds a dictionary; unpacking tuples in loops." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"zip() and unpacking — Python from Scratch — Cartesian School","description":"zip() combines multiple lists elementwise; dict(zip(...)) builds a dictionary; unpacking tuples in loops.","url":"https://www.cartesianschool.org/en/chapters/chapter-11/11-18-zip-i-raspakovka.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-11/11-18-zip-i-raspakovka.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-11/11-18-zip-i-raspakovka.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 11 · Data</div><ul class="toc-list"><li><a href="/en/chapters/chapter-11/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-11/11-11-zachem-hranit-mnogo.html">Why store many values</a></li><li><a href="/en/chapters/chapter-11/11-01-spiski-osnovy.html">Lists: basics</a></li><li><a href="/en/chapters/chapter-11/11-02-srezy-spiskov.html">List slices</a></li><li><a href="/en/chapters/chapter-11/11-12-izmenyaem-spisok.html">Changing list</a></li><li><a href="/en/chapters/chapter-11/11-13-append-extend-insert.html">append, extend, insert</a></li><li><a href="/en/chapters/chapter-11/11-14-remove-pop-clear.html">remove, pop, clear, del</a></li><li><a href="/en/chapters/chapter-11/11-03-operacii-so-spiskami.html">Powerful list operations</a></li><li><a href="/en/chapters/chapter-11/11-15-spiski-i-cikly.html">Lists and Loops</a></li><li><a href="/en/chapters/chapter-11/11-16-ssylki-aliasing.html">References, aliasing, == and is</a></li><li><a href="/en/chapters/chapter-11/11-17-kopirovanie-spiskov.html">Copying lists</a></li><li><a href="/en/chapters/chapter-11/11-04-eshche-o-spiskah.html">More about lists</a></li><li><a href="/en/chapters/chapter-11/11-05-mini-proekt-zvezda.html">Mini-project: multicolored star</a></li><li><a href="/en/chapters/chapter-11/11-06-kortezhi.html">Tuples</a></li><li><a class="active" href="/en/chapters/chapter-11/11-18-zip-i-raspakovka.html">zip() and unpacking</a></li><li><a href="/en/chapters/chapter-11/11-07-mnozhestva.html">Sets</a></li><li><a href="/en/chapters/chapter-11/11-19-mnozhestva-operacii.html">Set operations and hashability</a></li><li><a href="/en/chapters/chapter-11/11-08-slovari.html">Dictionaries</a></li><li><a href="/en/chapters/chapter-11/11-20-slovari-metody.html">Dictionary methods</a></li><li><a href="/en/chapters/chapter-11/11-21-vlozhennye-struktury.html">Nested structures</a></li><li><a href="/en/chapters/chapter-11/11-22-preobrazovaniya-i-comprehensions.html">Transformations and comprehensions</a></li><li><a href="/en/chapters/chapter-11/11-09-mini-proekt-cveta.html">Mini-project: infinite colors</a></li><li><a href="/en/chapters/chapter-11/11-23-vybor-struktury.html">How to choose the correct structure</a></li><li><a href="/en/chapters/chapter-11/11-24-debugging-kollekcij.html">Debugging collections</a></li><li><a href="/en/chapters/chapter-11/11-25-slovar-chastoty-slov.html">Mini-project: word frequency</a></li><li><a href="/en/chapters/chapter-11/11-26-mini-proekty-kollekcii.html">Mini-projects with collections</a></li><li><a href="/en/chapters/chapter-11/11-10-mini-proekt-perestanovka-itogi.html">Name permutation and results</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/11-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-11: Practice</a></li><li><a href="/en/practice/11-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-01: Practice</a></li><li><a href="/en/practice/11-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-02: Practice</a></li><li><a href="/en/practice/11-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-12: Practice</a></li><li><a href="/en/practice/11-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-13: Practice</a></li><li><a href="/en/practice/11-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-14: Practice</a></li><li><a href="/en/practice/11-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-03: Practice</a></li><li><a href="/en/practice/11-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-15: Practice</a></li><li><a href="/en/practice/11-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-16: Practice</a></li><li><a href="/en/practice/11-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-17: Practice</a></li><li><a href="/en/practice/11-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-04: Practice</a></li><li><a href="/en/practice/11-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-05: Practice</a></li><li><a href="/en/practice/11-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-06: Practice</a></li><li><a href="/en/practice/11-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-18: Practice</a></li><li><a href="/en/practice/11-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-07: Practice</a></li><li><a href="/en/practice/11-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-19: Practice</a></li><li><a href="/en/practice/11-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-08: Practice</a></li><li><a href="/en/practice/11-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-20: Practice</a></li><li><a href="/en/practice/11-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-21: Practice</a></li><li><a href="/en/practice/11-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-22: Practice</a></li><li><a href="/en/practice/11-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-09: Practice</a></li><li><a href="/en/practice/11-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-23: Practice</a></li><li><a href="/en/practice/11-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-24: Practice</a></li><li><a href="/en/practice/11-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-25: Practice</a></li><li><a href="/en/practice/11-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-26: Practice</a></li><li><a href="/en/practice/11-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-10: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-11/11-18-zip-i-raspakovka.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-11/11-18-zip-i-raspakovka.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-11/index.html">Chapter 11</a> / zip() and unpacking</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 11 · A lot of information!</div>
+<h1>zip() and unpacking</h1>
+<p class="lede">One tool that often goes hand in hand with tuples and unpacking: merge two lists element-wise.</p>
+<h2>zip() — merging two lists pairwise</h2>
+<div class="code-block">
+<div class="code-label"><span>zip_primer.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>names = [<span class="tok-str">"Anna"</span>, <span class="tok-str">"Bob"</span>]
+scores = [<span class="tok-num">95</span>, <span class="tok-num">82</span>]
+
+<span class="tok-kw">for</span> name, score <span class="tok-kw">in</span> <span class="tok-fn">zip</span>(names, scores):
+    <span class="tok-fn">print</span>(name, <span class="tok-str">"—"</span>, score)</code></pre>
+</div>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><svg aria-label="zip() takes one element from each list in the same position" data-diagram="process-flow" role="img" style="width:100%;height:auto;max-width:424px;" viewbox="0 0 424 138" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-27-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><rect fill="#EDE9FE" height="98" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="92.0" y="32">names[0],</tspan><tspan x="92.0" y="50">scores[0]</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="92.0" y="78">Anna, 95</tspan></text><line marker-end="url(#en-svg-27-arrow)" stroke="#5B24F9" stroke-width="2" x1="190" x2="234" y1="59.0" y2="59.0"></line><rect fill="#EDE9FE" height="98" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="240" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="332.0" y="32">names[1],</tspan><tspan x="332.0" y="50">scores[1]</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="332.0" y="78">Bob, 82</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">zip() takes one element from each list in the same position</figcaption></figure>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">zip() stops at the shortest</div>
+<div class="callout-body">If lists are of different lengths, <code class="inline">zip()</code> by default stops as soon as the shorter one ends — the "extra" elements of the longer list are simply ignored, without error.</div>
+</div>
+</div>
+<h2>zip() + dict — assemble dictionary from two lists</h2>
+<div class="code-block">
+<div class="code-label"><span>zip_v_dict.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>names = [<span class="tok-str">"Anna"</span>, <span class="tok-str">"Bob"</span>, <span class="tok-str">"Maria"</span>]
+scores = [<span class="tok-num">95</span>, <span class="tok-num">82</span>, <span class="tok-num">91</span>]
+
+result = <span class="tok-fn">dict</span>(<span class="tok-fn">zip</span>(names, scores))
+<span class="tok-fn">print</span>(result)   <span class="tok-com"># {'Anna': 95, 'Bob': 82, 'Maria': 91}</span></code></pre>
+</div>
+<h2>Unpacking in loops</h2>
+<p>We have already used this for dictionaries (§11.17) — the same principle as unpacking a tuple
+    from §11.13, only applied inside a loop:</p>
+<div class="code-block">
+<div class="code-label"><span>raspakovka_v_cikle.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>pary = [(<span class="tok-str">"Anna"</span>, <span class="tok-num">95</span>), (<span class="tok-str">"Bob"</span>, <span class="tok-num">82</span>)]
+<span class="tok-kw">for</span> name, score <span class="tok-kw">in</span> pary:
+    <span class="tok-fn">print</span>(<span class="tok-str">f"</span>{name}<span class="tok-str">: </span>{score}<span class="tok-str">"</span>)</code></pre>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: zip() and unpacking in loops</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="11-18"></div>
+</div>
+<a class="nc-btn" href="/en/practice/11-18/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["11-18"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="11-18"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-11/11-06-kortezhi.html"><div class="dir">← Back</div><div class="lbl">Tuples</div></a><a class="next" href="/en/chapters/chapter-11/11-07-mnozhestva.html"><div class="dir">Next →</div><div class="lbl">Sets</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

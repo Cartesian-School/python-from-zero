@@ -1,0 +1,182 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>The first web application on Flask — Python from Scratch — Cartesian School</title>
+<meta content="Your first Flask application: routes, Jinja templates, dynamic addresses, and receiving form data." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-22/22-05-flask.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-22/22-05-flask.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-22/22-05-flask.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-22/22-05-flask.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-22/22-05-flask.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="The first web application on Flask — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Your first Flask application: routes, Jinja templates, dynamic addresses, and receiving form data." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-22/22-05-flask.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="The first web application on Flask — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Your first Flask application: routes, Jinja templates, dynamic addresses, and receiving form data." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"The first web application on Flask — Python from Scratch — Cartesian School","description":"Your first Flask application: routes, Jinja templates, dynamic addresses, and receiving form data.","url":"https://www.cartesianschool.org/en/chapters/chapter-22/22-05-flask.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-22/22-05-flask.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-22/22-05-flask.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 22 · Web development</div><ul class="toc-list"><li><a href="/en/chapters/chapter-22/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-22/22-01-python-i-veb.html">Basics of web development: client, server and Python</a></li><li><a href="/en/chapters/chapter-22/22-02-html.html">HTML: structure of a web page</a></li><li><a href="/en/chapters/chapter-22/22-03-css.html">CSS: styling and layout of web page elements</a></li><li><a href="/en/chapters/chapter-22/22-04-javascript.html">JavaScript: programming in the browser</a></li><li><a class="active" href="/en/chapters/chapter-22/22-05-flask.html">First Flask web application</a></li><li><a href="/en/chapters/chapter-22/22-06-itogi.html">Results of the first web project</a></li><li><a href="/en/chapters/chapter-22/22-07-put-zaprosa.html">How a browser gets a web page</a></li><li><a href="/en/chapters/chapter-22/22-08-url-anatomiya.html">URL: domain, path, parameters, and fragment</a></li><li><a href="/en/chapters/chapter-22/22-09-http.html">HTTP: requests, responses, methods, and status codes</a></li><li><a href="/en/chapters/chapter-22/22-10-https.html">HTTPS: protecting the connection to a site</a></li><li><a href="/en/chapters/chapter-22/22-11-flask-marshrutizaciya.html">Routing in Flask: URL and handler functions</a></li><li><a href="/en/chapters/chapter-22/22-12-jinja-shablony.html">Jinja: templates HTML with data</a></li><li><a href="/en/chapters/chapter-22/22-13-formy.html">HTML-forms and sending data to the server</a></li><li><a href="/en/chapters/chapter-22/22-14-staticheskie-fajly.html">Static files: CSS, images, and JavaScript</a></li><li><a href="/en/chapters/chapter-22/22-15-json.html">JSON: data exchange format</a></li><li><a href="/en/chapters/chapter-22/22-16-api.html">HTTP API: data exchange between programs</a></li><li><a href="/en/chapters/chapter-22/22-17-veb-frejmvorki.html">Python web frameworks: Flask, Django, FastAPI and others</a></li><li><a href="/en/chapters/chapter-22/22-18-flask-django-fastapi.html">Comparison of Flask, Django and FastAPI</a></li><li><a href="/en/chapters/chapter-22/22-19-wsgi-asgi.html">WSGI and ASGI: the connection of the web application with the server</a></li><li><a href="/en/chapters/chapter-22/22-20-zachem-baza-dannyh.html">Why a web application needs a database</a></li><li><a href="/en/chapters/chapter-22/22-21-relyacionnaya-baza.html">Relational databases: tables, keys, and relationships</a></li><li><a href="/en/chapters/chapter-22/22-22-sql.html">SQL: we create, read, and modify data</a></li><li><a href="/en/chapters/chapter-22/22-23-sqlite.html">SQLite: embedded relational DBMS</a></li><li><a href="/en/chapters/chapter-22/22-24-postgresql-mysql-sqlite.html">PostgreSQL, MySQL/MariaDB, and SQLite: main differences</a></li><li><a href="/en/chapters/chapter-22/22-25-nosql.html">NoSQL: main types of non-relational databases</a></li><li><a href="/en/chapters/chapter-22/22-26-orm.html">ORM: working with the database through Python objects</a></li><li><a href="/en/chapters/chapter-22/22-27-migracii-shemy.html">Database schema migrations</a></li><li><a href="/en/chapters/chapter-22/22-28-perenos-dannyh.html">Data transfer between databases</a></li><li><a href="/en/chapters/chapter-22/22-29-flask-sqlite.html">Flask and SQLite: save data in the database</a></li><li><a href="/en/chapters/chapter-22/22-30-cookies-session.html">Cookies and sessions: state between HTTP requests</a></li><li><a href="/en/chapters/chapter-22/22-31-validaciya-oshibki.html">Input data checking and error handling</a></li><li><a href="/en/chapters/chapter-22/22-32-bezopasnost.html">Basics of web application security</a></li><li><a href="/en/chapters/chapter-22/22-33-testiruem-flask.html">Automated testing of Flask applications</a></li><li><a href="/en/chapters/chapter-22/22-34-razvyortyvanie.html">Deploying a Flask application</a></li><li><a href="/en/chapters/chapter-22/22-35-itogovyj-proekt.html">Final project: list tasks on Flask and SQLite</a></li><li><a href="/en/chapters/chapter-22/22-36-chto-dalshe.html">Further study of web development on Python</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/22-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-02: Practice</a></li><li><a href="/en/practice/22-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-05: Practice</a></li><li><a href="/en/practice/22-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-08: Practice</a></li><li><a href="/en/practice/22-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-09: Practice</a></li><li><a href="/en/practice/22-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-11: Practice</a></li><li><a href="/en/practice/22-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-12: Practice</a></li><li><a href="/en/practice/22-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-13: Practice</a></li><li><a href="/en/practice/22-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-15: Practice</a></li><li><a href="/en/practice/22-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-16: Practice</a></li><li><a href="/en/practice/22-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-18: Practice</a></li><li><a href="/en/practice/22-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-19: Practice</a></li><li><a href="/en/practice/22-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-22: Practice</a></li><li><a href="/en/practice/22-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-23: Practice</a></li><li><a href="/en/practice/22-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-26: Practice</a></li><li><a href="/en/practice/22-27/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-27: Practice</a></li><li><a href="/en/practice/22-28/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-28: Practice</a></li><li><a href="/en/practice/22-29/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-29: Practice</a></li><li><a href="/en/practice/22-30/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-30: Practice</a></li><li><a href="/en/practice/22-31/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-31: Practice</a></li><li><a href="/en/practice/22-32/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-32: Practice</a></li><li><a href="/en/practice/22-33/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-33: Practice</a></li><li><a href="/en/practice/22-35/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-35: Practice</a></li></ul><div class="sidebar-title">Source code</div><ul class="toc-list"><li><a href="../../../projects/flask/todo-app/app.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> projects/flask/todo-app/</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-22/22-05-flask.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-22/22-05-flask.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-22/index.html">Chapter 22</a> / First application on Flask</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 22 · Web development with Python</div>
+<h1>First Flask web application</h1>
+<p class="lede">Flask — a lightweight web framework for creating web applications in Python.</p>
+<p><strong>Flask</strong> — a lightweight web framework for creating web applications in Python. It provides routing, request and response objects, template handling Jinja, and other basic tools needed for a server application. Flask itself does not accept network connections directly — a separate server handles this (section 22.19 explains this boundary in more detail); when run locally, Flask temporarily takes on this role through the built-in development server Werkzeug. Installation — like any library:</p>
+<div class="code-block">
+<div class="code-label"><span>terminal.txt</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>pip install flask</code></pre>
+</div>
+<h2>The smallest Flask application</h2>
+<div class="code-block">
+<div class="code-label"><span>app_minimal.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">from</span> flask <span class="tok-kw">import</span> Flask
+
+app = Flask(__name__)
+
+@app.route(<span class="tok-str">"/"</span>)
+<span class="tok-kw">def</span> main():
+    <span class="tok-kw">return</span> <span class="tok-str">"Hello, world!"</span>
+
+<span class="tok-kw">if</span> __name__ == <span class="tok-str">"__main__"</span>:
+    app.run(debug=<span class="tok-kw">True</span>)</code></pre>
+</div>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">@app.route("/" — route decorator</div>
+<div class="callout-body">Line above the function — <strong>decorator</strong>. <code class="inline">@app.route("/")</code> registers the route: links the address <code class="inline">/</code> with a function <code class="inline">main()</code>, which handles the request to this address and forms a response. This mechanism is discussed in detail in section 22.11.</div>
+</div>
+</div>
+<h2>Templates — HTML with Jinja expressions</h2>
+<p>Returning HTML as a plain string in Python is awkward. Flask uses a template engine
+    <strong>Jinja</strong> (section 22.12 covers it in detail) — it's a separate template language with its own syntax: an ordinary HTML file into which expressions and control structures Jinja in curly braces can be inserted
+    <code class="inline">{{ }}</code>:</p>
+<div class="code-block">
+<div class="code-label"><span>templates/index.html</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>&lt;h1&gt;Мой список задач&lt;/h1&gt;
+&lt;ul&gt;
+  {% for task in tasks %}
+    &lt;li&gt;{{ task }}&lt;/li&gt;
+  {% endfor %}
+&lt;/ul&gt;</code></pre>
+</div>
+<div class="code-block">
+<div class="code-label"><span>app.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">from</span> flask <span class="tok-kw">import</span> Flask, render_template
+
+app = Flask(__name__)
+tasks = [<span class="tok-str">"Learn the basics Python"</span>, <span class="tok-str">"Build a website on Flask"</span>]
+
+@app.route(<span class="tok-str">"/"</span>)
+<span class="tok-kw">def</span> main():
+    <span class="tok-kw">return</span> render_template(<span class="tok-str">"index.html"</span>, tasks=tasks)</code></pre>
+</div>
+<h2>Dynamic addresses</h2>
+<p>Part of the address can be turned into a route parameter — Flask passes its value as an argument to the handler function:</p>
+<div class="code-block">
+<div class="code-label"><span>dinamicheskij_marshrut.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>@app.route(<span class="tok-str">"/hello/&lt;name&gt;"</span>)
+<span class="tok-kw">def</span> hello(name):
+    <span class="tok-kw">return</span> render_template(<span class="tok-str">"hello.html"</span>, name=name)</code></pre>
+</div>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">/hello/Sergey → name = "Sergey"</div>
+<div class="callout-body">Open the address in the browser <code class="inline">/hello/Сергей</code>, you will get in the variable <code class="inline">name</code> line <code class="inline">"Сергей"</code> — this part of the address Flask is passed to the handler function as an argument.</div>
+</div>
+</div>
+<figure class="chapter-figure chapter-figure--wide">
+<img alt='Browser page: title "Hello, Ada!" and link "Back to task list"' loading="lazy" src="/assets/img/chapter-22/output/06-flask-privet.png"/>
+<figcaption>The final project uses exactly this route: the address /hello/Ada in the browser — and Flask substitutes the name from the URL into the template.</figcaption>
+</figure>
+<h2>Receiving data from a form</h2>
+<p>To allow the user to send something to the server (for example, to add a task), an HTML form and a route that accepts the method are used <code class="inline">POST</code>
+    (why exactly POST, and not GET — in section 22.13):</p>
+<div class="code-block">
+<div class="code-label"><span>dobavlenie.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">from</span> flask <span class="tok-kw">import</span> request, redirect, url_for
+
+@app.route(<span class="tok-str">"/add"</span>, methods=[<span class="tok-str">"POST"</span>])
+<span class="tok-kw">def</span> add():
+    new_task = request.form.get(<span class="tok-str">"task"</span>, <span class="tok-str">""</span>).strip()
+    <span class="tok-kw">if</span> new_task:
+        tasks.append(new_task)
+    <span class="tok-kw">return</span> redirect(url_for(<span class="tok-str">"main"</span>))</code></pre>
+</div>
+<h2>Finished mini-site 'To-Do List'</h2>
+<p>Routes, templates, form, and static CSS-file from this section are collected into a ready-made mini-site "Task List":</p>
+<p><svg aria-hidden="true" class="cs-icon cs-icon--file"><use href="/assets/icons/cartesian/icons.svg#icon-file"></use></svg> <a href="../../../projects/flask/todo-app/app.py">projects/flask/todo-app/app.py</a></p>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">Run the site yourself</div>
+<div class="callout-body"><code class="inline">python app.py</code> in the terminal inside <code class="inline">projects/flask/todo-app/</code>, then open <code class="inline">http://127.0.0.1:5000/</code> in the browser. This starts the development server; how it differs from production deployment — in section 22.34.</div>
+</div>
+</div>
+<p>Currently tasks are stored in a regular list Python and disappear when the program restarts — why this is a problem is explained in section 22.20, and sections 22.20-22.29 will gradually replace list with database SQLite.</p>
+<div class="exercise">
+<div class="exercise-stars">★★ Independent task</div>
+<div class="exercise-title">Task counter</div>
+<p>Add a line to index.html showing the total number of tasks: {{ tasks|length }}.</p>
+</div>
+<div class="exercise">
+<div class="exercise-stars">★★★ Advanced task</div>
+<div class="exercise-title">Deleting a task</div>
+<p>Add a /delete/&lt;int:indeks&gt; route that deletes a task by its position in the list and redirects to the home page.</p>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: paths, patterns, and shapes</div>
+<div class="nc-sub">flask module is not installed in the browser environment Pyodide — run locally in VS Code, PyCharm, or Jupyter</div>
+<div class="practice-inline-status" data-lesson-id="22-05">Practice runs locally</div>
+</div>
+<a class="nc-btn" href="/en/practice/22-05/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["22-05"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="22-05"]');
+        if (entry && entry.status === "completed-local" && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Done locally\u003c/strong> — result was not checked automatically";
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-22/22-04-javascript.html"><div class="dir">← Back</div><div class="lbl">JavaScript: programming in the browser</div></a><a class="next" href="/en/chapters/chapter-22/22-06-itogi.html"><div class="dir">Next →</div><div class="lbl">Results of the first web project</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>
