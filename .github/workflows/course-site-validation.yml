@@ -17,7 +17,6 @@ on:
       - "evidence/chapter-24-professorial-review.md"
       - "evidence/m01/**"
       - "evidence/pl/**"
-      - "evidence/en/**"
       - "requirements-build.txt"
       - "vercel.json"
       - ".github/workflows/course-site-validation.yml"
@@ -37,7 +36,6 @@ on:
       - "evidence/chapter-24-professorial-review.md"
       - "evidence/m01/**"
       - "evidence/pl/**"
-      - "evidence/en/**"
       - "requirements-build.txt"
       - "vercel.json"
       - ".github/workflows/course-site-validation.yml"
@@ -84,7 +82,7 @@ jobs:
           npx playwright install --with-deps chromium
 
       # Canonical regeneration sequence (must match scripts/build_vercel.sh and
-      # docs/LOCALIZATION-RU-PL.md exactly — page builders and the RU|PL|EN switcher
+      # docs/LOCALIZATION-RU-PL.md exactly — page builders and the RU|PL switcher
       # injection first, then the SEO/sitemap/llms post-processors that inject
       # canonical/hreflang/JSON-LD into the pages those builders just wrote.
       # Running pytest before the post-processors leaves freshly regenerated
@@ -102,14 +100,11 @@ jobs:
           python scripts/build_projects.py
           python scripts/build_site_index.py
 
-      - name: Generate complete Polish and English courses and shared practice client
+      - name: Generate complete Polish course and shared practice client
         run: |
           python scripts/build_polish_course.py
           python scripts/build_front_matter_pl.py
           python scripts/build_license_page_pl.py
-          python scripts/build_english_course.py
-          python scripts/build_front_matter_en.py
-          python scripts/build_license_page_en.py
           npm --prefix web run build
           python scripts/inject_language_switchers.py
 
@@ -119,7 +114,6 @@ jobs:
           python scripts/build_sitemap.py
           python scripts/build_llms_full.py
           python scripts/build_llms_pl.py
-          python scripts/build_llms_en.py
 
       - name: Run course test suite
         run: pytest tests/
@@ -130,7 +124,7 @@ jobs:
       - name: Build the full site (runs chapter/source/upstream validators, then navigation/catalog/SEO validators against dist/)
         run: bash scripts/build_vercel.sh
 
-      - name: Run non-public RU/PL/EN localization browser contract
+      - name: Run non-public RU/PL localization browser contract
         working-directory: web
         run: npm run test:i18n
 
