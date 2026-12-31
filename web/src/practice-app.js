@@ -31,11 +31,22 @@ const UI = {
     checkUnavailable: "Nie można wykonać sprawdzenia. Najpierw uruchom wszystkie komórki (Uruchom wszystko).",
     result: "Wynik", checkError: "Błąd sprawdzania: ",
   },
+  en: {
+    run: "Run", error: "Error", input: "Input for input()", submit: "Submit",
+    waitingInput: "Waiting for input…", running: "Running…", starting: "Starting Python…",
+    ready: "Ready", startError: "Python startup error: ", runningAll: "Running all cells…",
+    stopped: "Stopped on error", resetting: "Resetting environment…", checking: "Checking the result…",
+    checkUnavailable: "The check could not run. First run all cells (Run All).",
+    result: "Result", checkError: "Check error: ",
+  },
 };
 
+function currentLocale() {
+  return ["pl", "en"].includes(document.documentElement.lang) ? document.documentElement.lang : "ru";
+}
+
 function ui(key) {
-  const locale = document.documentElement.lang === "pl" ? "pl" : "ru";
-  return UI[locale][key];
+  return UI[currentLocale()][key];
 }
 
 function readProgress() {
@@ -113,7 +124,7 @@ class PyodideBridge {
       };
     });
     this.onStatusChange({ state: "loading" });
-    this.worker.postMessage({ type: "init", companionFiles: this.companionFiles, chapterDir: this.chapterDir });
+    this.worker.postMessage({ type: "init", locale: currentLocale(), companionFiles: this.companionFiles, chapterDir: this.chapterDir });
     return this.readyPromise;
   }
 

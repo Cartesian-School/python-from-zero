@@ -213,7 +213,7 @@ if (document.fonts && document.fonts.ready) {
   var button = document.createElement("button");
   button.type = "button";
   button.className = "back-to-top";
-  var BACK_TO_TOP_LABEL = { ru: "Наверх", pl: "Wróć na górę" };
+  var BACK_TO_TOP_LABEL = { ru: "Наверх", pl: "Wróć na górę", en: "Back to top" };
   button.setAttribute(
     "aria-label",
     BACK_TO_TOP_LABEL[document.documentElement.lang] || BACK_TO_TOP_LABEL.ru

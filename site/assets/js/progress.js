@@ -17,6 +17,34 @@
 (function () {
   var PROGRESS_KEY = "cartesian.python.progress.v1";
 
+  var STRINGS = {
+    ru: {
+      count: function (done, total) { return done + " из " + total + " выполнено"; },
+      badge: { "not-started": "Не начато", "in-progress": "В процессе", "completed": "Завершено" },
+      currentChapterBadge: "Текущая глава",
+      headline: function (done, total) { return done + " из " + total + " практических заданий выполнено"; },
+      chapter: function (n) { return "Глава " + n; },
+      courseCompleted: "курс пройден",
+    },
+    pl: {
+      count: function (done, total) { return done + " z " + total + " ukończono"; },
+      badge: { "not-started": "Nie rozpoczęto", "in-progress": "W trakcie", "completed": "Ukończono" },
+      currentChapterBadge: "Bieżący rozdział",
+      headline: function (done, total) { return "Wykonano " + done + " z " + total + " ćwiczeń"; },
+      chapter: function (n) { return "Rozdział " + n; },
+      courseCompleted: "kurs ukończony",
+    },
+    en: {
+      count: function (done, total) { return done + " of " + total + " completed"; },
+      badge: { "not-started": "Not started", "in-progress": "In progress", "completed": "Completed" },
+      currentChapterBadge: "Current chapter",
+      headline: function (done, total) { return done + " of " + total + " exercises completed"; },
+      chapter: function (n) { return "Chapter " + n; },
+      courseCompleted: "course completed",
+    },
+  };
+  var S = STRINGS[document.documentElement.lang] || STRINGS.ru;
+
   function readProgress() {
     try {
       return JSON.parse(localStorage.getItem(PROGRESS_KEY) || "{}");
@@ -61,7 +89,7 @@
     if (barFill) barFill.style.width = pct + "%";
 
     var countEl = group.querySelector(".pcg-count");
-    if (countEl && total > 0) countEl.textContent = done + " из " + total + " выполнено";
+    if (countEl && total > 0) countEl.textContent = S.count(done, total);
 
     var isJourneyNode = group.classList.contains("journey-node");
     var isPracticeGroup = group.classList.contains("practice-chapter-group");
@@ -78,12 +106,7 @@
       if (isJourneyNode) {
         var badge = group.querySelector(".jn-state-badge");
         if (badge) {
-          var labels = {
-            "no-lessons": "",
-            "not-started": "Не начато",
-            "in-progress": "В процессе",
-            "completed": "Завершено",
-          };
+          var labels = Object.assign({ "no-lessons": "" }, S.badge);
           badge.textContent = labels[state] || "";
           badge.style.display = state === "no-lessons" ? "none" : "";
         }
@@ -92,7 +115,7 @@
         // report — no "not started" badge clutter on all 24 cards.
         var pcgBadge = group.querySelector(".pcg-state-badge");
         if (pcgBadge) {
-          var pcgLabels = { "in-progress": "В процессе", "completed": "Завершено" };
+          var pcgLabels = { "in-progress": S.badge["in-progress"], "completed": S.badge["completed"] };
           pcgBadge.textContent = pcgLabels[state] || "";
           pcgBadge.style.display = pcgLabels[state] ? "" : "none";
         }
@@ -112,7 +135,7 @@
       nodes[i].querySelector(".jn-card").setAttribute("aria-current", "step");
       if (nodes[i + 1]) nodes[i + 1].classList.add("state-preview");
       var curBadge = nodes[i].querySelector(".jn-state-badge");
-      if (curBadge) curBadge.textContent = "Текущая глава";
+      if (curBadge) curBadge.textContent = S.currentChapterBadge;
       break;
     }
   }
@@ -131,7 +154,7 @@
     done = Math.min(done, total);
     var pct = total > 0 ? Math.round((done / total) * 100) : 0;
     var headline = summary.querySelector(".jp-detail");
-    if (headline) headline.textContent = done + " из " + total + " практических заданий выполнено";
+    if (headline) headline.textContent = S.headline(done, total);
     var fill = summary.querySelector(".jp-bar-fill");
     if (fill) fill.style.width = pct + "%";
     var pctEl = summary.querySelector(".jp-pct");
@@ -146,9 +169,9 @@
       var currentNode = document.querySelector(".journey-node.state-current");
       if (currentNode) {
         var titleEl = currentNode.querySelector(".jn-title");
-        currentChapterEl.textContent = "Глава " + currentNode.dataset.chapter + (titleEl ? " · " + titleEl.textContent : "");
+        currentChapterEl.textContent = S.chapter(currentNode.dataset.chapter) + (titleEl ? " · " + titleEl.textContent : "");
       } else {
-        currentChapterEl.textContent = "курс пройден";
+        currentChapterEl.textContent = S.courseCompleted;
       }
     }
   }
