@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Programmatic validation of the publication artifacts (PDF + EPUB), RU and PL.
+"""Programmatic validation of the publication artifacts (PDF + EPUB), RU, PL and EN.
 
 Used standalone (python scripts/validate_book.py) or as the final gate inside
 build_book.py. Every check that fails is collected and reported together —
@@ -28,6 +28,10 @@ POLISH_MARKERS = (
     "jest", "nie", "się", "który", "można", "aby", "które", "być", "języku",
     "programowania", "książki", "rozdział",
 )
+ENGLISH_MARKERS = (
+    " the ", " and ", "chapter", "exercise", "function", "variable",
+    "programming", "example", "value", "string",
+)
 
 LOCALES = {
     "ru": {
@@ -39,6 +43,11 @@ LOCALES = {
         "pdf_path": ROOT / "book" / "pdf" / "python-od-zera-pl.pdf",
         "epub_path": ROOT / "book" / "epub" / "python-od-zera-pl.epub",
         "language_check": "polish_present",
+    },
+    "en": {
+        "pdf_path": ROOT / "book" / "pdf" / "python-from-scratch-en.pdf",
+        "epub_path": ROOT / "book" / "epub" / "python-from-scratch-en.epub",
+        "language_check": "english_present",
     },
 }
 
@@ -128,7 +137,7 @@ def validate_language(path: Path, check: str) -> list[str]:
     if check == "cyrillic_present":
         if not CYRILLIC_RE.search(sample):
             errors.append("expected RU (Cyrillic) body text, found none in sample pages")
-    elif check == "polish_present":
+    elif check in ("polish_present", "english_present"):
         cyrillic_chars = len(CYRILLIC_RE.findall(sample))
         # Code listings/CLI output can legitimately contain a handful of
         # Cyrillic characters (e.g. this very book's own historical Russian
@@ -137,15 +146,17 @@ def validate_language(path: Path, check: str) -> list[str]:
         # Russian prose, not stray characters.
         if cyrillic_chars > 40:
             errors.append(
-                f"PL PDF body text contains {cyrillic_chars} Cyrillic characters in "
-                "sample pages — not genuinely Polish"
+                f"PDF body text contains {cyrillic_chars} Cyrillic characters in "
+                "sample pages — not genuinely translated"
             )
         lowered = sample.lower()
-        marker_hits = sum(1 for word in POLISH_MARKERS if word in lowered)
+        markers = POLISH_MARKERS if check == "polish_present" else ENGLISH_MARKERS
+        lang_name = "Polish" if check == "polish_present" else "English"
+        marker_hits = sum(1 for word in markers if word in lowered)
         if marker_hits < 3:
             errors.append(
-                f"PL PDF body text matched only {marker_hits}/{len(POLISH_MARKERS)} "
-                "common Polish markers — does not read as genuinely Polish"
+                f"{lang_name} PDF body text matched only {marker_hits}/{len(markers)} "
+                f"common {lang_name} markers — does not read as genuinely {lang_name}"
             )
     else:
         raise ValueError(f"unknown language check: {check}")

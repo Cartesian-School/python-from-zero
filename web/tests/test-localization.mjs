@@ -36,7 +36,7 @@ try {
       assert.equal(await page.locator('.language-switcher-desktop').isVisible(), false);
       await page.locator('.nav-toggle').click();
     }
-    const link = page.locator(`${selector} .language-switcher a`);
+    const link = page.locator(`${selector} .language-switcher a[lang="pl"]`);
     assert.equal(await link.isVisible(), true);
     assert.equal(await link.evaluate(el => getComputedStyle(el).color), 'rgb(255, 255, 255)');
     assert.equal(await page.locator(`${selector} .language-switcher [aria-current]`).evaluate(el => getComputedStyle(el).color), 'rgb(34, 211, 238)');
@@ -47,13 +47,13 @@ try {
     assert.equal(await page.locator('html').getAttribute('lang'), 'pl');
     assert.equal(await page.evaluate(() => JSON.parse(localStorage.getItem('cartesian.python.progress.v1'))['03-01'].passed), true);
     if (width <= 860) await page.locator('.nav-toggle').click();
-    const back = page.locator(`${selector} .language-switcher a`);
+    const back = page.locator(`${selector} .language-switcher a[lang="ru"]`);
     assert.equal(await back.getAttribute('href'), '/practice/03-01/index.html');
     await back.click();
     await page.waitForURL(origin + '/practice/03-01/index.html');
     await page.close();
   }
-  console.log('PASS: RU/PL exact-page keyboard switching, desktop/mobile, shared progress storage');
+  console.log('PASS: RU/PL/EN exact-page keyboard switching, desktop/mobile, shared progress storage');
 } finally {
   await browser?.close();
   await new Promise(resolve => server.close(resolve));

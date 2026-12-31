@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Lives, damage, and temporary invulnerability — Python from Scratch — Cartesian School</title>
+<meta content="A lives system, protection against repeated damage in collisions, temporary invulnerability, and a separate rule for losing lives for escaped enemies." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-21/21-16-uron-i-neuyazvimost.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-21/21-16-uron-i-neuyazvimost.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-21/21-16-uron-i-neuyazvimost.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-21/21-16-uron-i-neuyazvimost.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-21/21-16-uron-i-neuyazvimost.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Lives, damage, and temporary invulnerability — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="A lives system, protection against repeated damage in collisions, temporary invulnerability, and a separate rule for losing lives for escaped enemies." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-21/21-16-uron-i-neuyazvimost.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Lives, damage, and temporary invulnerability — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="A lives system, protection against repeated damage in collisions, temporary invulnerability, and a separate rule for losing lives for escaped enemies." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Lives, damage, and temporary invulnerability — Python from Scratch — Cartesian School","description":"A lives system, protection against repeated damage in collisions, temporary invulnerability, and a separate rule for losing lives for escaped enemies.","url":"https://www.cartesianschool.org/en/chapters/chapter-21/21-16-uron-i-neuyazvimost.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-21/21-16-uron-i-neuyazvimost.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-21/21-16-uron-i-neuyazvimost.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 21 · Space Shooter</div><ul class="toc-list"><li><a href="/en/chapters/chapter-21/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-21/21-01-igra-import-init.html">Game plan and project preparation</a></li><li><a href="/en/chapters/chapter-21/21-02-cikl-korabl.html">Game loop and player’s ship</a></li><li><a href="/en/chapters/chapter-21/21-03-dvizhenie-vragi.html">Ship movement and enemy appearance</a></li><li><a href="/en/chapters/chapter-21/21-04-strelba.html">Shooting: creating and moving bullets</a></li><li><a href="/en/chapters/chapter-21/21-05-tablo-scheta.html">Score and information on the screen</a></li><li><a href="/en/chapters/chapter-21/21-06-unichtozhenie.html">Hits and collisions</a></li><li><a href="/en/chapters/chapter-21/21-07-game-over.html">Game over and "Game Over" screen</a></li><li><a href="/en/chapters/chapter-21/21-08-polnyj-kod-itogi.html">First working version of the game</a></li><li><a href="/en/chapters/chapter-21/21-09-arhitektura-proekta.html">Dividing the game into classes</a></li><li><a href="/en/chapters/chapter-21/21-10-assety-i-zvuk.html">Game resources: graphics and sound</a></li><li><a href="/en/chapters/chapter-21/21-11-vector2-tochnoe-dvizhenie.html">Precise movement with Vector2</a></li><li><a href="/en/chapters/chapter-21/21-12-igrovoe-pole-i-hud.html">Game field and player interface</a></li><li><a href="/en/chapters/chapter-21/21-13-skorostrelnost.html">Firing rate and interval between shots</a></li><li><a href="/en/chapters/chapter-21/21-14-poyavlenie-vragov.html">How enemies appear</a></li><li><a href="/en/chapters/chapter-21/21-15-stolknoveniya-i-schet.html">Hits on enemies and scoring points</a></li><li><a class="active" href="/en/chapters/chapter-21/21-16-uron-i-neuyazvimost.html">Life, damage, and temporary invulnerability</a></li><li><a href="/en/chapters/chapter-21/21-17-slozhnost-i-volny.html">How game complexity grows</a></li><li><a href="/en/chapters/chapter-21/21-18-sostoyaniya-igry.html">Menu, game, pause and completion</a></li><li><a href="/en/chapters/chapter-21/21-19-perezapusk.html">Restarting the game without restarting the program</a></li><li><a href="/en/chapters/chapter-21/21-20-animatsiya-vzryva.html">Explosion animation</a></li><li><a href="/en/chapters/chapter-21/21-21-zvukovye-effekty.html">Sounds of shooting, hitting, and explosion</a></li><li><a href="/en/chapters/chapter-21/21-22-zvyozdnyj-fon.html">Starry background and drawing order</a></li><li><a href="/en/chapters/chapter-21/21-23-otladka-shutera.html">How to find and fix errors in a shooter</a></li><li><a href="/en/chapters/chapter-21/21-24-testiruemost.html">How to make a game convenient for automated tests</a></li><li><a href="/en/chapters/chapter-21/21-25-finalnaya-arhitektura.html">Putting together the final version of the game</a></li><li><a href="/en/chapters/chapter-21/21-26-itogi-proekta.html">What we have built and how to develop the game further</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/21-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-01: Practice</a></li><li><a href="/en/practice/21-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-02: Practice</a></li><li><a href="/en/practice/21-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-03: Practice</a></li><li><a href="/en/practice/21-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-04: Practice</a></li><li><a href="/en/practice/21-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-06: Practice</a></li><li><a href="/en/practice/21-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-08: Practice</a></li><li><a href="/en/practice/21-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-09: Practice</a></li><li><a href="/en/practice/21-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-11: Practice</a></li><li><a href="/en/practice/21-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-13: Practice</a></li><li><a href="/en/practice/21-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-14: Practice</a></li><li><a href="/en/practice/21-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-15: Practice</a></li><li><a href="/en/practice/21-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-16: Practice</a></li><li><a href="/en/practice/21-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-17: Practice</a></li><li><a href="/en/practice/21-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-20: Practice</a></li><li><a href="/en/practice/21-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-25: Practice</a></li></ul><div class="sidebar-title">Source code</div><ul class="toc-list"><li><a href="../../../projects/pygame/space-shooter/space_shooter.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> space_shooter.py</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-21/21-16-uron-i-neuyazvimost.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-21/21-16-uron-i-neuyazvimost.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-21/index.html">Chapter 21</a> / Lives, damage, and temporary invulnerability</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 21 · Project: Space Shooter</div>
+<h1>Life, damage, and temporary invulnerability</h1>
+<p class="lede">Collisions and enemy escape — two different sources of life loss with different rules.</p>
+<p>Section 21.6 ended the game after a single collision between the ship and an enemy. The final version instead counts lives — but there is a less obvious trap here: what if several enemies collide with the ship at the same moment?</p>
+<div class="code-block">
+<div class="code-label"><span>fragment_player_damage.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> resolve_enemy_player_collisions(self):
+    hit = pygame.sprite.spritecollide(self.player, self.enemies, <span class="tok-kw">True</span>)
+    <span class="tok-kw">for</span> enemy <span class="tok-kw">in</span> hit:
+        self._spawn_explosion(enemy.rect.center)
+    <span class="tok-kw">return</span> <span class="tok-fn">len</span>(hit) &gt; <span class="tok-num">0</span>
+
+<span class="tok-com"># in frame update:</span>
+collided = self.resolve_enemy_player_collisions()
+<span class="tok-kw">if</span> collided <span class="tok-kw">and</span> <span class="tok-kw">not</span> self.player.is_invulnerable:
+    self.lives -= <span class="tok-num">1</span>
+    self.player.take_hit()</code></pre>
+</div>
+<div class="callout callout-warning">
+<div>
+<div class="callout-title">Three enemies at once — minus one life, not minus three</div>
+<div class="callout-body"><code class="inline">spritecollide()</code> removes all colliding enemy sprites unconditionally — but damage to the ship is checked separately and deducts no more than one life per frame update, regardless of how many enemies hit the ship at the same time. Without this separation, three enemies hitting simultaneously would take three lives in one frame, which would feel unfairly abrupt.</div>
+</div>
+</div>
+<h2>Temporary invulnerability</h2>
+<p>After a hit, a short invulnerability window is activated — during it, collisions continue to remove enemies, but no longer take life:</p>
+<div class="code-block">
+<div class="code-label"><span>fragment_invulnerability.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>PLAYER_INVULNERABLE_SECONDS = <span class="tok-num">1.2</span>
+
+@property
+<span class="tok-kw">def</span> is_invulnerable(self):
+    <span class="tok-kw">return</span> self.invulnerable_timer &gt; <span class="tok-num">0.0</span>
+
+<span class="tok-kw">def</span> update_timers(self, dt):
+    self.invulnerable_timer = <span class="tok-fn">max</span>(<span class="tok-num">0.0</span>, self.invulnerable_timer - dt)
+
+<span class="tok-kw">def</span> take_hit(self):
+    self.invulnerable_timer = PLAYER_INVULNERABLE_SECONDS</code></pre>
+</div>
+<figure style="margin:24px 0">
+<img alt="Real window: a thin blue ring around the player's ship — a visual indicator of temporary invincibility" src="/assets/img/chapter-21/output/17-invulnerability.png" style="width:100%;height:auto;border-radius:var(--radius-lg,20px);border:1px solid var(--color-border-default,#ddd);display:block" width="220"/>
+<figcaption style="text-align:center;font-size:13px;color:var(--color-text-muted,#6B6B7D);margin-top:8px">Real window — a smooth ring around the ship, not blinking: a calm, non-annoying invincibility indicator.</figcaption>
+</figure>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">Smooth ring instead of blinking</div>
+<div class="callout-body">Blinking sprite is a common trick, but with fast blinking it tires the eyes. Here instead — a constant ring around the ship, which simply disappears when <code class="inline">invulnerable_timer</code> reaches zero.</div>
+</div>
+</div>
+<h2>Enemy escape past the lower boundary</h2>
+<p>The game has a second, separate source of life loss. The enemy is considered escaped only
+    when its sprite completely crosses the bottom boundary of the game field
+    (<code class="inline">enemy.rect.top &gt; self.playfield.bottom</code>). Each such enemy is removed and costs the player one life:</p>
+<div class="code-block">
+<div class="code-label"><span>fragment_enemy_escapes.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> resolve_enemy_escapes(self):
+    escaped = [
+        enemy <span class="tok-kw">for</span> enemy <span class="tok-kw">in</span> self.enemies
+        <span class="tok-kw">if</span> enemy.rect.top &gt; self.playfield.bottom
+    ]
+    <span class="tok-kw">for</span> enemy <span class="tok-kw">in</span> escaped:
+        enemy.kill()
+    <span class="tok-kw">return</span> <span class="tok-fn">len</span>(escaped)
+
+<span class="tok-com"># in frame update:</span>
+self.lives -= self.resolve_enemy_escapes()</code></pre>
+</div>
+<div class="callout callout-warning">
+<div>
+<div class="callout-title">The restriction "one life per frame" only applies to collisions</div>
+<div class="callout-body">Escape — not a hit on the ship, so temporary invulnerability does not block it. If in one update two enemies left the field, the game deducts two lives; if no lives remain, the state changes to <code class="inline">GAME_OVER</code>. This is an intentional rule: enemies colliding simultaneously form one hit event, and each missed enemy is a separate result, which is counted exactly once.</div>
+</div>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: damage and invulnerability</div>
+<div class="nc-sub">Checked directly in the browser — installing Pygame is not required</div>
+<div class="practice-inline-status" data-lesson-id="21-16">Practice runs locally</div>
+</div>
+<a class="nc-btn" href="/en/practice/21-16/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["21-16"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="21-16"]');
+        if (entry && entry.status === "completed-local" && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Done locally\u003c/strong> — result was not checked automatically";
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-21/21-15-stolknoveniya-i-schet.html"><div class="dir">← Back</div><div class="lbl">Hits on enemies and scoring points</div></a><a class="next" href="/en/chapters/chapter-21/21-17-slozhnost-i-volny.html"><div class="dir">Next →</div><div class="lbl">How game complexity grows</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

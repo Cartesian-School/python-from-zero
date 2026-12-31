@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Chapter 16. Creating cool apps from Tkinter — Python from Scratch — Cartesian School</title>
+<meta content="You will learn to build real windowed applications: we will break down the event model, widget tree, adaptive layout, forms, menus, dialogs, timers, and application architecture — and connect the interface to functions, objects, and files from previous chapters." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<style>
+  .chapter-hero {
+    background: radial-gradient(ellipse 900px 500px at 20% -20%, #2a1470 0%, var(--navy-900) 45%, var(--navy-950) 100%);
+    color: var(--color-text-inverse);
+    padding: var(--spacing-4xl) var(--spacing-2xl);
+  }
+  .chapter-hero-inner { max-width: 900px; margin: 0 auto; }
+  .chapter-num { display: flex; align-items: flex-start; gap: 8px; font-family: 'JetBrains Mono', monospace; color: var(--blue-300); font-size: 15px; margin-bottom: var(--spacing-sm); }
+  .chapter-num img { width: 22px; height: 22px; display: block; flex-shrink: 0; }
+  .chapter-hero h1 { color: white; font-size: 44px; max-width: 640px; }
+  .chapter-hero p { color: var(--gray-400); font-size: 18px; max-width: 560px; margin-top: var(--spacing-md); }
+  .chapter-meta { display: flex; gap: var(--spacing-xl); margin-top: var(--spacing-xl); font-size: 14px; color: var(--blue-300); flex-wrap: wrap; }
+  .section-list { max-width: 900px; margin: var(--spacing-2xl) auto; padding: 0 var(--spacing-2xl); }
+  .section-item { display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin-bottom: var(--spacing-sm); text-decoration: none; color: var(--color-text-primary); }
+  .section-item:hover { border-color: var(--color-brand-blue); }
+  .section-item > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .section-item .si-num { font-family: 'JetBrains Mono', monospace; color: var(--color-text-muted); font-size: 13px; margin-right: var(--spacing-md); }
+  .section-item .si-page { flex: none; margin-left: var(--spacing-md); font-family: 'JetBrains Mono', monospace; color: var(--color-text-muted); font-size: 13px; }
+  .chapter-intro { max-width: 900px; margin: var(--spacing-2xl) auto 0; padding: 0 var(--spacing-2xl); }
+  @media (max-width: 860px) { .chapter-hero h1 { font-size: 30px; } }
+</style>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-16/index.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-16/index.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-16/index.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-16/index.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-16/index.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Chapter 16. Creating cool apps from Tkinter — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="You will learn to build real windowed applications: we will break down the event model, widget tree, adaptive layout, forms, menus, dialogs, timers, and application architecture — and connect the interface to functions, objects, and files from previous chapters." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-16/index.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Chapter 16. Creating cool apps from Tkinter — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="You will learn to build real windowed applications: we will break down the event model, widget tree, adaptive layout, forms, menus, dialogs, timers, and application architecture — and connect the interface to functions, objects, and files from previous chapters." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Chapter 16. Creating cool apps from Tkinter — Python from Scratch — Cartesian School","description":"You will learn to build real windowed applications: we will break down the event model, widget tree, adaptive layout, forms, menus, dialogs, timers, and application architecture — and connect the interface to functions, objects, and files from previous chapters.","url":"https://www.cartesianschool.org/en/chapters/chapter-16/index.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"chapter","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-16/index.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-16/index.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<nav class="mobile-nav-panel" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-16/index.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-16/index.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<div class="chapter-hero">
+<div class="chapter-hero-inner">
+<div class="chapter-num"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>CHAPTER 16 · PAGE 976</div>
+<h1>Creating cool applications with Tkinter</h1>
+<p>You will learn to build real windowed applications: we will break down the event model, widget tree, adaptive layout, forms, menus, dialogs, timers, and application architecture — and connect the interface to functions, objects, and files from previous chapters.</p>
+<div class="chapter-meta"><span><svg aria-hidden="true" class="cs-icon cs-icon--timer"><use href="/assets/icons/cartesian/icons.svg#icon-timer"></use></svg> ~10 hours</span><span><svg aria-hidden="true" class="cs-icon cs-icon--palette"><use href="/assets/icons/cartesian/icons.svg#icon-palette"></use></svg> tkinter, ttk, mainloop</span><span><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 32 exercises</span></div>
+</div>
+</div>
+<div class="chapter-intro">
+</div>
+<div class="section-list">
+<a class="section-item" href="/en/chapters/chapter-16/16-01-nastraivaem-tkinter.html"><span><span class="si-num">16.1</span>Tkinter — we set everything up correctly!</span><span class="si-page">978</span></a><a class="section-item" href="/en/chapters/chapter-16/16-02-metki-knopki-pack.html"><span><span class="si-num">16.2</span>Labels, buttons, and pack</span><span class="si-page">980</span></a><a class="section-item" href="/en/chapters/chapter-16/16-03-polya-vvoda.html"><span><span class="si-num">16.3</span>Input fields</span><span class="si-page">982</span></a><a class="section-item" href="/en/chapters/chapter-16/16-04-peremennye-tkinter.html"><span><span class="si-num">16.4</span>Tkinter variables</span><span class="si-page">984</span></a><a class="section-item" href="/en/chapters/chapter-16/16-05-mnozhestvo-variantov.html"><span><span class="si-num">16.5</span>Many options!</span><span class="si-page">986</span></a><a class="section-item" href="/en/chapters/chapter-16/16-06-menu.html"><span><span class="si-num">16.6</span>Menu</span><span class="si-page">989</span></a><a class="section-item" href="/en/chapters/chapter-16/16-07-grid.html"><span><span class="si-num">16.7</span>Rows and columns — grid</span><span class="si-page">992</span></a><a class="section-item" href="/en/chapters/chapter-16/16-08-mini-proekt-chaevye-itogi.html"><span><span class="si-num">16.8</span>Mini-project: type calculator</span><span class="si-page">993</span></a><a class="section-item" href="/en/chapters/chapter-16/16-09-ot-terminala-k-gui.html"><span><span class="si-num">16.9</span>From the terminal to GUI: event model</span><span class="si-page">995</span></a><a class="section-item" href="/en/chapters/chapter-16/16-10-event-loop-i-mainloop.html"><span><span class="si-num">16.10</span>How the event loop and mainloop work</span><span class="si-page">998</span></a><a class="section-item" href="/en/chapters/chapter-16/16-11-derevo-widgetov.html"><span><span class="si-num">16.11</span>Widget and interface tree</span><span class="si-page">1002</span></a><a class="section-item" href="/en/chapters/chapter-16/16-12-tk-i-ttk.html"><span><span class="si-num">16.12</span>tk and ttk</span><span class="si-page">1004</span></a><a class="section-item" href="/en/chapters/chapter-16/16-13-frame-i-labelframe.html"><span><span class="si-num">16.13</span>Frame and LabelFrame</span><span class="si-page">1011</span></a><a class="section-item" href="/en/chapters/chapter-16/16-14-pack-podrobno.html"><span><span class="si-num">16.14</span>pack in detail</span><span class="si-page">1013</span></a><a class="section-item" href="/en/chapters/chapter-16/16-15-adaptivny-grid.html"><span><span class="si-num">16.15</span>Adaptive grid</span><span class="si-page">1014</span></a><a class="section-item" href="/en/chapters/chapter-16/16-16-widgety-vybora.html"><span><span class="si-num">16.16</span>Selection widgets</span><span class="si-page">1019</span></a><a class="section-item" href="/en/chapters/chapter-16/16-17-progressbar-i-notebook.html"><span><span class="si-num">16.17</span>Progressbar and Notebook</span><span class="si-page">1021</span></a><a class="section-item" href="/en/chapters/chapter-16/16-18-messagebox-i-dialogi.html"><span><span class="si-num">16.18</span>Messagebox and dialogs</span><span class="si-page">1024</span></a><a class="section-item" href="/en/chapters/chapter-16/16-19-filedialog-i-pathlib.html"><span><span class="si-num">16.19</span>filedialog and pathlib</span><span class="si-page">1027</span></a><a class="section-item" href="/en/chapters/chapter-16/16-20-toplevel.html"><span><span class="si-num">16.20</span>Toplevel: several windows</span><span class="si-page">1029</span></a><a class="section-item" href="/en/chapters/chapter-16/16-21-focus-i-dostupnost.html"><span><span class="si-num">16.21</span>Focus, keyboard and accessibility</span><span class="si-page">1031</span></a><a class="section-item" href="/en/chapters/chapter-16/16-22-after-tajmery.html"><span><span class="si-num">16.22</span>after(): non-blocking timers</span><span class="si-page">1033</span></a><a class="section-item" href="/en/chapters/chapter-16/16-23-validatsiya-vvoda.html"><span><span class="si-num">16.23</span>Input validation</span><span class="si-page">1037</span></a><a class="section-item" href="/en/chapters/chapter-16/16-24-arhitektura-prilozheniya.html"><span><span class="si-num">16.24</span>Application architecture</span><span class="si-page">1042</span></a><a class="section-item" href="/en/chapters/chapter-16/16-25-klass-prilozheniya-i-nastrojki.html"><span><span class="si-num">16.25</span>Application class and settings</span><span class="si-page">1045</span></a><a class="section-item" href="/en/chapters/chapter-16/16-26-mini-proekt-schetchik-klikov.html"><span><span class="si-num">16.26</span>Mini-project: click counter</span><span class="si-page">1048</span></a><a class="section-item" href="/en/chapters/chapter-16/16-27-mini-proekt-konverter-temperatur.html"><span><span class="si-num">16.27</span>Mini-project: temperature converter</span><span class="si-page">1050</span></a><a class="section-item" href="/en/chapters/chapter-16/16-28-mini-proekt-tajmer.html"><span><span class="si-num">16.28</span>Mini-project: countdown timer</span><span class="si-page">1052</span></a><a class="section-item" href="/en/chapters/chapter-16/16-29-mini-proekt-todo.html"><span><span class="si-num">16.29</span>Mini-project: list tasks</span><span class="si-page">1056</span></a><a class="section-item" href="/en/chapters/chapter-16/16-30-mini-proekt-zametki.html"><span><span class="si-num">16.30</span>Mini-project: note editor</span><span class="si-page">1059</span></a><a class="section-item" href="/en/chapters/chapter-16/16-31-tip-calculator-pro.html"><span><span class="si-num">16.31</span>Tip Calculator Pro</span><span class="si-page">1061</span></a><a class="section-item" href="/en/chapters/chapter-16/16-32-debugging-i-kachestvo.html"><span><span class="si-num">16.32</span>Interface debugging and quality GUI</span><span class="si-page">1067</span></a><a class="section-item" href="/en/chapters/chapter-16/16-33-itogi-glavy.html"><span><span class="si-num">16.33</span>Chapter summary: the Tkinter toolkit</span><span class="si-page">1071</span></a>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Chapter 13. Automation using functions — Python from Scratch — Cartesian School</title>
+<meta content="Functions · decomposition · parameters · return · scope. You will learn to turn large programs into clear parts: name your algorithms, pass them data, get results back, manage scope, and reuse code without copying it — an idea that transfers to any other programming language." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<style>
+  .chapter-hero {
+    background: radial-gradient(ellipse 900px 500px at 20% -20%, #2a1470 0%, var(--navy-900) 45%, var(--navy-950) 100%);
+    color: var(--color-text-inverse);
+    padding: var(--spacing-4xl) var(--spacing-2xl);
+  }
+  .chapter-hero-inner { max-width: 900px; margin: 0 auto; }
+  .chapter-num { display: flex; align-items: flex-start; gap: 8px; font-family: 'JetBrains Mono', monospace; color: var(--blue-300); font-size: 15px; margin-bottom: var(--spacing-sm); }
+  .chapter-num img { width: 22px; height: 22px; display: block; flex-shrink: 0; }
+  .chapter-hero h1 { color: white; font-size: 44px; max-width: 640px; }
+  .chapter-hero p { color: var(--gray-400); font-size: 18px; max-width: 560px; margin-top: var(--spacing-md); }
+  .chapter-meta { display: flex; gap: var(--spacing-xl); margin-top: var(--spacing-xl); font-size: 14px; color: var(--blue-300); flex-wrap: wrap; }
+  .section-list { max-width: 900px; margin: var(--spacing-2xl) auto; padding: 0 var(--spacing-2xl); }
+  .section-item { display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin-bottom: var(--spacing-sm); text-decoration: none; color: var(--color-text-primary); }
+  .section-item:hover { border-color: var(--color-brand-blue); }
+  .section-item > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .section-item .si-num { font-family: 'JetBrains Mono', monospace; color: var(--color-text-muted); font-size: 13px; margin-right: var(--spacing-md); }
+  .section-item .si-page { flex: none; margin-left: var(--spacing-md); font-family: 'JetBrains Mono', monospace; color: var(--color-text-muted); font-size: 13px; }
+  .chapter-intro { max-width: 900px; margin: var(--spacing-2xl) auto 0; padding: 0 var(--spacing-2xl); }
+  @media (max-width: 860px) { .chapter-hero h1 { font-size: 30px; } }
+</style>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-13/index.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-13/index.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-13/index.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-13/index.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-13/index.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Chapter 13. Automation using functions — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Functions · decomposition · parameters · return · scope. You will learn to turn large programs into clear parts: name your algorithms, pass them data, get results back, manage scope, and reuse code without copying it — an idea that transfers to any other programming language." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-13/index.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Chapter 13. Automation using functions — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Functions · decomposition · parameters · return · scope. You will learn to turn large programs into clear parts: name your algorithms, pass them data, get results back, manage scope, and reuse code without copying it — an idea that transfers to any other programming language." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Chapter 13. Automation using functions — Python from Scratch — Cartesian School","description":"Functions · decomposition · parameters · return · scope. You will learn to turn large programs into clear parts: name your algorithms, pass them data, get results back, manage scope, and reuse code without copying it — an idea that transfers to any other programming language.","url":"https://www.cartesianschool.org/en/chapters/chapter-13/index.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"chapter","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-13/index.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-13/index.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<nav class="mobile-nav-panel" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-13/index.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-13/index.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<div class="chapter-hero">
+<div class="chapter-hero-inner">
+<div class="chapter-num"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>CHAPTER 13 · PAGE 729</div>
+<h1>Automation with functions</h1>
+<p>Functions · decomposition · parameters · return · scope. You will learn to turn large programs into clear parts: name your algorithms, pass them data, get results back, manage scope, and reuse code without copying it — an idea that transfers to any other programming language.</p>
+<div class="chapter-meta"><span><svg aria-hidden="true" class="cs-icon cs-icon--timer"><use href="/assets/icons/cartesian/icons.svg#icon-timer"></use></svg> ~9 hours</span><span><svg aria-hidden="true" class="cs-icon cs-icon--architecture"><use href="/assets/icons/cartesian/icons.svg#icon-architecture"></use></svg> def, return, scope</span><span><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 27 practices</span></div>
+</div>
+</div>
+<div class="chapter-intro">
+</div>
+<div class="section-list">
+<a class="section-item" href="/en/chapters/chapter-13/13-09-zachem-programme-funkcii.html"><span><span class="si-num">13.1</span>Why a program needs functions</span><span class="si-page">730</span></a><a class="section-item" href="/en/chapters/chapter-13/13-01-nastoyashaya-avtomatizaciya.html"><span><span class="si-num">13.2</span>Real automation. First function</span><span class="si-page">735</span></a><a class="section-item" href="/en/chapters/chapter-13/13-10-vyzov-i-vozvrat-upravlenie.html"><span><span class="si-num">13.3</span>What happens during the call</span><span class="si-page">737</span></a><a class="section-item" href="/en/chapters/chapter-13/13-02-zachem-funkcii.html"><span><span class="si-num">13.4</span>Parameter and argument</span><span class="si-page">738</span></a><a class="section-item" href="/en/chapters/chapter-13/13-11-izmenyaemye-i-nezmenyaemye-argumenty.html"><span><span class="si-num">13.5</span>Mutable and immutable arguments</span><span class="si-page">741</span></a><a class="section-item" href="/en/chapters/chapter-13/13-12-pozicionnye-i-imennye.html"><span><span class="si-num">13.6</span>Positional and named arguments</span><span class="si-page">746</span></a><a class="section-item" href="/en/chapters/chapter-13/13-04-argumenty.html"><span><span class="si-num">13.7</span>Default values and *args</span><span class="si-page">748</span></a><a class="section-item" href="/en/chapters/chapter-13/13-04-argumenty.html#lovushka"><span><span class="si-num"></span>The mutable default argument trap</span></a><a class="section-item" href="/en/chapters/chapter-13/13-13-args-kwargs-raspakovka.html"><span><span class="si-num">13.8</span>*args, **kwargs and unpacking</span><span class="si-page">752</span></a><a class="section-item" href="/en/chapters/chapter-13/13-14-positional-only-keyword-only.html"><span><span class="si-num">13.9</span>Positional-only and keyword-only</span><span class="si-page">755</span></a><a class="section-item" href="/en/chapters/chapter-13/13-03-vozvrashaem-otvet.html"><span><span class="si-num">13.10</span>Returning the answer</span><span class="si-page">759</span></a><a class="section-item" href="/en/chapters/chapter-13/13-15-funkcii-vhod-vyhod.html"><span><span class="si-num">13.11</span>Input, process, output: pure functions</span><span class="si-page">763</span></a><a class="section-item" href="/en/chapters/chapter-13/13-05-globalnye-lokalnye.html"><span><span class="si-num">13.12</span>Global and local variables</span><span class="si-page">766</span></a><a class="section-item" href="/en/chapters/chapter-13/13-16-vlozhennye-funkcii-nonlocal.html"><span><span class="si-num">13.13</span>Nested functions and nonlocal</span><span class="si-page">772</span></a><a class="section-item" href="/en/chapters/chapter-13/13-17-stek-vyzovov.html"><span><span class="si-num">13.14</span>Call stack and traceback</span><span class="si-page">775</span></a><a class="section-item" href="/en/chapters/chapter-13/13-18-proektiruem-funkciyu.html"><span><span class="si-num">13.15</span>We design a good function</span><span class="si-page">779</span></a><a class="section-item" href="/en/chapters/chapter-13/13-19-dokumentaciya-i-tipy.html"><span><span class="si-num">13.16</span>Docstrings and type hints</span><span class="si-page">783</span></a><a class="section-item" href="/en/chapters/chapter-13/13-20-funkcii-kak-obekty.html"><span><span class="si-num">13.17</span>Functions as objects</span><span class="si-page">785</span></a><a class="section-item" href="/en/chapters/chapter-13/13-06-lambda.html"><span><span class="si-num">13.18</span>Lambda functions</span><span class="si-page">788</span></a><a class="section-item" href="/en/chapters/chapter-13/13-21-funkcii-kak-konvejer.html"><span><span class="si-num">13.19</span>Functions as a pipeline</span><span class="si-page">793</span></a><a class="section-item" href="/en/chapters/chapter-13/13-22-refaktoring-glavy-12.html"><span><span class="si-num">13.20</span>Refactoring the Chapter 12 projects</span><span class="si-page">794</span></a><a class="section-item" href="/en/chapters/chapter-13/13-23-debug-lab-funkcii.html"><span><span class="si-num">13.21</span>Debug Lab: typical function errors</span><span class="si-page">797</span></a><a class="section-item" href="/en/chapters/chapter-13/13-24-testirovanie-funkcij.html"><span><span class="si-num">13.22</span>Testing functions</span><span class="si-page">802</span></a><a class="section-item" href="/en/chapters/chapter-13/13-07-mini-proekt-domashka.html"><span><span class="si-num">13.23</span>Mini-project — math homework</span><span class="si-page">805</span></a><a class="section-item" href="/en/chapters/chapter-13/13-25-mini-proekt-analizator-v2.html"><span><span class="si-num">13.24</span>Mini-project — text analyzer v2</span><span class="si-page">807</span></a><a class="section-item" href="/en/chapters/chapter-13/13-26-mini-proekt-konverter-i-utility.html"><span><span class="si-num">13.25</span>Mini-projects — converter and collection utilities</span><span class="si-page">808</span></a><a class="section-item" href="/en/chapters/chapter-13/13-08-mini-proekt-figury-itogi.html"><span><span class="si-num">13.26</span>Mini-project — Turtle Function Studio</span><span class="si-page">811</span></a><a class="section-item" href="/en/chapters/chapter-13/13-08-mini-proekt-figury-itogi.html#itogi"><span><span class="si-num"></span>Chapter summary</span></a>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Why are files needed? Opening and reading — Python from Scratch — Cartesian School</title>
+<meta content="Why variables don't survive the end of the program, what a file really is, and how to open and read a file using with." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-15/15-01-zachem-fajly.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-15/15-01-zachem-fajly.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-15/15-01-zachem-fajly.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-15/15-01-zachem-fajly.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-15/15-01-zachem-fajly.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Why are files needed? Opening and reading — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Why variables don&#x27;t survive the end of the program, what a file really is, and how to open and read a file using with." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-15/15-01-zachem-fajly.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Why are files needed? Opening and reading — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Why variables don&#x27;t survive the end of the program, what a file really is, and how to open and read a file using with." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Why are files needed? Opening and reading — Python from Scratch — Cartesian School","description":"Why variables don't survive the end of the program, what a file really is, and how to open and read a file using with.","url":"https://www.cartesianschool.org/en/chapters/chapter-15/15-01-zachem-fajly.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-15/15-01-zachem-fajly.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-15/15-01-zachem-fajly.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 15 · Files</div><ul class="toc-list"><li><a href="/en/chapters/chapter-15/index.html">Chapter overview</a></li><li><a class="active" href="/en/chapters/chapter-15/15-01-zachem-fajly.html">Why do we need files? Opening and reading</a></li><li><a href="/en/chapters/chapter-15/15-02-stroka-za-strokoj.html">Line by line</a></li><li><a href="/en/chapters/chapter-15/15-03-sozdanie-fajlov.html">Creating new files</a></li><li><a href="/en/chapters/chapter-15/15-04-mini-proekt-itogi.html">Mini-project: notes diary</a></li><li><a href="/en/chapters/chapter-15/15-05-fajl-i-papka.html">File, folder, and file system</a></li><li><a href="/en/chapters/chapter-15/15-06-puti-absolyutnye-i-otnositelnye.html">Paths: absolute and relative</a></li><li><a href="/en/chapters/chapter-15/15-07-tekushaya-rabochaya-directoriya.html">Current working directory (CWD)</a></li><li><a href="/en/chapters/chapter-15/15-08-pochemu-pathlib.html">pathlib.Path: paths as objects</a></li><li><a href="/en/chapters/chapter-15/15-09-razbiraem-put.html">Parsing the path: name, stem, suffix, parent</a></li><li><a href="/en/chapters/chapter-15/15-10-praktika-puti-i-cwd.html">Practice: paths and the CWD</a></li><li><a href="/en/chapters/chapter-15/15-11-file-object.html">open() returns a file object</a></li><li><a href="/en/chapters/chapter-15/15-12-zhiznenny-cikl-i-with.html">File lifecycle and with</a></li><li><a href="/en/chapters/chapter-15/15-13-kursor-fajla.html">File cursor: tell() and seek()</a></li><li><a href="/en/chapters/chapter-15/15-14-chitaem-fajly.html">Reading files: read(), readline(), readlines()</a></li><li><a href="/en/chapters/chapter-15/15-15-pishem-i-rezhimy.html">Writing to files: write() and r/w/a/x modes</a></li><li><a href="/en/chapters/chapter-15/15-16-text-bytes-encoding.html">Text, bytes and UTF-8 encoding</a></li><li><a href="/en/chapters/chapter-15/15-17-binarnye-fajly-i-perevody-strok.html">Binary files and line breaks</a></li><li><a href="/en/chapters/chapter-15/15-18-pathlib-udobnye-metody.html">pathlib: read_text, write_text, read_bytes, write_bytes</a></li><li><a href="/en/chapters/chapter-15/15-19-papki-exists-mkdir.html">Folders: exists(), is_file(), mkdir()</a></li><li><a href="/en/chapters/chapter-15/15-20-poisk-fajlov-glob.html">File search: iterdir() and glob()</a></li><li><a href="/en/chapters/chapter-15/15-21-pereimenovanie-kopirovanie-udalenie.html">Renaming, copying, deletion</a></li><li><a href="/en/chapters/chapter-15/15-22-oshibki-fajlovoj-sistemy.html">File system errors</a></li><li><a href="/en/chapters/chapter-15/15-23-bolshie-fajly-i-potoki.html">Large files and streaming processing</a></li><li><a href="/en/chapters/chapter-15/15-24-kak-vybrat-format.html">How to choose a data storage format</a></li><li><a href="/en/chapters/chapter-15/15-25-json-serializatsiya.html">JSON: saving data structures</a></li><li><a href="/en/chapters/chapter-15/15-26-mini-proekt-save-player.html">Mini-project: saving Player</a></li><li><a href="/en/chapters/chapter-15/15-27-csv-tablitsy.html">CSV: table in text form</a></li><li><a href="/en/chapters/chapter-15/15-28-bezopasnaya-rabota-s-fajlami.html">Safe file handling</a></li><li><a href="/en/chapters/chapter-15/15-29-mini-proekt-rekordy-i-nastrojki.html">Mini-project: scoreboard</a></li><li><a href="/en/chapters/chapter-15/15-30-brauzer-vs-lokalny-disk.html">Browser and local disk: two file systems</a></li><li><a href="/en/chapters/chapter-15/15-31-itogi-glavy.html">Chapter summary: file-handling toolkit</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/15-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-01: Practice</a></li><li><a href="/en/practice/15-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-02: Practice</a></li><li><a href="/en/practice/15-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-03: Practice</a></li><li><a href="/en/practice/15-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-04: Practice</a></li><li><a href="/en/practice/15-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-05: Practice</a></li><li><a href="/en/practice/15-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-06: Practice</a></li><li><a href="/en/practice/15-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-07: Practice</a></li><li><a href="/en/practice/15-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-08: Practice</a></li><li><a href="/en/practice/15-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-09: Practice</a></li><li><a href="/en/practice/15-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-10: Practice</a></li><li><a href="/en/practice/15-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-11: Practice</a></li><li><a href="/en/practice/15-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-12: Practice</a></li><li><a href="/en/practice/15-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-13: Practice</a></li><li><a href="/en/practice/15-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-14: Practice</a></li><li><a href="/en/practice/15-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-15: Practice</a></li><li><a href="/en/practice/15-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-16: Practice</a></li><li><a href="/en/practice/15-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-17: Practice</a></li><li><a href="/en/practice/15-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-18: Practice</a></li><li><a href="/en/practice/15-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-19: Practice</a></li><li><a href="/en/practice/15-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-20: Practice</a></li><li><a href="/en/practice/15-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-21: Practice</a></li><li><a href="/en/practice/15-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-22: Practice</a></li><li><a href="/en/practice/15-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-23: Practice</a></li><li><a href="/en/practice/15-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-24: Practice</a></li><li><a href="/en/practice/15-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-25: Practice</a></li><li><a href="/en/practice/15-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-26: Practice</a></li><li><a href="/en/practice/15-27/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-27: Practice</a></li><li><a href="/en/practice/15-28/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-28: Practice</a></li><li><a href="/en/practice/15-29/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-29: Practice</a></li><li><a href="/en/practice/15-30/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 15-30: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-15/15-01-zachem-fajly.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-15/15-01-zachem-fajly.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-15/index.html">Chapter 15</a> / Why files?</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 15 · Python and files</div>
+<h1>Why are files needed?</h1>
+<p class="lede">Variables disappear with the program — files allow saving data for a long time.</p>
+<h2>Where do variables go?</h2>
+<p>Small program:
+🔶</p>
+<div class="code-block">
+<div class="code-label"><span>schet_igry.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>score = <span class="tok-num">1200</span>
+player = <span class="tok-str">"Anna"</span>
+
+<span class="tok-fn">print</span>(score)</code></pre>
+</div>
+<p>Program ends. Where now <code class="inline">score</code> and
+    <code class="inline">player</code>? Run the program again — it will start again from
+the value <code class="inline">score = 1200</code>, as if the previous run had not happened.</p>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">Exact wording</div>
+<div class="callout-body">Not "everything in memory is erased instantly" — more precisely: <strong>the next program launch does not automatically inherit Python objects from the previous process</strong>. While the program is running, its objects live in the memory of the running process; when the process ends, this memory is freed by the operating system.</div>
+</div>
+</div>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><div style="display:flex;flex-direction:column;align-items:center"><div data-diagram-node="pipeline" style="min-width:220px;max-width:340px;padding:14px 20px;border-radius:4px;background:#FCE7F3;border:2px dashed #DB2777;text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:#DB2777">RAM · process memory</div><div style="margin-top:8px;display:flex;flex-direction:column;gap:3px"><div style="font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#6B6B7D;text-align:center">score = 1200</div><div style="font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#6B6B7D;text-align:center">player = "Anna"</div></div></div><div style="display:flex;flex-direction:column;align-items:center;margin:2px 0"><div style="font-size:12px;font-family:Inter,sans-serif;color:#6B6B7D;margin:2px 0">program ends</div><span style="font-size:20px;color:#B9A0FC">↓</span></div><div data-diagram-node="pipeline" style="min-width:220px;max-width:340px;padding:14px 20px;border-radius:4px;background:#FEF3C7;border:2px solid #B45309;text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:#B45309">file system</div><div style="margin-top:8px;display:flex;flex-direction:column;gap:3px"><div style="font-family:'JetBrains Mono',monospace;font-size:13.5px;color:#92603A;text-align:center">without saving — nothing</div></div></div></div><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:12px">Without saving to a file, the program state does not survive its termination.</figcaption></figure>
+<p>To data <strong>survived program completion</strong> — list of game results, text, settings — they need to be recorded in <strong>file</strong> on the disk (or another
+    persistent storage) and read back at the next startup.</p>
+<h2>What is a file?</h2>
+<p>A file is <strong>named dataset</strong>, which is stored in the file system.</p>
+<p>For the program to open the required file, it needs to be told where that file is located. For this purpose, <strong>file path</strong> — a record that shows its
+    location among folders and files. For example:</p>
+<div class="code-block">
+<div class="code-label"><span>primer_puti.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code># data/results.txt
+</code></pre>
+</div>
+<p>Here <code class="inline">data</code> is a folder, and <code class="inline">results.txt</code>
+    — the file inside it.</p>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">Path — is the file address</div>
+<div class="callout-body">As a first approximation, you can think of a path as a file's address in the file system — just as a house address helps you find it among streets and numbers. This is only an analogy for intuition: a path is a piece of text, not a physical address in the computer's memory. We will look at absolute and relative paths in detail in section 15.6.</div>
+</div>
+</div>
+<p>Ultimately, the contents of the file are represented by bytes. If the file contains text, Python must know how to convert these bytes into characters and back. The rule for such a conversion is called <strong>encoding</strong> — you'll look at this in detail in section 15.16, together
+    with the distinction <code class="inline">str</code> and <code class="inline">bytes</code>.</p>
+<h2 id="otkrytie">Opening and reading existing files</h2>
+<div class="code-block">
+<div class="code-label"><span>chtenie_fajla.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>file = <span class="tok-fn">open</span>(<span class="tok-str">"hello.txt"</span>, <span class="tok-str">"r"</span>, encoding=<span class="tok-str">"utf-8"</span>)   <span class="tok-com"># "r" — reading mode (read)</span>
+content = file.read()
+<span class="tok-fn">print</span>(content)
+file.close()   <span class="tok-com"># be sure to close the file after work</span></code></pre>
+</div>
+<div class="callout callout-warning">
+<div>
+<div class="callout-title">Don't forget file.close()</div>
+<div class="callout-body">An unclosed file might not save changes to disk or block access to it for other programs. Forget <code class="inline">close()</code> — a very common mistake of beginners.</div>
+</div>
+</div>
+<h2>Modern way: <code class="inline">with</code></h2>
+<div class="cvm">
+<div class="cvm-header">Manual closing → context manager with</div>
+<div class="cvm-grid">
+<div class="cvm-col classic">
+<div class="cvm-label">Classic approach</div>
+<pre><code>file = <span class="tok-fn">open</span>(<span class="tok-str">"hello.txt"</span>, <span class="tok-str">"r"</span>, encoding=<span class="tok-str">"utf-8"</span>)
+content = file.read()
+<span class="tok-fn">print</span>(content)
+file.close()   <span class="tok-com"># easy to forget!</span></code></pre>
+</div>
+<div class="cvm-col modern">
+<div class="cvm-label">Modern Python (with)</div>
+<pre><code><span class="tok-kw">with</span> <span class="tok-fn">open</span>(<span class="tok-str">"hello.txt"</span>, <span class="tok-str">"r"</span>, encoding=<span class="tok-str">"utf-8"</span>) <span class="tok-kw">as</span> file:
+    content = file.read()
+    <span class="tok-fn">print</span>(content)
+<span class="tok-com"># the file will close BY ITSELF, even if an error occurs inside the block</span></code></pre>
+</div>
+</div>
+<div class="cvm-verdict"><strong>What to use today:</strong> <code class="inline">with</code> — it exists in Python since version 2.5, so it's not about novelty, but reliability: the file will close automatically when exiting the block <code class="inline">with</code>, even if something goes wrong inside. Starting from this chapter in the book we use exactly <code class="inline">with</code> and always specify <code class="inline">encoding="utf-8"</code> explicitly (more details — in 15.16).</div>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: reading files via with</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="15-01"></div>
+</div>
+<a class="nc-btn" href="/en/practice/15-01/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["15-01"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="15-01"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-15/index.html"><div class="dir">← Back</div><div class="lbl">Chapter overview</div></a><a class="next" href="/en/chapters/chapter-15/15-02-stroka-za-strokoj.html"><div class="dir">Next →</div><div class="lbl">Line by line</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>String methods: search and parse — Python from Scratch — Cartesian School</title>
+<meta content="String methods replace, split, join, count, find, index, startswith, endswith — with visual before/after diagrams." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-08/08-16-metody-strok-poisk-i-razbor.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-08/08-16-metody-strok-poisk-i-razbor.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-08/08-16-metody-strok-poisk-i-razbor.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-08/08-16-metody-strok-poisk-i-razbor.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-08/08-16-metody-strok-poisk-i-razbor.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="String methods: search and parse — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="String methods replace, split, join, count, find, index, startswith, endswith — with visual before/after diagrams." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-08/08-16-metody-strok-poisk-i-razbor.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="String methods: search and parse — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="String methods replace, split, join, count, find, index, startswith, endswith — with visual before/after diagrams." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"String methods: search and parse — Python from Scratch — Cartesian School","description":"String methods replace, split, join, count, find, index, startswith, endswith — with visual before/after diagrams.","url":"https://www.cartesianschool.org/en/chapters/chapter-08/08-16-metody-strok-poisk-i-razbor.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-08/08-16-metody-strok-poisk-i-razbor.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-08/08-16-metody-strok-poisk-i-razbor.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 8 · Strings</div><ul class="toc-list"><li><a href="/en/chapters/chapter-08/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-08/08-01-chto-takoe-stroki.html">What are strings?</a></li><li><a href="/en/chapters/chapter-08/08-11-ekranirovanie.html">Escaping: \n, \t and others</a></li><li><a href="/en/chapters/chapter-08/08-12-mnogostrochnye-i-raw-stroki.html">Multiline and raw-strings</a></li><li><a href="/en/chapters/chapter-08/08-02-kavychki-konkatenaciya.html">Quotes, concatenation, repetition</a></li><li><a href="/en/chapters/chapter-08/08-13-dlina-stroki.html">String length: len()</a></li><li><a href="/en/chapters/chapter-08/08-03-dostup-k-simvolam.html">String indexes</a></li><li><a href="/en/chapters/chapter-08/08-14-srezy-stroki.html">String slices</a></li><li><a href="/en/chapters/chapter-08/08-15-neizmenyaemost.html">Lines cannot be changed</a></li><li><a href="/en/chapters/chapter-08/08-04-metody-strok.html">String methods: case and spaces</a></li><li><a class="active" href="/en/chapters/chapter-08/08-16-metody-strok-poisk-i-razbor.html">String methods: search and parse</a></li><li><a href="/en/chapters/chapter-08/08-17-metody-proverki.html">Verification methods: isalpha and others</a></li><li><a href="/en/chapters/chapter-08/08-05-istina-lozh.html">in, comparison and truth</a></li><li><a href="/en/chapters/chapter-08/08-18-cikl-po-stroke.html">Iterating over a string in a loop</a></li><li><a href="/en/chapters/chapter-08/08-06-formatirovanie-strok.html">String formatting</a></li><li><a href="/en/chapters/chapter-08/08-07-vvod-polzovatelya.html">User input</a></li><li><a href="/en/chapters/chapter-08/08-19-unikod-i-emodzi.html">Cyrillic, Unicode, and emojis</a></li><li><a href="/en/chapters/chapter-08/08-20-otladka-strok.html">Debugging problems with strings</a></li><li><a href="/en/chapters/chapter-08/08-08-mini-proekt-turtle-tekst.html">Mini-project: text Turtle</a></li><li><a href="/en/chapters/chapter-08/08-21-mini-proekt-privetstvie-i-imya.html">Mini-project: greeting and full name</a></li><li><a href="/en/chapters/chapter-08/08-09-mini-proekty-krik-perevorot.html">Mini-projects: scream and flip</a></li><li><a href="/en/chapters/chapter-08/08-22-mini-proekt-parol-i-email.html">Mini-project: password and e-mail</a></li><li><a href="/en/chapters/chapter-08/08-23-mini-proekt-schetchik-slov.html">Mini-project: word counter</a></li><li><a href="/en/chapters/chapter-08/08-10-mini-proekt-matematika-itogi.html">Mini-project: dynamic mathematics and results</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/08-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-01: Practice</a></li><li><a href="/en/practice/08-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-11: Practice</a></li><li><a href="/en/practice/08-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-12: Practice</a></li><li><a href="/en/practice/08-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-13: Practice</a></li><li><a href="/en/practice/08-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-14: Practice</a></li><li><a href="/en/practice/08-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-04: Practice</a></li><li><a href="/en/practice/08-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-16: Practice</a></li><li><a href="/en/practice/08-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-17: Practice</a></li><li><a href="/en/practice/08-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-03: Practice</a></li><li><a href="/en/practice/08-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-18: Practice</a></li><li><a href="/en/practice/08-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-06: Practice</a></li><li><a href="/en/practice/08-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-07: Practice</a></li><li><a href="/en/practice/08-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-20: Practice</a></li><li><a href="/en/practice/08-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-21: Practice</a></li><li><a href="/en/practice/08-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-09: Practice</a></li><li><a href="/en/practice/08-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-22: Practice</a></li><li><a href="/en/practice/08-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-23: Practice</a></li><li><a href="/en/practice/08-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 08-10: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-08/08-16-metody-strok-poisk-i-razbor.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-08/08-16-metody-strok-poisk-i-razbor.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-08/index.html">Chapter 8</a> / Methods: search and parse</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 8 · Playing with letters and words</div>
+<h1>String methods: search and parse</h1>
+<p class="lede">Replacing substrings, splitting a string into parts and gluing it back together — and also searching for substrings within the text.</p>
+<h2>replace() — substring replacement</h2>
+<div class="code-block">
+<div class="code-label"><span>replace.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>text = <span class="tok-str">"I love Java"</span>
+<span class="tok-fn">print</span>(text.replace(<span class="tok-str">"Java"</span>, <span class="tok-str">"Python"</span>))   <span class="tok-com"># I love Python</span></code></pre>
+</div>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><svg aria-label='text.replace("Java", "Python") — replaces ALL occurrences of the substring' data-diagram="process-flow" role="img" style="width:100%;height:auto;max-width:664px;" viewbox="0 0 664 120" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-19-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="92.0" y="32">Original string</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="92.0" y="60">"I love Java"</tspan></text><line marker-end="url(#en-svg-19-arrow)" stroke="#5B24F9" stroke-width="2" x1="190" x2="234" y1="50.0" y2="50.0"></line><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="240" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="332.0" y="32">.replace(...)</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="332.0" y="60">"Java" → "Python"</tspan></text><line marker-end="url(#en-svg-19-arrow)" stroke="#5B24F9" stroke-width="2" x1="430" x2="474" y1="50.0" y2="50.0"></line><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="480" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="572.0" y="32">Result</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="572.0" y="60">"I love Python"</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">text.replace("Java", "Python") — replaces ALL occurrences of the substring</figcaption></figure>
+<h2>split() — split a string into parts</h2>
+<p><code class="inline">split()</code> without arguments splits the string by spaces (and
+    groups of spaces) into list separate words:</p>
+<div class="code-block">
+<div class="code-label"><span>split.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>sentence = <span class="tok-str">"Cat and Dog"</span>
+words = sentence.split()
+<span class="tok-fn">print</span>(words)          <span class="tok-com"># ['cat', 'and', 'dog']</span>
+<span class="tok-fn">print</span>(<span class="tok-fn">len</span>(words))     <span class="tok-com"># 3 words</span></code></pre>
+</div>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><svg aria-label="split() turns a string into a list of words (you'll meet lists properly in Chapter 10)" data-diagram="process-flow" role="img" style="width:100%;height:auto;max-width:664px;" viewbox="0 0 664 120" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-20-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="92.0" y="32">Original string</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="92.0" y="60">'cat and dog'</tspan></text><line marker-end="url(#en-svg-20-arrow)" stroke="#5B24F9" stroke-width="2" x1="190" x2="234" y1="50.0" y2="50.0"></line><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="240" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="332.0" y="32">.split()</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="332.0" y="60">split by spaces</tspan></text><line marker-end="url(#en-svg-20-arrow)" stroke="#5B24F9" stroke-width="2" x1="430" x2="474" y1="50.0" y2="50.0"></line><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="480" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="572.0" y="32">Word list</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="572.0" y="60">['cat', 'and', 'dog']</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">split() turns a string into a list of words (you'll meet lists properly in Chapter 10)</figcaption></figure>
+<p>You can specify your own separator — for example, a comma:</p>
+<div class="code-block">
+<div class="code-label"><span>split_razdelitel.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>csv_row = <span class="tok-str">"Ada,28,programmer"</span>
+fields = csv_row.split(<span class="tok-str">","</span>)
+<span class="tok-fn">print</span>(fields)          <span class="tok-com"># ['Ada', '28', 'programmer']</span></code></pre>
+</div>
+<h2>join() — reverse operation: glue list into a string</h2>
+<div class="code-block">
+<div class="code-label"><span>join.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>words = [<span class="tok-str">"cat"</span>, <span class="tok-str">"and"</span>, <span class="tok-str">"dog"</span>]
+result = <span class="tok-str">"-"</span>.join(words)
+<span class="tok-fn">print</span>(result)          <span class="tok-com"># cat-and-dog</span></code></pre>
+</div>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><svg aria-label="join() — the action opposite to split(): glues list back into a string" data-diagram="process-flow" role="img" style="width:100%;height:auto;max-width:664px;" viewbox="0 0 664 120" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-21-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="92.0" y="32">Word list</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="92.0" y="60">['cat', 'and', 'dog']</tspan></text><line marker-end="url(#en-svg-21-arrow)" stroke="#5B24F9" stroke-width="2" x1="190" x2="234" y1="50.0" y2="50.0"></line><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="240" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="332.0" y="32">"-".join(...)</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="332.0" y="60">glue with a hyphen</tspan></text><line marker-end="url(#en-svg-21-arrow)" stroke="#5B24F9" stroke-width="2" x1="430" x2="474" y1="50.0" y2="50.0"></line><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="480" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="572.0" y="32">String</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="572.0" y="60">"cat-and-dog"</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">join() — the action opposite to split(): glues list back into a string</figcaption></figure>
+<h2>count() — how many times it occurs</h2>
+<div class="code-block">
+<div class="code-label"><span>count.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>text = <span class="tok-str">"mississippi"</span>
+<span class="tok-fn">print</span>(text.count(<span class="tok-str">"s"</span>))     <span class="tok-com"># 4</span>
+<span class="tok-fn">print</span>(text.count(<span class="tok-str">"si"</span>))    <span class="tok-com"># 2</span></code></pre>
+</div>
+<h2>find() and index() — where it occurs</h2>
+<p>Both methods search for a substring and return the index of its first character. The difference is in behavior
+    when the substring is not found:</p>
+<div class="code-block">
+<div class="code-label"><span>find_i_index.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>text = <span class="tok-str">"Python"</span>
+<span class="tok-fn">print</span>(text.find(<span class="tok-str">"th"</span>))     <span class="tok-com"># 2 — found, starts at index 2</span>
+<span class="tok-fn">print</span>(text.find(<span class="tok-str">"zz"</span>))     <span class="tok-com"># -1 — not found, find() returns -1</span>
+
+<span class="tok-fn">print</span>(text.index(<span class="tok-str">"th"</span>))    <span class="tok-com"># 2 — the same as find(), if found</span>
+<span class="tok-com"># text.index("zz")  # ValueError: substring not found — index() "crashes" with an error!</span></code></pre>
+</div>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">When to choose what</div>
+<div class="callout-body">If the substring may not appear in the text — use <code class="inline">find()</code> and check the result on <code class="inline">-1</code>. If you are sure that string must be there (and want to know immediately if it is not), — <code class="inline">index()</code> will report an error explicitly, rather than quietly returning -1.</div>
+</div>
+</div>
+<h2>startswith() and endswith()</h2>
+<div class="code-block">
+<div class="code-label"><span>startswith_endswith.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>filename = <span class="tok-str">"report_2026.pdf"</span>
+<span class="tok-fn">print</span>(filename.startswith(<span class="tok-str">"report"</span>))   <span class="tok-com"># True</span>
+<span class="tok-fn">print</span>(filename.endswith(<span class="tok-str">".pdf"</span>))       <span class="tok-com"># True</span>
+<span class="tok-fn">print</span>(filename.endswith(<span class="tok-str">".docx"</span>))      <span class="tok-com"># False</span></code></pre>
+</div>
+<div class="exercise">
+<div class="exercise-stars">★★ Independent task</div>
+<div class="exercise-title">Parsing the file name</div>
+<p>For the string "report_final_v2.pdf" check endswith(".pdf"), find the position of the character "_" using the find() method, and via split("_") get list parts of the name.</p>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: searching and parsing strings</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="08-16"></div>
+</div>
+<a class="nc-btn" href="/en/practice/08-16/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["08-16"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="08-16"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-08/08-04-metody-strok.html"><div class="dir">← Back</div><div class="lbl">Methods: case and spaces</div></a><a class="next" href="/en/chapters/chapter-08/08-17-metody-proverki.html"><div class="dir">Next →</div><div class="lbl">Verification methods</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

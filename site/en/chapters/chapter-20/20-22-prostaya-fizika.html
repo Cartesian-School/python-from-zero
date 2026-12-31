@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Basics of Game Physics: speed, gravity, and bounce — Python from Scratch — Cartesian School</title>
+<meta content="Units of measurement in game physics, gravity as the accumulation of speed, bounce with energy loss and dt-based friction." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-20/20-22-prostaya-fizika.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-20/20-22-prostaya-fizika.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-20/20-22-prostaya-fizika.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-20/20-22-prostaya-fizika.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-20/20-22-prostaya-fizika.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Basics of Game Physics: speed, gravity, and bounce — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Units of measurement in game physics, gravity as the accumulation of speed, bounce with energy loss and dt-based friction." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-20/20-22-prostaya-fizika.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Basics of Game Physics: speed, gravity, and bounce — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Units of measurement in game physics, gravity as the accumulation of speed, bounce with energy loss and dt-based friction." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Basics of Game Physics: speed, gravity, and bounce — Python from Scratch — Cartesian School","description":"Units of measurement in game physics, gravity as the accumulation of speed, bounce with energy loss and dt-based friction.","url":"https://www.cartesianschool.org/en/chapters/chapter-20/20-22-prostaya-fizika.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-20/20-22-prostaya-fizika.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-20/20-22-prostaya-fizika.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 20 · Pygame</div><ul class="toc-list"><li><a href="/en/chapters/chapter-20/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-20/20-01-chto-takoe-pygame.html">Pygame and pygame-ce</a></li><li><a href="/en/chapters/chapter-20/20-02-igrovoj-ekran.html">Window and game loop</a></li><li><a href="/en/chapters/chapter-20/20-03-personazhi.html">First game objects</a></li><li><a href="/en/chapters/chapter-20/20-04-peremeshenie-klavishi.html">Keyboard control</a></li><li><a href="/en/chapters/chapter-20/20-05-mini-proekt-myach-itogi.html">Mini-project: bouncing ball</a></li><li><a href="/en/chapters/chapter-20/20-06-mir-gejmdeva.html">How game development works</a></li><li><a href="/en/chapters/chapter-20/20-07-zhanry-igr.html">Genres and game mechanics</a></li><li><a href="/en/chapters/chapter-20/20-08-dvizhok-ili-biblioteka.html">Library, framework, engine</a></li><li><a href="/en/chapters/chapter-20/20-09-platformy-desktop-konsoli.html">Computers and consoles</a></li><li><a href="/en/chapters/chapter-20/20-10-platformy-veb-oblako.html">Web, XR, cloud</a></li><li><a href="/en/chapters/chapter-20/20-11-mobilnyj-vvod.html">Touch input</a></li><li><a href="/en/chapters/chapter-20/20-12-mobilnyj-ekran.html">Mobile game screen</a></li><li><a href="/en/chapters/chapter-20/20-13-mobilnyj-realnost.html">Limitations of mobile games</a></li><li><a href="/en/chapters/chapter-20/20-14-igrovoj-cikl.html">Game loop</a></li><li><a href="/en/chapters/chapter-20/20-15-fps-i-vremya-kadra.html">FPS and frame time</a></li><li><a href="/en/chapters/chapter-20/20-16-delta-time.html">Delta time</a></li><li><a href="/en/chapters/chapter-20/20-17-surface.html">Surface</a></li><li><a href="/en/chapters/chapter-20/20-18-rect-i-koordinaty.html">Rect and coordinates</a></li><li><a href="/en/chapters/chapter-20/20-19-sprajty-i-assety.html">Sprites and resources</a></li><li><a href="/en/chapters/chapter-20/20-20-vvod-sobytiya-sostoyanie.html">Events and key holding</a></li><li><a href="/en/chapters/chapter-20/20-21-stolknoveniya.html">Collisions and hitboxes</a></li><li><a class="active" href="/en/chapters/chapter-20/20-22-prostaya-fizika.html">Fundamentals of game physics</a></li><li><a href="/en/chapters/chapter-20/20-23-animatsiya.html">Sprite animation</a></li><li><a href="/en/chapters/chapter-20/20-24-zvuk.html">Sound and music</a></li><li><a href="/en/chapters/chapter-20/20-25-sostoyaniya-igry.html">Game states</a></li><li><a href="/en/chapters/chapter-20/20-26-arhitektura-class-game.html">Game structure: the Game class</a></li><li><a href="/en/chapters/chapter-20/20-27-proizvoditelnost.html">FPS and staff budget</a></li><li><a href="/en/chapters/chapter-20/20-28-otladka-igr.html">Game debugging</a></li><li><a href="/en/chapters/chapter-20/20-29-upakovka-desktop.html">Desktop version of the game</a></li><li><a href="/en/chapters/chapter-20/20-30-publikatsiya-veb.html">Game in the browser</a></li><li><a href="/en/chapters/chapter-20/20-31-mobilnye-konsolnye-sborki.html">Android, iOS, consoles</a></li><li><a href="/en/chapters/chapter-20/20-32-karyera-v-gejmdeve.html">Professions and portfolio</a></li><li><a href="/en/chapters/chapter-20/20-33-finalnyj-proekt-myach-pro.html">Final project</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/20-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-02: Practice</a></li><li><a href="/en/practice/20-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-03: Practice</a></li><li><a href="/en/practice/20-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-04: Practice</a></li><li><a href="/en/practice/20-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-05: Practice</a></li><li><a href="/en/practice/20-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-14: Practice</a></li><li><a href="/en/practice/20-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-15: Practice</a></li><li><a href="/en/practice/20-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-16: Practice</a></li><li><a href="/en/practice/20-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-17: Practice</a></li><li><a href="/en/practice/20-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-18: Practice</a></li><li><a href="/en/practice/20-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-19: Practice</a></li><li><a href="/en/practice/20-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-20: Practice</a></li><li><a href="/en/practice/20-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-21: Practice</a></li><li><a href="/en/practice/20-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-22: Practice</a></li><li><a href="/en/practice/20-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-23: Practice</a></li><li><a href="/en/practice/20-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-24: Practice</a></li><li><a href="/en/practice/20-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-25: Practice</a></li><li><a href="/en/practice/20-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-26: Practice</a></li><li><a href="/en/practice/20-27/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-27: Practice</a></li><li><a href="/en/practice/20-28/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-28: Practice</a></li><li><a href="/en/practice/20-33/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-33: Practice</a></li></ul><div class="sidebar-title">Source code</div><ul class="toc-list"><li><a href="../../../projects/pygame/bouncing-ball/bouncing_ball_basic.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> bouncing_ball_basic.py — first prototype (20.5)</a></li><li><a href="../../../projects/pygame/bouncing-ball/bouncing_ball.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> bouncing_ball.py — final version Pro (20.33)</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-20/20-22-prostaya-fizika.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-20/20-22-prostaya-fizika.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-20/index.html">Chapter 20</a> / Basics of game physics</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 20 · Game Development with Pygame</div>
+<h1>Basics of game physics: speed, gravity, and bounce</h1>
+<p class="lede">Gravity is accumulated speed, not an instantaneous coordinate jump; bounce and friction are added with the same logic through delta time.</p>
+<p>The ball from section 20.5 changes direction to the opposite when hitting the wall — this is already
+    simple physics. Let's add two more ideas that are most often needed in arcade games:
+    gravity and friction.</p>
+<h2>Units of measurement</h2>
+<p>In the formulas of this section, there are three different quantities, and they are easy to confuse. The position (<code class="inline">x</code>, <code class="inline">y</code>) is measured in pixels.
+    Speed — in pixels per second (px/s): precisely in these units, as you already know from section
+    20.16, are set <code class="inline">x_speed</code>/<code class="inline">y_speed</code>
+    when moving through delta time. Acceleration — in pixels per second per second, that is
+    (px/s)/s, which is usually written as px/s²: this is how much the speed itself changes each
+    second. Gravity below is exactly an example of acceleration.</p>
+<h2>Gravity as accumulation of speed</h2>
+<p>Gravity is not "add a large number to Y once", but a constant, small acceleration that slightly increases vertical speed each frame. The position itself changes already due to this speed — using delta time from section 20.16:</p>
+<div class="code-block">
+<div class="code-label"><span>gravitaciya.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>GRAVITY = <span class="tok-num">900</span>     <span class="tok-com"># pixels per second per second (acceleration)</span>
+
+y_speed += GRAVITY * dt   <span class="tok-com"># the speed grows with every frame</span>
+y += y_speed * dt             <span class="tok-com"># position changes due to accumulated speed</span></code></pre>
+</div>
+<p>That is why in real life (and in games with realistic gravity) falling starts slowly and accelerates — this is a direct consequence of the constant accumulation of velocity, not a "fall speed" set as a single number.</p>
+<figure style="margin:24px 0">
+<img alt="Three real windows side by side: an orange ball falls faster and faster from top to bottom" src="/assets/img/chapter-20/output/gravity-fall-strip.png" style="width:100%;height:auto;border-radius:var(--radius-lg,20px);border:1px solid var(--color-border-default,#ddd);display:block" width="680"/>
+<figcaption style="text-align:center;font-size:13px;color:var(--color-text-muted,#6B6B7D);margin-top:8px">Real window: three moments of the same fall — the distance between positions increases because the speed accumulates.</figcaption>
+</figure>
+<h2>Bounce with energy loss</h2>
+<p>A real ball does not bounce forever from the same height — some energy is lost on impact. In code, this is one additional string after the speed reversal:</p>
+<div class="code-block">
+<div class="code-label"><span>otskok_s_zatuhaniem.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>BOUNCE_COEFFICIENT = <span class="tok-num">0.8</span>   <span class="tok-com"># ball retains 80% speed after bounce</span>
+
+<span class="tok-kw">if</span> y + radius &gt; HEIGHT:
+    y = HEIGHT - radius
+    y_speed = -y_speed * BOUNCE_COEFFICIENT</code></pre>
+</div>
+<p>Without decay multiplier <code class="inline">BOUNCE_COEFFICIENT</code> the ball would bounce back to the same height forever — with it, the bounce height naturally decreases with each impact until the ball almost stops. Such a velocity damping factor from impact to impact is a well-established technique in games, called <strong>restitution</strong> (recovery rate, literally 'bounce rate'): value <code class="inline">1.0</code>
+    corresponds to an ideal bounce without losses at the original speed, and any value between 0 and 1 — to a damped bounce with gradual energy loss.</p>
+<h2>Friction</h2>
+<p>Friction works similarly for horizontal movement — speed gradually decreases in magnitude (but does not change sign) until it reaches zero. It is important that friction, like gravity, is specified as acceleration in px/s² and applied through delta time — otherwise, if you multiply speed by a constant coefficient each frame, braking will depend on FPS just like unadjusted movement from section 20.16: at 120 FPS such multiplication will work twice as often as at 60 FPS, and the object will stop noticeably faster:</p>
+<div class="code-block">
+<div class="code-label"><span>trenie.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>FRICTION = <span class="tok-num">300</span>   <span class="tok-com"># pixels per second per second — braking deceleration</span>
+
+<span class="tok-kw">if</span> x_speed &gt; <span class="tok-num">0</span>:
+    x_speed = <span class="tok-fn">max</span>(<span class="tok-num">0.0</span>, x_speed - FRICTION * dt)
+<span class="tok-kw">elif</span> x_speed &lt; <span class="tok-num">0</span>:
+    x_speed = <span class="tok-fn">min</span>(<span class="tok-num">0.0</span>, x_speed + FRICTION * dt)</code></pre>
+</div>
+<p><code class="inline">max()</code>/<code class="inline">min()</code> here they do not allow
+    the deceleration to "pass" through zero and accelerate the object in the opposite direction — speed
+    stops exactly at zero, rather than continuing to decrease further.</p>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">This is not a full physics simulator</div>
+<div class="callout-body">Real physics engines (Box2D and similar) solve a much more general problem — rotation, mass, friction between arbitrary shapes, collisions of many bodies at once. The formulas in this section are a simplified but fully working model specifically for arcade games like the ones you write in this chapter, and understanding them is a good basis for moving to a real physics engine later if needed.</div>
+</div>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: gravity and bounce with damping</div>
+<div class="nc-sub">Checked directly in the browser — installing Pygame is not required</div>
+<div class="practice-inline-status" data-lesson-id="20-22"></div>
+</div>
+<a class="nc-btn" href="/en/practice/20-22/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["20-22"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="20-22"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-20/20-21-stolknoveniya.html"><div class="dir">← Back</div><div class="lbl">Collisions and hitboxes</div></a><a class="next" href="/en/chapters/chapter-20/20-23-animatsiya.html"><div class="dir">Next →</div><div class="lbl">Sprite animation</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

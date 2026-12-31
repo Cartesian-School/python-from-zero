@@ -19,7 +19,7 @@ Practice pages (thin application shells wrapping notebook content that's
 already represented on their parent theory page) are marked noindex,follow —
 sound SEO judgment: the shell has near-duplicate content, but internal link
 equity to the theory page should still be followed. This holds for every
-locale a practice page is published in, RU and PL alike.
+locale a practice page is published in, every locale alike.
 """
 
 from __future__ import annotations
@@ -36,7 +36,7 @@ from localization import LOCALES, Routes, alternate_links
 from site_structure import SITE_ORIGIN, PageRecord, iter_pages
 
 AUTHOR_PAGE_URL_PATH = "/front-matter/ob-avtore.html"
-AUTHOR_PAGE_URL_PATHS = {AUTHOR_PAGE_URL_PATH, "/pl/front-matter/o-autorze.html"}
+AUTHOR_PAGE_URL_PATHS = {AUTHOR_PAGE_URL_PATH, "/pl/front-matter/o-autorze.html", "/en/front-matter/about-author.html"}
 
 MARKER_START = "<!-- cartesian:seo-meta:start -->"
 MARKER_END = "<!-- cartesian:seo-meta:end -->"

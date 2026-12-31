@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Inject exact route-manifest RU/PL switchers into every localized pair."""
+"""Inject exact route-manifest RU/PL/EN switchers into every localized page."""
 
 from __future__ import annotations
 
@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 
-from localization import ROOT, Routes
+from localization import LOCALES, ROOT, Routes
 
 CSS = '<link rel="stylesheet" href="/assets/css/localization.css" />'
 SWITCHER_RE = re.compile(
@@ -84,9 +84,11 @@ def main() -> None:
     changed = 0
     for page_id, page in routes.pages.items():
         variants = routes.available(page_id)
-        if not {"ru", "pl"} <= variants.keys():
+        if "ru" not in variants or len(variants) < 2:
             continue
-        for locale in ("ru", "pl"):
+        for locale in LOCALES:
+            if locale not in variants:
+                continue
             _inject(ROOT / "site" / variants[locale].lstrip("/"), routes.switcher(page_id, locale))
             changed += 1
     print(f"Language switchers injected into {changed} localized documents")

@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Flask and SQLite: save data in the database — Python from Scratch — Cartesian School</title>
+<meta content="The task schema, connecting via g and teardown_appcontext, and parameterized queries inside Flask routes." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-22/22-29-flask-sqlite.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-22/22-29-flask-sqlite.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-22/22-29-flask-sqlite.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-22/22-29-flask-sqlite.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-22/22-29-flask-sqlite.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Flask and SQLite: save data in the database — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="The task schema, connecting via g and teardown_appcontext, and parameterized queries inside Flask routes." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-22/22-29-flask-sqlite.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Flask and SQLite: save data in the database — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="The task schema, connecting via g and teardown_appcontext, and parameterized queries inside Flask routes." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Flask and SQLite: save data in the database — Python from Scratch — Cartesian School","description":"The task schema, connecting via g and teardown_appcontext, and parameterized queries inside Flask routes.","url":"https://www.cartesianschool.org/en/chapters/chapter-22/22-29-flask-sqlite.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-22/22-29-flask-sqlite.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-22/22-29-flask-sqlite.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 22 · Web development</div><ul class="toc-list"><li><a href="/en/chapters/chapter-22/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-22/22-01-python-i-veb.html">Basics of web development: client, server and Python</a></li><li><a href="/en/chapters/chapter-22/22-02-html.html">HTML: structure of a web page</a></li><li><a href="/en/chapters/chapter-22/22-03-css.html">CSS: styling and layout of web page elements</a></li><li><a href="/en/chapters/chapter-22/22-04-javascript.html">JavaScript: programming in the browser</a></li><li><a href="/en/chapters/chapter-22/22-05-flask.html">First Flask web application</a></li><li><a href="/en/chapters/chapter-22/22-06-itogi.html">Results of the first web project</a></li><li><a href="/en/chapters/chapter-22/22-07-put-zaprosa.html">How a browser gets a web page</a></li><li><a href="/en/chapters/chapter-22/22-08-url-anatomiya.html">URL: domain, path, parameters, and fragment</a></li><li><a href="/en/chapters/chapter-22/22-09-http.html">HTTP: requests, responses, methods, and status codes</a></li><li><a href="/en/chapters/chapter-22/22-10-https.html">HTTPS: protecting the connection to a site</a></li><li><a href="/en/chapters/chapter-22/22-11-flask-marshrutizaciya.html">Routing in Flask: URL and handler functions</a></li><li><a href="/en/chapters/chapter-22/22-12-jinja-shablony.html">Jinja: templates HTML with data</a></li><li><a href="/en/chapters/chapter-22/22-13-formy.html">HTML-forms and sending data to the server</a></li><li><a href="/en/chapters/chapter-22/22-14-staticheskie-fajly.html">Static files: CSS, images, and JavaScript</a></li><li><a href="/en/chapters/chapter-22/22-15-json.html">JSON: data exchange format</a></li><li><a href="/en/chapters/chapter-22/22-16-api.html">HTTP API: data exchange between programs</a></li><li><a href="/en/chapters/chapter-22/22-17-veb-frejmvorki.html">Python web frameworks: Flask, Django, FastAPI and others</a></li><li><a href="/en/chapters/chapter-22/22-18-flask-django-fastapi.html">Comparison of Flask, Django and FastAPI</a></li><li><a href="/en/chapters/chapter-22/22-19-wsgi-asgi.html">WSGI and ASGI: the connection of the web application with the server</a></li><li><a href="/en/chapters/chapter-22/22-20-zachem-baza-dannyh.html">Why a web application needs a database</a></li><li><a href="/en/chapters/chapter-22/22-21-relyacionnaya-baza.html">Relational databases: tables, keys, and relationships</a></li><li><a href="/en/chapters/chapter-22/22-22-sql.html">SQL: we create, read, and modify data</a></li><li><a href="/en/chapters/chapter-22/22-23-sqlite.html">SQLite: embedded relational DBMS</a></li><li><a href="/en/chapters/chapter-22/22-24-postgresql-mysql-sqlite.html">PostgreSQL, MySQL/MariaDB, and SQLite: main differences</a></li><li><a href="/en/chapters/chapter-22/22-25-nosql.html">NoSQL: main types of non-relational databases</a></li><li><a href="/en/chapters/chapter-22/22-26-orm.html">ORM: working with the database through Python objects</a></li><li><a href="/en/chapters/chapter-22/22-27-migracii-shemy.html">Database schema migrations</a></li><li><a href="/en/chapters/chapter-22/22-28-perenos-dannyh.html">Data transfer between databases</a></li><li><a class="active" href="/en/chapters/chapter-22/22-29-flask-sqlite.html">Flask and SQLite: save data in the database</a></li><li><a href="/en/chapters/chapter-22/22-30-cookies-session.html">Cookies and sessions: state between HTTP requests</a></li><li><a href="/en/chapters/chapter-22/22-31-validaciya-oshibki.html">Input data checking and error handling</a></li><li><a href="/en/chapters/chapter-22/22-32-bezopasnost.html">Basics of web application security</a></li><li><a href="/en/chapters/chapter-22/22-33-testiruem-flask.html">Automated testing of Flask applications</a></li><li><a href="/en/chapters/chapter-22/22-34-razvyortyvanie.html">Deploying a Flask application</a></li><li><a href="/en/chapters/chapter-22/22-35-itogovyj-proekt.html">Final project: list tasks on Flask and SQLite</a></li><li><a href="/en/chapters/chapter-22/22-36-chto-dalshe.html">Further study of web development on Python</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/22-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-02: Practice</a></li><li><a href="/en/practice/22-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-05: Practice</a></li><li><a href="/en/practice/22-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-08: Practice</a></li><li><a href="/en/practice/22-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-09: Practice</a></li><li><a href="/en/practice/22-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-11: Practice</a></li><li><a href="/en/practice/22-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-12: Practice</a></li><li><a href="/en/practice/22-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-13: Practice</a></li><li><a href="/en/practice/22-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-15: Practice</a></li><li><a href="/en/practice/22-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-16: Practice</a></li><li><a href="/en/practice/22-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-18: Practice</a></li><li><a href="/en/practice/22-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-19: Practice</a></li><li><a href="/en/practice/22-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-22: Practice</a></li><li><a href="/en/practice/22-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-23: Practice</a></li><li><a href="/en/practice/22-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-26: Practice</a></li><li><a href="/en/practice/22-27/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-27: Practice</a></li><li><a href="/en/practice/22-28/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-28: Practice</a></li><li><a href="/en/practice/22-29/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-29: Practice</a></li><li><a href="/en/practice/22-30/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-30: Practice</a></li><li><a href="/en/practice/22-31/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-31: Practice</a></li><li><a href="/en/practice/22-32/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-32: Practice</a></li><li><a href="/en/practice/22-33/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-33: Practice</a></li><li><a href="/en/practice/22-35/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 22-35: Practice</a></li></ul><div class="sidebar-title">Source code</div><ul class="toc-list"><li><a href="../../../projects/flask/todo-app/app.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> projects/flask/todo-app/</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-22/22-29-flask-sqlite.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-22/22-29-flask-sqlite.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-22/index.html">Chapter 22</a> / Flask and SQLite</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 22 · Web development with Python</div>
+<h1>Flask and SQLite: save data in the database</h1>
+<p class="lede">The Python list from section 22.5 becomes a SQLite table that survives a restart.</p>
+<p>Now list Python from section 22.5 is replaced by the SQLite. database. The scheme is simple — one table:</p>
+<div class="code-block">
+<div class="code-label"><span>schema.sql</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>CREATE TABLE IF NOT EXISTS tasks (
+    id INTEGER PRIMARY KEY,
+    title TEXT NOT NULL,
+    done INTEGER NOT NULL DEFAULT 0 CHECK (done IN (0, 1))
+);</code></pre>
+</div>
+<p><code class="inline">CHECK (done IN (0, 1))</code> — additional restriction: SQLite will not allow writing to the column <code class="inline">done</code> nothing other than 0 or 1, even if there is an error somewhere in the application code.</p>
+<h2>One connection per request</h2>
+<p>Opening a connection to the database for every small call is wasteful, and keeping a single shared connection for the whole application without caution is risky under parallel queries. Flask offers a convenient place for data that should live exactly one request — an object <code class="inline">g</code>:</p>
+<div class="code-block">
+<div class="code-label"><span>app.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">import</span> sqlite3
+<span class="tok-kw">from</span> flask <span class="tok-kw">import</span> Flask, g
+
+app = Flask(__name__)
+app.config[<span class="tok-str">"DATABASE"</span>] = <span class="tok-str">"tasks.db"</span>
+
+
+<span class="tok-kw">def</span> get_db():
+    <span class="tok-kw">if</span> <span class="tok-str">"db"</span> <span class="tok-kw">not</span> <span class="tok-kw">in</span> g:
+        g.db = sqlite3.connect(app.config[<span class="tok-str">"DATABASE"</span>])
+        g.db.row_factory = sqlite3.Row
+    <span class="tok-kw">return</span> g.db
+
+
+@app.teardown_appcontext
+<span class="tok-kw">def</span> close_db(exception=<span class="tok-kw">None</span>):
+    db = g.pop(<span class="tok-str">"db"</span>, <span class="tok-kw">None</span>)
+    <span class="tok-kw">if</span> db <span class="tok-kw">is</span> <span class="tok-kw">not</span> <span class="tok-kw">None</span>:
+        db.close()</code></pre>
+</div>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">g is tied to the application context, not literally to the request</div>
+<div class="callout-body"><code class="inline">g</code> stores data within <em>application context</em> Flask. During normal HTTP-request processing, this context lives exactly from the start of processing the request to its end and is created anew for each next request — therefore in practice <code class="inline">g</code> behaves like a one-request storage, not like a shared variable from which data can accidentally "leak" to another request. <code class="inline">teardown_appcontext</code> called when the application context closes, even if the handler finished with an error, — the connection always closes.</div>
+</div>
+</div>
+<h2>Routes over a database</h2>
+<div class="code-block">
+<div class="code-label"><span>app.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>@app.route(<span class="tok-str">"/"</span>)
+<span class="tok-kw">def</span> main():
+    db = get_db()
+    tasks = db.execute(<span class="tok-str">"SELECT id, title, done FROM tasks ORDER BY id"</span>).fetchall()
+    <span class="tok-kw">return</span> render_template(<span class="tok-str">"index.html"</span>, tasks=tasks)
+
+
+@app.route(<span class="tok-str">"/add"</span>, methods=[<span class="tok-str">"POST"</span>])
+<span class="tok-kw">def</span> add():
+    title = clean_title(request.form.get(<span class="tok-str">"task"</span>, <span class="tok-str">""</span>))
+    <span class="tok-kw">if</span> title <span class="tok-kw">is</span> <span class="tok-kw">None</span>:
+        flash(<span class="tok-str">"Task name cannot be empty and cannot exceed 200 characters."</span>)
+        <span class="tok-kw">return</span> redirect(url_for(<span class="tok-str">"main"</span>), code=<span class="tok-num">303</span>)
+    db = get_db()
+    db.execute(<span class="tok-str">"INSERT INTO tasks (title) VALUES (?)"</span>, (title,))
+    db.commit()
+    <span class="tok-kw">return</span> redirect(url_for(<span class="tok-str">"main"</span>), code=<span class="tok-num">303</span>)</code></pre>
+</div>
+<p>Please note: <code class="inline">?</code> in the SQL-request and value as a separate
+    argument — the same parameterized query from section 22.22, now inside the working
+    application. <code class="inline">flash(...)</code> stores the message that will appear
+    on the next page after the redirect — the next section, 22.30, shows exactly how this works. <code class="inline">clean_title(...)</code> — a simple validation function from
+    section 22.31: an empty or too long name is rejected even before accessing the database.</p>
+<div class="chapter-figure-sequence">
+<figure class="chapter-figure chapter-figure--wide">
+<img alt='Empty list tasks: title "My list tasks", caption "No tasks yet — add the first one below" and input field' loading="lazy" src="/assets/img/chapter-22/output/08-todo-empty.png"/>
+<figcaption>Task list immediately after init_db() — the table is created but empty.</figcaption>
+</figure>
+<figure class="chapter-figure chapter-figure--wide">
+<img alt='A task list with one line "Buy bread" and an empty round checkbox on the left' loading="lazy" src="/assets/img/chapter-22/output/09-todo-after-add.png"/>
+<figcaption>After submitting the form: INSERT passed, the redirect returned to / — the task is visible in the list.</figcaption>
+</figure>
+<figure class="chapter-figure chapter-figure--wide">
+<img alt='The same list: "Buy bread" crossed out, checkbox on the left with a check mark' loading="lazy" src="/assets/img/chapter-22/output/10-todo-completed.png"/>
+<figcaption>After clicking on the circle: UPDATE tasks SET done = 1 — string is marked as completed.</figcaption>
+</figure>
+</div>
+<p>The full working file — with all routes, error handling, and API — is located here:</p>
+<p><svg aria-hidden="true" class="cs-icon cs-icon--file"><use href="/assets/icons/cartesian/icons.svg#icon-file"></use></svg> <a href="../../../projects/flask/todo-app/app.py">projects/flask/todo-app/app.py</a></p>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">Check for yourself: restart — the tasks have not gone anywhere</div>
+<div class="callout-body">Launch <code class="inline">python app.py</code>, add a couple of tasks, stop the process (Ctrl+C) and start again. The list will remain the same — exactly what was missing in the version from section 22.5.</div>
+</div>
+</div>
+<figure class="chapter-figure chapter-figure--wide">
+<img alt='Task list in the browser after restarting the process: "Buy bread" is still marked completed, a new line, "Write tests for the API", has been added below' loading="lazy" src="/assets/img/chapter-22/output/12-todo-persisted-after-restart.png"/>
+<figcaption>Real check: the Flask process was completely stopped and restarted on the same database file. “Buy bread” remained checked, and a new task, added by the new process, was saved next to it — the SQLite file survived the restart, an ordinary list Python would not have survived.</figcaption>
+</figure>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: Flask floor SQLite</div>
+<div class="nc-sub">flask module is not installed in the browser environment Pyodide — run locally in VS Code, PyCharm, or Jupyter</div>
+<div class="practice-inline-status" data-lesson-id="22-29">Practice runs locally</div>
+</div>
+<a class="nc-btn" href="/en/practice/22-29/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["22-29"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="22-29"]');
+        if (entry && entry.status === "completed-local" && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Done locally\u003c/strong> — result was not checked automatically";
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-22/22-28-perenos-dannyh.html"><div class="dir">← Back</div><div class="lbl">Data transfer between databases</div></a><a class="next" href="/en/chapters/chapter-22/22-30-cookies-session.html"><div class="dir">Next →</div><div class="lbl">Cookies and sessions: state between HTTP requests</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Debugging calculations — Python from Scratch — Cartesian School</title>
+<meta content="Three types of errors in calculations Python — syntax, formula, and number representation — and the method of formula tracing." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-05/05-21-otladka-vychislenij.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-05/05-21-otladka-vychislenij.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-05/05-21-otladka-vychislenij.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-05/05-21-otladka-vychislenij.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-05/05-21-otladka-vychislenij.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Debugging calculations — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Three types of errors in calculations Python — syntax, formula, and number representation — and the method of formula tracing." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-05/05-21-otladka-vychislenij.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Debugging calculations — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Three types of errors in calculations Python — syntax, formula, and number representation — and the method of formula tracing." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Debugging calculations — Python from Scratch — Cartesian School","description":"Three types of errors in calculations Python — syntax, formula, and number representation — and the method of formula tracing.","url":"https://www.cartesianschool.org/en/chapters/chapter-05/05-21-otladka-vychislenij.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-05/05-21-otladka-vychislenij.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-05/05-21-otladka-vychislenij.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 5 · Numbers play</div><ul class="toc-list"><li><a href="/en/chapters/chapter-05/index.html">Let's get started</a></li><li><a href="/en/chapters/chapter-05/05-01-osnovnye-operacii.html">Expressions and basic operations</a></li><li><a href="/en/chapters/chapter-05/05-07-delenie-s-ostatkom.html">Division with remainder</a></li><li><a href="/en/chapters/chapter-05/05-08-otricatelnoe-delenie.html">Negative floor division</a></li><li><a href="/en/chapters/chapter-05/05-02-specialnye-operacii.html">Powers and Roots</a></li><li><a href="/en/chapters/chapter-05/05-09-unarnye-operatory.html">Unary operators</a></li><li><a href="/en/chapters/chapter-05/05-03-prisvaivanie-poryadok.html">Assignment and order of computations</a></li><li><a href="/en/chapters/chapter-05/05-10-associativnost.html">Associativity of operators</a></li><li><a href="/en/chapters/chapter-05/05-11-skobki-i-formuly.html">Brackets and formulas from variables</a></li><li><a href="/en/chapters/chapter-05/05-12-perevod-formul.html">Translation of formulas: mathematics → Python</a></li><li><a href="/en/chapters/chapter-05/05-04-matematicheskie-funkcii.html">The math module — a map of what it can do</a></li><li><a href="/en/chapters/chapter-05/05-13-korni-rasstoyaniya.html">Roots and distances</a></li><li><a href="/en/chapters/chapter-05/05-14-gcd-lcm-faktorial.html">gcd, lcm, factorial, comb, perm</a></li><li><a href="/en/chapters/chapter-05/05-15-geometriya-s-math.html">Geometry with math</a></li><li><a href="/en/chapters/chapter-05/05-16-trigonometriya.html">Trigonometry without fear</a></li><li><a href="/en/chapters/chapter-05/05-17-logarifmy.html">Logarithms and exponents</a></li><li><a href="/en/chapters/chapter-05/05-05-sluchaynye-chisla.html">The random module: pseudorandomness</a></li><li><a href="/en/chapters/chapter-05/05-18-randint-randrange-uniform.html">randint, randrange, uniform</a></li><li><a href="/en/chapters/chapter-05/05-19-choice-sample-shuffle.html">choice, choices, sample, shuffle</a></li><li><a href="/en/chapters/chapter-05/05-20-seed.html">seed and reproducibility</a></li><li><a class="active" href="/en/chapters/chapter-05/05-21-otladka-vychislenij.html">Debugging calculations</a></li><li><a href="/en/chapters/chapter-05/05-06-mini-proekt-itogi.html">Mini-projects and results</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/05-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-01: Practice</a></li><li><a href="/en/practice/05-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-07: Practice</a></li><li><a href="/en/practice/05-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-08: Practice</a></li><li><a href="/en/practice/05-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-02: Practice</a></li><li><a href="/en/practice/05-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-09: Practice</a></li><li><a href="/en/practice/05-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-10: Practice</a></li><li><a href="/en/practice/05-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-11: Practice</a></li><li><a href="/en/practice/05-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-12: Practice</a></li><li><a href="/en/practice/05-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-04: Practice</a></li><li><a href="/en/practice/05-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-13: Practice</a></li><li><a href="/en/practice/05-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-14: Practice</a></li><li><a href="/en/practice/05-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-15: Practice</a></li><li><a href="/en/practice/05-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-16: Practice</a></li><li><a href="/en/practice/05-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-17: Practice</a></li><li><a href="/en/practice/05-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-05: Practice</a></li><li><a href="/en/practice/05-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-18: Practice</a></li><li><a href="/en/practice/05-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-19: Practice</a></li><li><a href="/en/practice/05-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-20: Practice</a></li><li><a href="/en/practice/05-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-21: Practice</a></li><li><a href="/en/practice/05-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-06: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-05/05-21-otladka-vychislenij.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-05/05-21-otladka-vychislenij.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-05/index.html">Chapter 5</a> / Debugging calculations</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 5 · Let's play with numbers!</div>
+<h1>Debugging calculations</h1>
+<p class="lede">An incorrect number without a single error — the most insidious type of bug. We will examine three reasons and a reliable way to find them.</p>
+<p>A formula that produces an incorrect number is far more insidious than an error that crashes the program: Python won't indicate that something is wrong. Let's examine how to consciously look for such problems, not by the "change and see" method.</p>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto;display:flex;flex-direction:column;align-items:center"><svg aria-label="Three different types of problems — and three different ways to look for them" data-diagram="block-diagram" role="img" style="width:100%;height:auto;max-width:644px" viewbox="0 0 644 286" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-21-arrow" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#B9A0FC"></path></marker></defs><rect fill="#5B24F9" height="96" rx="4" width="240" x="202.0" y="10"></rect><text fill="#fff" font-family="Sora, sans-serif" font-size="16" font-weight="700" text-anchor="middle"><tspan x="322.0" y="43.0">The calculation does not give</tspan><tspan x="322.0" y="63.0">that result, which</tspan><tspan x="322.0" y="83.0">expected</tspan></text><line stroke="#5B24F9" stroke-width="2.5" x1="322.0" x2="322.0" y1="106" y2="133"></line><line stroke="#5B24F9" stroke-width="2.5" x1="98.0" x2="546.0" y1="133" y2="133"></line><path d="M98.0,133 V160" fill="none" marker-end="url(#en-svg-21-arrow)" stroke="#B9A0FC" stroke-width="2.5"></path><rect fill="#EDE9FE" height="116" rx="4" stroke="#5B24F9" stroke-width="2" width="196" x="0.0" y="160"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="14" font-weight="700" text-anchor="middle"><tspan x="98.0" y="186">Syntactic</tspan><tspan x="98.0" y="204">error</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="11" text-anchor="middle"><tspan x="98.0" y="236">the program generally does not</tspan><tspan x="98.0" y="250">is launched — Python</tspan><tspan x="98.0" y="264">points to the line up to…</tspan></text><path d="M322.0,133 V160" fill="none" marker-end="url(#en-svg-21-arrow)" stroke="#B9A0FC" stroke-width="2.5"></path><rect fill="#DBEAFE" height="116" rx="4" stroke="#5B24F9" stroke-width="2" width="196" x="224.0" y="160"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="14" font-weight="700" text-anchor="middle"><tspan x="322.0" y="186">Error in the formula</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="11" text-anchor="middle"><tspan x="322.0" y="218">the program works, but</tspan><tspan x="322.0" y="232">counts not what</tspan><tspan x="322.0" y="246">intended — priority,…</tspan></text><path d="M546.0,133 V160" fill="none" marker-end="url(#en-svg-21-arrow)" stroke="#B9A0FC" stroke-width="2.5"></path><rect fill="#DCFCE7" height="116" rx="4" stroke="#5B24F9" stroke-width="2" width="196" x="448.0" y="160"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="14" font-weight="700" text-anchor="middle"><tspan x="546.0" y="186">Feature</tspan><tspan x="546.0" y="204">representing numbers</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="11" text-anchor="middle"><tspan x="546.0" y="236">the program works and it seems</tspan><tspan x="546.0" y="250">would be right, but comparison or</tspan><tspan x="546.0" y="264">rounding behaves…</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">Three different types of problems — and three different ways to look for them</figcaption></figure>
+<h2>1. Syntax error</h2>
+<p>The simplest case — the program does not start at all, and Python points to a specific
+    line and character even before execution begins:</p>
+<div class="code-block">
+<div class="code-label"><span>sintaksicheskaya.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-com"># itog = (a + b * c</span>
+<span class="tok-com"># SyntaxError: '(' was never closed — missing closing parenthesis</span></code></pre>
+</div>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">Count brackets in pairs</div>
+<div class="callout-body">The most reliable way to find an unclosed parenthesis is to count the opening and closing parentheses in the suspicious string separately; they should be equal.</div>
+</div>
+</div>
+<h2>2. Error in the formula</h2>
+<p>The most dangerous category — the program runs without a single error, but the result is incorrect.
+    Usually there is one of three reasons behind this, which we have already discussed in this chapter:</p>
+<div style="overflow-x:auto;margin:20px 0">
+<table class="compare-table">
+<thead><tr><th>Reason</th><th>Example</th><th>Where you have seen this before</th></tr></thead>
+<tbody><tr><td>forgotten brackets</td><td><code class="inline">4 + 7 + 9 / 3</code> instead <code class="inline">(4 + 7 + 9) / 3</code></td><td>section "Brackets and formulas"</td></tr><tr><td>not the variable</td><td><code class="inline">print(width + width)</code> instead <code class="inline">print(circuit)</code></td><td>section "Brackets and formulas"</td></tr><tr><td>mixed priority</td><td><code class="inline">-2 ** 2</code> — not the same as <code class="inline">(-2) ** 2</code></td><td>section "Unary operators"</td></tr></tbody>
+</table>
+</div>
+<h2>Technique: tracing the formula through named steps</h2>
+<p>When one long formula gives a suspicious result, the most reliable way to find the problem is to break it into named intermediate steps and print each one:</p>
+<div class="code-block">
+<div class="code-label"><span>trassirovka.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-com"># it was — one string, unclear what went wrong:</span>
+itog = (cena - discount) * count + dostavka / count
+
+<span class="tok-com"># became — you can see each intermediate result:</span>
+price_with_discount = cena - discount
+<span class="tok-fn">print</span>(<span class="tok-str">"Discount price:"</span>, price_with_discount)
+
+sum_for_goods = price_with_discount * count
+<span class="tok-fn">print</span>(<span class="tok-str">"Total for the item:"</span>, sum_for_goods)
+
+dostavka_na_edinicu = dostavka / count
+<span class="tok-fn">print</span>(<span class="tok-str">"Delivery per unit:"</span>, dostavka_na_edinicu)
+
+itog = sum_for_goods + dostavka_na_edinicu
+<span class="tok-fn">print</span>(<span class="tok-str">"Result:"</span>, itog)</code></pre>
+</div>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><div style="font-family:'JetBrains Mono',monospace;font-size:15px;color:#0D0230;text-align:center;padding:8px 0">result = (100 − 10) × 3 + 15 / 3</div><div style="text-align:center;color:#B9A0FC;font-size:18px">↓</div><div style="font-family:'JetBrains Mono',monospace;font-size:15px;color:#0D0230;text-align:center;padding:8px 0">discounted price = 90</div><div style="text-align:center;color:#B9A0FC;font-size:18px">↓</div><div style="font-family:'JetBrains Mono',monospace;font-size:15px;color:#0D0230;text-align:center;padding:8px 0">total for the product = 270</div><div style="text-align:center;color:#B9A0FC;font-size:18px">↓</div><div style="font-family:'JetBrains Mono',monospace;font-size:15px;color:#0D0230;text-align:center;padding:8px 0">delivery per unit = 5.0</div><div style="text-align:center;color:#B9A0FC;font-size:18px">↓</div><div style="font-family:'JetBrains Mono',monospace;font-size:15px;color:#0D0230;text-align:center;padding:8px 0">result = 275.0</div><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">Tracing turns one mysterious string into a sequence of understandable, verifiable steps</figcaption></figure>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">This is temporary code, not permanent</div>
+<div class="callout-body">Breaking into named steps is a technique specifically for <strong>debugging</strong>. When the formula works correctly, intermediate <code class="inline">print()</code> are usually removed, but sometimes meaningful names of intermediate variables should be kept — they make the code clearer, even if it is no longer in debugging.</div>
+</div>
+</div>
+<h2>3. Feature of number representation</h2>
+<p>The third category — the code is syntactically correct, the formula is also correct, but the result still surprises. Usually the reason is what we have already analyzed in detail in chapter 4:</p>
+<div class="code-block">
+<div class="code-label"><span>float_lovushka.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(<span class="tok-num">0.1</span> + <span class="tok-num">0.2</span> == <span class="tok-num">0.3</span>)          <span class="tok-com"># False! — not a bug, but a feature of float</span>
+<span class="tok-fn">print</span>(<span class="tok-fn">round</span>(<span class="tok-num">0.1</span> + <span class="tok-num">0.2</span>, <span class="tok-num">10</span>) == <span class="tok-num">0.3</span>)  <span class="tok-com"># True — comparison with tolerance works correctly</span></code></pre>
+</div>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">Details — in Chapter 4</div>
+<div class="callout-body">Why this happens and how to compare float correctly is covered in detail in the section 'Comparing float correctly' in chapter 4. Here it is enough to recognize the symptom: comparison <code class="inline">==</code> between float behaves unexpectedly — that means it's about number representation, not a formula error.</div>
+</div>
+</div>
+<h2>Predict before running</h2>
+<p>The best debugging habit is to build it before bugs appear: before you run
+    the code, predict the result. If the prediction doesn't match reality, you've either found a bug
+    or you misunderstand the code. Either way, it's worth investigating instead of blindly running the code further.</p>
+<div class="exercise">
+<div class="exercise-stars">★ Basic practice</div>
+<div class="exercise-title">Predict the result</div>
+<p>Without running the code, determine the result: <code class="inline">итог = 2 + 3 * 4 ** 2 // 5</code>. Then check yourself.</p>
+</div>
+<div class="exercise">
+<div class="exercise-stars">★★ Independent task</div>
+<div class="exercise-title">Find the error in the formula</div>
+<p>In the code <code class="inline">average_grade = rating1 + rating2 + rating3 / 3</code> there is a priority error. Find and fix it.</p>
+</div>
+<div class="exercise">
+<div class="exercise-stars">★★★ Advanced task</div>
+<div class="exercise-title">Trace the formula</div>
+<p>Take the formula for calculating the final order total considering discount and shipping from the example above and add to it tracing with clear names for intermediate variables.</p>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: debugging calculations</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="05-21"></div>
+</div>
+<a class="nc-btn" href="/en/practice/05-21/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["05-21"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="05-21"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-05/05-20-seed.html"><div class="dir">← Back</div><div class="lbl">seed and reproducibility</div></a><a class="next" href="/en/chapters/chapter-05/05-06-mini-proekt-itogi.html"><div class="dir">Next →</div><div class="lbl">Mini-projects and results</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

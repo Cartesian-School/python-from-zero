@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>pip, pipx, venv, virtualenv, uv — Python from Scratch — Cartesian School</title>
+<meta content="We analyze separately pip, venv, virtualenv, pipx and uv — what each of them really does, how they differ, and when to use which." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-02/02-13-pip-pipx-venv-virtualenv-uv.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-02/02-13-pip-pipx-venv-virtualenv-uv.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-02/02-13-pip-pipx-venv-virtualenv-uv.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-02/02-13-pip-pipx-venv-virtualenv-uv.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-02/02-13-pip-pipx-venv-virtualenv-uv.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="pip, pipx, venv, virtualenv, uv — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="We analyze separately pip, venv, virtualenv, pipx and uv — what each of them really does, how they differ, and when to use which." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-02/02-13-pip-pipx-venv-virtualenv-uv.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="pip, pipx, venv, virtualenv, uv — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="We analyze separately pip, venv, virtualenv, pipx and uv — what each of them really does, how they differ, and when to use which." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"pip, pipx, venv, virtualenv, uv — Python from Scratch — Cartesian School","description":"We analyze separately pip, venv, virtualenv, pipx and uv — what each of them really does, how they differ, and when to use which.","url":"https://www.cartesianschool.org/en/chapters/chapter-02/02-13-pip-pipx-venv-virtualenv-uv.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-02/02-13-pip-pipx-venv-virtualenv-uv.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-02/02-13-pip-pipx-venv-virtualenv-uv.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 2 · Installing Python</div><ul class="toc-list"><li><a href="/en/chapters/chapter-02/index.html">Let's get started</a></li><li><a href="/en/chapters/chapter-02/02-01-govorim-na-yazyke-kompyutera.html">What exactly are we installing?</a></li><li><a href="/en/chapters/chapter-02/02-04-terminal-shell-i-path.html">Terminal, shell and PATH</a></li><li><a href="/en/chapters/chapter-02/02-02-windows.html">Setting on Windows</a></li><li><a href="/en/chapters/chapter-02/02-03-mac.html">Installation on macOS</a></li><li><a href="/en/chapters/chapter-02/02-05-linux.html">Installation on Linux</a></li><li><a href="/en/chapters/chapter-02/02-06-kakoj-python-zapushen.html">Which Python is actually running</a></li><li><a href="/en/chapters/chapter-02/02-07-vscode-ustanovka-i-rasshireniya.html">VS Code: installation and extensions</a></li><li><a href="/en/chapters/chapter-02/02-08-vscode-konfiguraciya.html">VS Code: interpreter and workflow</a></li><li><a href="/en/chapters/chapter-02/02-09-pycharm.html">PyCharm: project, interpreter, environment</a></li><li><a href="/en/chapters/chapter-02/02-10-zachem-nuzhny-venv.html">Virtual environments — why they are needed</a></li><li><a href="/en/chapters/chapter-02/02-11-sozdanie-venv.html">Creating .venv</a></li><li><a href="/en/chapters/chapter-02/02-12-pervyj-paket.html">Installing your first package</a></li><li><a class="active" href="/en/chapters/chapter-02/02-13-pip-pipx-venv-virtualenv-uv.html">pip, pipx, venv, virtualenv, uv</a></li><li><a href="/en/chapters/chapter-02/02-14-conda-i-anaconda.html">conda, Miniconda, Miniforge, Anaconda</a></li><li><a href="/en/chapters/chapter-02/02-15-ide-i-okruzheniya.html">How IDE, Python and the environment are connected</a></li><li><a href="/en/chapters/chapter-02/02-16-diagnostika.html">Typical problems and diagnostics</a></li><li><a href="/en/chapters/chapter-02/02-17-rekomendacii-i-itogi.html">Recommendations Cartesian School and results</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-02/02-13-pip-pipx-venv-virtualenv-uv.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-02/02-13-pip-pipx-venv-virtualenv-uv.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-02/index.html">Chapter 2</a> / pip / pipx / venv / uv</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 2 · Let's install Python!</div>
+<h1>pip, pipx, venv, virtualenv, uv</h1>
+<p class="lede">Five tools with similar-sounding names — and very different jobs that each one does.</p>
+<p>By this time you have already used <code class="inline">pip</code> and
+    <code class="inline">venv</code> (sections 2.11–2.12). In the Python ecosystem, there are several other tools with similar names — we will examine each one separately, rather than as a single list, so as not to confuse them with each other.</p>
+<h2 id="pip">pip</h2>
+<p><strong>pip</strong> installs, updates, and removes packages <em>into the already existing
+    active environment</em>. It creates nothing — it only fills what already exists.</p>
+<div class="code-block">
+<div class="code-label"><span>Terminal</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>pip install requests
+pip install requests==2.31.0
+pip uninstall requests</code></pre>
+</div>
+<h2 id="venv">venv</h2>
+<p><strong>venv</strong> — a standard library module (section 2.11), which does exactly one thing: creates a new isolated environment. It is part of Python itself — no separate installation is needed.</p>
+<h2 id="virtualenv">virtualenv</h2>
+<p><strong>virtualenv</strong> — third-party package, predecessor <code class="inline">venv</code>
+    (the venv module in the standard library grew largely out of it). It solves the same task but historically works faster and supports slightly more scenarios (for example, older versions of Python, where built-in venv did not yet exist). For this course, the ordinary <code class="inline">venv</code> — virtualenv is worth knowing by name if you encounter it in someone else’s project.</p>
+<h2 id="pipx">pipx</h2>
+<p><strong>pipx</strong> solves another task — not "a package for my project," but "a command-line interface program I want to use from any folder." Example: a code-formatting tool <code class="inline">black</code> — you do not import it into your code, you
+    run it as a command. pipx automatically creates a separate environment for each such program, but makes the command itself available globally, from any folder — without activation.</p>
+<div class="code-block">
+<div class="code-label"><span>Terminal</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>pipx install black
+black my_script.py</code></pre>
+</div>
+<h2 id="uv">uv</h2>
+<p><strong>uv</strong> (from the Astral company — they also make Ruff, section 2.7) — a relatively new tool, which describes itself as a single replacement for pip, pip-tools, pipx, poetry, pyenv, virtualenv, and others. Its main advantage is speed: uv is 10–100 times faster than pip in typical operations because it is written in Rust and aggressively caches packages.</p>
+<div class="code-block">
+<div class="code-label"><span>Terminal</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>uv venv
+uv pip install requests
+uv run my_script.py</code></pre>
+</div>
+<div class="callout callout-info">
+<div class="cs-icon-emblem cs-icon-emblem--note"><svg aria-hidden="true" class="cs-icon cs-icon--note"><use href="/assets/icons/cartesian/icons.svg#icon-note"></use></svg></div>
+<div>
+<div class="callout-title">Official source</div>
+<div class="callout-body">docs.astral.sh/uv — current documentation; at the time of writing the course, the stable version is 0.12.5.</div>
+</div>
+</div>
+<h2 id="sravnenie">Comparison</h2>
+<div style="overflow-x:auto;margin:20px 0">
+<table class="compare-table">
+<thead><tr><th>Tool</th><th>What it does</th><th>Installs packages</th><th>Creates environments</th></tr></thead>
+<tbody><tr><td><strong>pip</strong></td><td>Installs packages into the current active environment</td><td>Yes</td><td>No</td></tr><tr><td><strong>venv</strong></td><td>Creates isolated environments (part of the standard library)</td><td>No</td><td>Yes</td></tr><tr><td><strong>virtualenv</strong></td><td>Older and faster third-party analog of venv</td><td>No</td><td>Yes</td></tr><tr><td><strong>pipx</strong></td><td>Installs Python CLI applications globally, each in its own isolated environment</td><td>Yes (for applications)</td><td>Yes (one per application, automatically)</td></tr><tr><td><strong>uv</strong></td><td>One fast tool replacing pip, venv, virtualenv, pipx and others</td><td>Yes</td><td>Yes</td></tr></tbody>
+</table>
+</div>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><svg aria-label="Three common questions and a tool for each" data-diagram="process-flow" role="img" style="width:100%;height:auto;max-width:664px;" viewbox="0 0 664 138" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-2-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><rect fill="#EDE9FE" height="98" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="92.0" y="32">You need a package for</tspan><tspan x="92.0" y="50">of the project?</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="92.0" y="78">→ pip / uv pip</tspan></text><line marker-end="url(#en-svg-2-arrow)" stroke="#5B24F9" stroke-width="2" x1="190" x2="234" y1="59.0" y2="59.0"></line><rect fill="#EDE9FE" height="98" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="240" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="332.0" y="32">Need something new</tspan><tspan x="332.0" y="50">environment?</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="332.0" y="78">→ venv / uv venv</tspan></text><line marker-end="url(#en-svg-2-arrow)" stroke="#5B24F9" stroke-width="2" x1="430" x2="474" y1="59.0" y2="59.0"></line><rect fill="#EDE9FE" height="98" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="480" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="572.0" y="32">You need a CLI-</tspan><tspan x="572.0" y="50">program?</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="572.0" y="78">→ pipx / uv tool</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">Three common questions and a tool for each</figcaption></figure>
+<div class="callout callout-tip">
+<div class="cs-icon-emblem cs-icon-emblem--launch"><svg aria-hidden="true" class="cs-icon cs-icon--launch"><use href="/assets/icons/cartesian/icons.svg#icon-launch"></use></svg></div>
+<div>
+<div class="callout-title">What to use in this course</div>
+<div class="callout-body">You'll see examples through <code class="inline">pip</code> and <code class="inline">venv</code> — this is a standard that works everywhere "out of the box" and on which it is easiest to understand what is really happening. If later you like the speed uv — switching is easy: the commands are almost mirrored.</div>
+</div>
+</div>
+<div class="section-nav"><a href="/en/chapters/chapter-02/02-12-pervyj-paket.html"><div class="dir">← Back</div><div class="lbl">First package</div></a><a class="next" href="/en/chapters/chapter-02/02-14-conda-i-anaconda.html"><div class="dir">Next →</div><div class="lbl">conda, Miniconda, Miniforge, Anaconda</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

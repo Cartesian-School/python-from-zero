@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Creating .venv — Python from Scratch — Cartesian School</title>
+<meta content="Command python -m venv, .venv folder structure on disk, environment activation and deactivation on Windows, macOS and Linux." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-02/02-11-sozdanie-venv.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-02/02-11-sozdanie-venv.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-02/02-11-sozdanie-venv.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-02/02-11-sozdanie-venv.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-02/02-11-sozdanie-venv.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Creating .venv — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Command python -m venv, .venv folder structure on disk, environment activation and deactivation on Windows, macOS and Linux." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-02/02-11-sozdanie-venv.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Creating .venv — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Command python -m venv, .venv folder structure on disk, environment activation and deactivation on Windows, macOS and Linux." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Creating .venv — Python from Scratch — Cartesian School","description":"Command python -m venv, .venv folder structure on disk, environment activation and deactivation on Windows, macOS and Linux.","url":"https://www.cartesianschool.org/en/chapters/chapter-02/02-11-sozdanie-venv.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-02/02-11-sozdanie-venv.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-02/02-11-sozdanie-venv.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 2 · Installing Python</div><ul class="toc-list"><li><a href="/en/chapters/chapter-02/index.html">Let's get started</a></li><li><a href="/en/chapters/chapter-02/02-01-govorim-na-yazyke-kompyutera.html">What exactly are we installing?</a></li><li><a href="/en/chapters/chapter-02/02-04-terminal-shell-i-path.html">Terminal, shell and PATH</a></li><li><a href="/en/chapters/chapter-02/02-02-windows.html">Setting on Windows</a></li><li><a href="/en/chapters/chapter-02/02-03-mac.html">Installation on macOS</a></li><li><a href="/en/chapters/chapter-02/02-05-linux.html">Installation on Linux</a></li><li><a href="/en/chapters/chapter-02/02-06-kakoj-python-zapushen.html">Which Python is actually running</a></li><li><a href="/en/chapters/chapter-02/02-07-vscode-ustanovka-i-rasshireniya.html">VS Code: installation and extensions</a></li><li><a href="/en/chapters/chapter-02/02-08-vscode-konfiguraciya.html">VS Code: interpreter and workflow</a></li><li><a href="/en/chapters/chapter-02/02-09-pycharm.html">PyCharm: project, interpreter, environment</a></li><li><a href="/en/chapters/chapter-02/02-10-zachem-nuzhny-venv.html">Virtual environments — why they are needed</a></li><li><a class="active" href="/en/chapters/chapter-02/02-11-sozdanie-venv.html">Creating .venv</a></li><li><a href="/en/chapters/chapter-02/02-12-pervyj-paket.html">Installing your first package</a></li><li><a href="/en/chapters/chapter-02/02-13-pip-pipx-venv-virtualenv-uv.html">pip, pipx, venv, virtualenv, uv</a></li><li><a href="/en/chapters/chapter-02/02-14-conda-i-anaconda.html">conda, Miniconda, Miniforge, Anaconda</a></li><li><a href="/en/chapters/chapter-02/02-15-ide-i-okruzheniya.html">How IDE, Python and the environment are connected</a></li><li><a href="/en/chapters/chapter-02/02-16-diagnostika.html">Typical problems and diagnostics</a></li><li><a href="/en/chapters/chapter-02/02-17-rekomendacii-i-itogi.html">Recommendations Cartesian School and results</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-02/02-11-sozdanie-venv.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-02/02-11-sozdanie-venv.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-02/index.html">Chapter 2</a> / Creating .venv</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 2 · Let's install Python!</div>
+<h1>Creating .venv</h1>
+<p class="lede">From the command — to what actually appears on the disk, and how to turn the environment on and off.</p>
+<p>Now that it's clear why — let's create the first virtual environment. Module
+    <code class="inline">venv</code> is part of Python's standard library — you don't need to install anything separately (except on Linux, where a system package is sometimes required
+    <code class="inline">python3-venv</code>, see section 2.5).</p>
+<h2 id="sozdanie">Creating an environment</h2>
+<p>Open the terminal in your project folder and run:</p>
+<div class="code-block">
+<div class="code-label"><span>Windows / macOS / Linux</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>python -m venv .venv</code></pre>
+</div>
+<div class="callout callout-info">
+<div class="cs-icon-emblem cs-icon-emblem--idea"><svg aria-hidden="true" class="cs-icon cs-icon--idea"><use href="/assets/icons/cartesian/icons.svg#icon-idea"></use></svg></div>
+<div>
+<div class="callout-title">What a dot before a name means</div>
+<div class="callout-body">Name <code class="inline">.venv</code> starts with a dot — on macOS and Linux this is the standard convention for 'hidden' files and folders: normal file manager and command <code class="inline">ls</code> without flags they are not shown to avoid cluttering list with system files. The folder can be named without a dot as well (for example, simply <code class="inline">venv</code>), but <code class="inline">.venv</code> — the most common convention, and it is also recognized by default by VS Code and PyCharm.</div>
+</div>
+</div>
+<h2 id="chto-vnutri">What appeared on the disc</h2>
+<p>The team created a folder <code class="inline">.venv</code> with its internal structure:</p>
+<div class="code-block">
+<div class="code-label"><span>.venv/ (macOS / Linux)</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>.venv/
+├── bin/
+│   ├── python -&gt; /usr/local/bin/python3.14
+│   ├── pip
+│   └── activate
+├── lib/
+│   └── python3.14/site-packages/
+└── pyvenv.cfg</code></pre>
+</div>
+<div class="code-block">
+<div class="code-label"><span>.venv\ (Windows)</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>.venv\
+├── Scripts\
+│   ├── python.exe
+│   ├── pip.exe
+│   └── activate.bat
+├── Lib\
+│   └── site-packages\
+└── pyvenv.cfg</code></pre>
+</div>
+<p>The main thing here is — <code class="inline">site-packages</code>: exactly here will go the packages
+    that you install for this project, and exactly this folder is isolated from other projects
+    (section 2.10). File <code class="inline">pyvenv.cfg</code> stores a reference to the “parent”
+    interpreter from which the environment was created.</p>
+<h2 id="aktivaciya">Environment activation</h2>
+<p>Merely creating an environment does not yet mean it is being used — it is necessary
+    <strong>activate</strong> in the current terminal:</p>
+<div class="code-block">
+<div class="code-label"><span>macOS / Linux (bash/zsh)</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>source .venv/bin/activate</code></pre>
+</div>
+<div class="code-block">
+<div class="code-label"><span>Windows (PowerShell)</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>.venv\Scripts\Activate.ps1</code></pre>
+</div>
+<div class="code-block">
+<div class="code-label"><span>Windows (cmd.exe)</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>.venv\Scripts\activate.bat</code></pre>
+</div>
+<p>After activation, the command prompt will change — a prompt will appear in front of it
+    <code class="inline">(.venv)</code>. This is a visual signal: now the commands
+    <code class="inline">python</code> and <code class="inline">pip</code> in this terminal
+    point exactly to the interpreter and packages of this environment, not the system or globally
+    installed Python.</p>
+<div class="code-block">
+<div class="code-label"><span>Terminal after activation</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>(.venv) anna@laptop project %</code></pre>
+</div>
+<div class="callout callout-warning">
+<div class="cs-icon-emblem cs-icon-emblem--warning"><svg aria-hidden="true" class="cs-icon cs-icon--warning"><use href="/assets/icons/cartesian/icons.svg#icon-warning"></use></svg></div>
+<div>
+<div class="callout-title">Activation — for each new terminal tab/window</div>
+<div class="callout-body">Activation only applies to the terminal window where you ran it. Open a new terminal tab and you have to activate the environment again. VS Code, as a rule, does this automatically for the built-in terminal (section 2.8) if this interpreter is selected for the project.</div>
+</div>
+</div>
+<h2 id="deaktivaciya">Deactivation</h2>
+<p>To return to the normal, 'global' terminal state:</p>
+<div class="code-block">
+<div class="code-label"><span>Any OS</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>deactivate</code></pre>
+</div>
+<div class="exercise">
+<div class="exercise-stars">★ Basic practice</div>
+<div class="exercise-title">Create and activate your first environment</div>
+<p>Create a folder with any name, open a terminal in it, execute <code class="inline">python -m venv .venv</code>, activate it with the command for your OS, and check that the prompt has changed to <code class="inline">(.venv)</code>.</p>
+</div>
+<div class="section-nav"><a href="/en/chapters/chapter-02/02-10-zachem-nuzhny-venv.html"><div class="dir">← Back</div><div class="lbl">Why venv are needed</div></a><a class="next" href="/en/chapters/chapter-02/02-12-pervyj-paket.html"><div class="dir">Next →</div><div class="lbl">Installing your first package</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Names and values — Python from Scratch — Cartesian School</title>
+<meta content='What a name (variable) is in Python — not a "box" but a pointer to a value, — and how to read NameError.' name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-03/03-11-imena-i-znacheniya.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-03/03-11-imena-i-znacheniya.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-03/03-11-imena-i-znacheniya.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-03/03-11-imena-i-znacheniya.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-03/03-11-imena-i-znacheniya.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Names and values — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="What a name (variable) is in Python — not a &quot;box&quot; but a pointer to a value, — and how to read NameError." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-03/03-11-imena-i-znacheniya.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Names and values — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="What a name (variable) is in Python — not a &quot;box&quot; but a pointer to a value, — and how to read NameError." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Names and values — Python from Scratch — Cartesian School","description":"What a name (variable) is in Python — not a \"box\" but a pointer to a value, — and how to read NameError.","url":"https://www.cartesianschool.org/en/chapters/chapter-03/03-11-imena-i-znacheniya.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-03/03-11-imena-i-znacheniya.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-03/03-11-imena-i-znacheniya.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 3 · First program</div><ul class="toc-list"><li><a href="/en/chapters/chapter-03/index.html">Let's get started</a></li><li><a href="/en/chapters/chapter-03/03-01-sozdanie-i-zapusk-programm.html">Creating and running programs</a></li><li><a href="/en/chapters/chapter-03/03-06-terminal-shell-i-python-repl.html">Terminal, shell and Python REPL</a></li><li><a href="/en/chapters/chapter-03/03-07-semejstvo-obolochek.html">Family of command shells</a></li><li><a href="/en/chapters/chapter-03/03-08-pysh.html">PySH: Python-first shell</a></li><li><a href="/en/chapters/chapter-03/03-02-interaktivny-rezhim.html">Interactive mode (Python REPL)</a></li><li><a href="/en/chapters/chapter-03/03-09-repl-kak-instrument.html">REPL as a research tool</a></li><li><a href="/en/chapters/chapter-03/03-03-vyvod-dannyh.html">Displaying data using Python</a></li><li><a href="/en/chapters/chapter-03/03-10-input-i-dialog.html">input(): first dialogue</a></li><li><a class="active" href="/en/chapters/chapter-03/03-11-imena-i-znacheniya.html">Names and values</a></li><li><a href="/en/chapters/chapter-03/03-12-kommentarii-i-stil.html">Comments and readable code</a></li><li><a href="/en/chapters/chapter-03/03-04-idle.html">IDLE Script mode</a></li><li><a href="/en/chapters/chapter-03/03-05-praktika-itogi.html">Practice: output your name</a></li><li><a href="/en/chapters/chapter-03/03-13-oshibki-i-traceback.html">Errors, traceback and how to read them</a></li><li><a href="/en/chapters/chapter-03/03-14-debug-laboratorii.html">Debugging labs</a></li><li><a href="/en/chapters/chapter-03/03-15-otladchik-v-ide.html">First debugger in IDE</a></li><li><a href="/en/chapters/chapter-03/03-16-notebook-i-kernel.html">Notebook and kernel</a></li><li><a href="/en/chapters/chapter-03/03-17-mini-proekt-i-itogi.html">Mini-project and chapter summary</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/03-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-01: Practice</a></li><li><a href="/en/practice/03-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-02: Practice</a></li><li><a href="/en/practice/03-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-03: Practice</a></li><li><a href="/en/practice/03-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-04: Practice</a></li><li><a href="/en/practice/03-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-05: Practice</a></li><li><a href="/en/practice/03-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-06: Practice</a></li><li><a href="/en/practice/03-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-07: Practice</a></li><li><a href="/en/practice/03-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-08: Practice</a></li><li><a href="/en/practice/03-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-09: Practice</a></li><li><a href="/en/practice/03-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-10: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-03/03-11-imena-i-znacheniya.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-03/03-11-imena-i-znacheniya.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-03/index.html">Chapter 3</a> / Names and values</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 3 · Your first program on Python</div>
+<h1>First names and values</h1>
+<p class="lede">The correct mental model of a variable in Python is not a box with data, but a name pointing to a value.</p>
+<p>We've already created names like <code class="inline">name</code> in the previous sections —
+    it is time to look at what this actually means.</p>
+<h2 id="ne-korobka">Not a “data box”</h2>
+<p>A common but not entirely accurate metaphor: "a variable is a box you path a value in." It's misleading in Python because it implies that each name has its own separate memory cell. In reality, it is better to think differently:</p>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto;display:flex;justify-content:center;flex-direction:column;align-items:center"><svg aria-label='The name indicates the value — not "contains" it' data-diagram="reference-diagram" role="img" style="width:100%;height:auto;max-width:400px" viewbox="0 0 400 90" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="en-svg-11-arrow2" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs>
+<text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" x="10" y="52">city</text>
+<line marker-end="url(#en-svg-11-arrow2)" stroke="#5B24F9" stroke-width="2.5" x1="95" x2="220" y1="45" y2="45"></line>
+<rect fill="#EDE9FE" height="60" rx="4" stroke="#5B24F9" stroke-width="2" width="160" x="230" y="15"></rect>
+<text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="17" text-anchor="middle" x="310" y="52">'Warsaw'</text>
+</svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">The name indicates the value — not "contains" it</figcaption></figure>
+<p>A name is rather an arrow pointing to a value. Assignment
+    <code class="inline">city = "Warsaw"</code> does not "place" the string inside <code class="inline">city</code>
+    — it makes the name <code class="inline">city</code> point to a string object
+    <code class="inline">"Warsaw"</code>, which exists by itself.</p>
+<h2 id="pervoe-imya">Creating and reading a name</h2>
+<div class="code-block">
+<div class="code-label"><span>names.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>city = <span class="tok-str">"Warsaw"</span>
+<span class="tok-fn">print</span>(city)</code></pre>
+</div>
+<p>Parts of this line:</p>
+<ul>
+<li><code class="inline">city</code> — name (variable);</li>
+<li><code class="inline">=</code> — assignment operator: 'let the name on the left point to
+the value on the right';</li>
+<li><code class="inline">"Warsaw"</code> — value (object).</li>
+</ul>
+<h2 id="odno-znachenie-neskolko-imen">Several names — one object</h2>
+<p>Since a name is just a pointer, the same object can have several names simultaneously. Let's take an example:</p>
+<div class="code-block">
+<div class="code-label"><span>score.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>score = <span class="tok-num">100</span>
+best_score = score
+<span class="tok-fn">print</span>(score)
+<span class="tok-fn">print</span>(best_score)</code></pre>
+</div>
+<p>Here <strong>two names</strong> — <code class="inline">score</code> and
+    <code class="inline">best_score</code> — but <strong>one object</strong>, to which both refer:</p>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto;display:flex;flex-direction:column;align-items:center"><svg aria-label="Two references to the same object — not two separate numbers 100" data-diagram="block-diagram" role="img" style="width:100%;height:auto;max-width:336px" viewbox="0 0 336 240" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-12-arrowc" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#B9A0FC"></path></marker></defs><rect fill="#DBEAFE" height="60" rx="4" stroke="#2563EB" stroke-width="2" width="156" x="0.0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="13" font-weight="700" text-anchor="middle"><tspan x="78.0" y="44.0">score</tspan></text><line stroke="#B9A0FC" stroke-width="2.5" x1="78.0" x2="78.0" y1="70" y2="120"></line><rect fill="#DBEAFE" height="60" rx="4" stroke="#2563EB" stroke-width="2" width="156" x="180.0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="13" font-weight="700" text-anchor="middle"><tspan x="258.0" y="44.0">best_score</tspan></text><line stroke="#B9A0FC" stroke-width="2.5" x1="258.0" x2="258.0" y1="70" y2="120"></line><line stroke="#B9A0FC" stroke-width="2.5" x1="78.0" x2="258.0" y1="120" y2="120"></line><path d="M168.0,120 V170" fill="none" marker-end="url(#en-svg-12-arrowc)" stroke="#5B24F9" stroke-width="2.5"></path><rect fill="#5B24F9" height="60" rx="4" stroke="#3B0FBF" stroke-width="2" width="240" x="48.0" y="170"></rect><text fill="#fff" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" text-anchor="middle"><tspan x="168.0" y="205.0">100</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">Two references to the same object — not two separate numbers 100</figcaption></figure>
+<div class="callout callout-warning">
+<div class="cs-icon-emblem cs-icon-emblem--warning"><svg aria-hidden="true" class="cs-icon cs-icon--warning"><use href="/assets/icons/cartesian/icons.svg#icon-warning"></use></svg></div>
+<div>
+<div class="callout-title">Common thinking error</div>
+<div class="callout-body">DO NOT think that Python "copied 100 into two variable-boxes" — this is exactly the model we rejected above. In reality, there is one object and two links (references) to it. The correct term for the arrow in the diagram is — <strong>link</strong> (reference): "the name is associated with the object", not "the name contains the value".</div>
+</div>
+</div>
+<h2 id="rebinding">Reassignment does not change the old name</h2>
+<p>Let's continue the same example below:</p>
+<div class="code-block">
+<div class="code-label"><span>score2.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>score = <span class="tok-num">100</span>
+best_score = score
+score = <span class="tok-num">120</span>
+<span class="tok-fn">print</span>(score)       <span class="tok-com"># 120</span>
+<span class="tok-fn">print</span>(best_score)  <span class="tok-com"># still 100</span></code></pre>
+</div>
+<p>String <code class="inline">score = 120</code> — this is <strong>reassignment</strong>
+    (rebinding): name <code class="inline">score</code> starts pointing to another object.
+    Existing object <code class="inline">100</code> at the same time does not change in any way —
+    <code class="inline">best_score</code> still points to it:</p>
+<figure style="margin:24px 0;padding:20px 20px 12px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto;display:flex;flex-direction:column;align-items:center"><svg aria-label="After score = 120: each name now has its own, independent connection" data-diagram="reference-diagram" role="img" style="width:100%;height:auto;max-width:370px" viewbox="0 0 370 154" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-14-arrowns" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700"><tspan x="0" y="45.0">score</tspan></text><line marker-end="url(#en-svg-14-arrowns)" stroke="#5B24F9" stroke-width="2.5" x1="140" x2="192" y1="39.0" y2="39.0"></line><rect fill="#EDE9FE" height="46" rx="4" stroke="#5B24F9" stroke-width="2" width="160" x="200" y="16"></rect><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle"><tspan x="280.0" y="44.0">120</tspan></text><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700"><tspan x="0" y="109.0">best_score</tspan></text><line marker-end="url(#en-svg-14-arrowns)" stroke="#5B24F9" stroke-width="2.5" x1="140" x2="192" y1="103.0" y2="103.0"></line><rect fill="#EDE9FE" height="46" rx="4" stroke="#5B24F9" stroke-width="2" width="160" x="200" y="80"></rect><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle"><tspan x="280.0" y="108.0">100</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">After score = 120: each name now has its own, independent connection</figcaption></figure>
+<p>This is an important idea that we will return to more than once — when discussing immutability of numbers
+    and strings (chapter 4), about lists and how they differ from numbers, about how the same object
+    can be accessed from multiple places, and how values are passed into functions. For now,
+    it is enough to remember the principle itself: <strong>reassigning changes the binding of the name, not the object.</strong></p>
+<h2 id="kogda-ischezaet">When does an object "disappear"?</h2>
+<p>Logical question: if <code class="inline">score</code> no longer points to
+    <code class="inline">100</code>, what happens to the object itself <code class="inline">100</code>?
+    Let's continue the example one more step:</p>
+<div class="code-block">
+<div class="code-label"><span>score3.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>best_score = <span class="tok-num">130</span>
+<span class="tok-fn">print</span>(score)       <span class="tok-com"># 120</span>
+<span class="tok-fn">print</span>(best_score)  <span class="tok-com"># 130</span></code></pre>
+</div>
+<p>Now neither <code class="inline">score</code>, nor <code class="inline">best_score</code> do not
+    point to the object <code class="inline">100</code> — it has not a single connection left:</p>
+<figure style="margin:24px 0;padding:20px 20px 12px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto;display:flex;flex-direction:column;align-items:center"><svg aria-label="100 has become unreachable — no name points to it anymore" data-diagram="reference-diagram" role="img" style="width:100%;height:auto;max-width:370px" viewbox="0 0 370 232" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-15-arrowns" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700"><tspan x="0" y="45.0">score</tspan></text><line marker-end="url(#en-svg-15-arrowns)" stroke="#5B24F9" stroke-width="2.5" x1="140" x2="192" y1="39.0" y2="39.0"></line><rect fill="#EDE9FE" height="46" rx="4" stroke="#5B24F9" stroke-width="2" width="160" x="200" y="16"></rect><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle"><tspan x="280.0" y="44.0">120</tspan></text><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700"><tspan x="0" y="109.0">best_score</tspan></text><line marker-end="url(#en-svg-15-arrowns)" stroke="#5B24F9" stroke-width="2.5" x1="140" x2="192" y1="103.0" y2="103.0"></line><rect fill="#EDE9FE" height="46" rx="4" stroke="#5B24F9" stroke-width="2" width="160" x="200" y="80"></rect><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle"><tspan x="280.0" y="108.0">130</tspan></text><rect fill="#F3F4F6" height="46" rx="4" stroke="#B9A0FC" stroke-dasharray="6,5" stroke-width="2" width="160" x="200" y="158"></rect><text fill="#8A8A9A" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle"><tspan x="280.0" y="186.0">100</tspan></text><text fill="#8A8A9A" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="280.0" y="220">0 references</text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">100 has become unreachable — no name points to it anymore</figcaption></figure>
+<p>An object <code class="inline">100</code> became <strong>unreachable</strong> (unreachable) — you cannot "reach" it through any name in the program. It is at this moment, and not earlier, that Python can free the memory it occupied.</p>
+<div class="callout callout-warning">
+<div class="cs-icon-emblem cs-icon-emblem--warning"><svg aria-hidden="true" class="cs-icon cs-icon--warning"><use href="/assets/icons/cartesian/icons.svg#icon-warning"></use></svg></div>
+<div>
+<div class="callout-title">Writing like this is inaccurate</div>
+<div class="callout-body">"As soon as variable stops pointing to the value, the garbage collector immediately deletes this value" — this wording is misleading. Deleting one reference DOES NOT destroy the object if it is still referenced by other names (as <code class="inline">best_score</code> pointed to <code class="inline">100</code> even after <code class="inline">score</code> reassigned). An object becomes a candidate for deletion only when <strong>not a single one</strong> connection with it is lost.</div>
+</div>
+</div>
+<h2 id="gc">Garbage collector: automatic memory management</h2>
+<p>Generally, you will never have to manually "free" memory in Python. This is
+    managed by <strong>garbage collector</strong> (garbage collector, GC) — part of Python itself,
+    which automatically frees memory of unreachable objects.</p>
+<div class="callout callout-tip">
+<div class="cs-icon-emblem cs-icon-emblem--idea"><svg aria-hidden="true" class="cs-icon cs-icon--idea"><use href="/assets/icons/cartesian/icons.svg#icon-idea"></use></svg></div>
+<div>
+<div class="callout-title">Enough for everyday work</div>
+<div class="callout-body">Python itself tracks objects and frees memory when an object can no longer be used through any name in the program. That is why in Python (unlike languages like C) you almost never write code specifically to free memory.</div>
+</div>
+</div>
+<h2 id="glubzhe-refcounting"><svg aria-hidden="true" class="cs-icon cs-icon--experiment"><use href="/assets/icons/cartesian/icons.svg#icon-experiment"></use></svg> What happens deeper: reference counting</h2>
+<p>This is an optional, deeper look — it can be safely skipped on the first
+    reading and returned to later.</p>
+<p>In CPython (implementation of Python that we use) each object has a counter:
+    how many references to it currently exist. Let's go through our example again, but now with this
+    counter:</p>
+<div class="code-block">
+<div class="code-label"><span>Object 100 — reference counter</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>score = 100          # объект 100: ссылок = 1
+best_score = score   # объект 100: ссылок = 2
+score = 120          # объект 100: ссылок = 1  (score теперь указывает на 120)
+best_score = 130     # объект 100: ссылок = 0  (недостижим)</code></pre>
+</div>
+<p>For ordinary objects not involved in a cyclic reference in CPython, the moment when the counter reaches zero usually coincides with the moment of memory release — almost immediately, without delay. This is convenient, practical behavior, but not a guarantee fixed by the Python language as a whole — other Python implementations (for example, PyPy) release memory according to different rules.</p>
+<p>Counting references has one fundamental difficulty — <strong>circular
+references</strong>:</p>
+<div class="code-block">
+<div class="code-label"><span>Cyclic reference (conceptually)</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>A ──→ B
+↑      │
+└──────┘</code></pre>
+</div>
+<p>Imagine two objects, each of which refers to the other. Even if no name in
+the program points to either A or B anymore, they still refer to each other — and
+the reference count of each never drops to zero. So in CPython, besides reference counting, there is a separate <strong>cyclic garbage collector</strong>, which periodically searches for precisely such unreachable-from-the-outside loops and frees them.</p>
+<div class="callout callout-info">
+<div class="cs-icon-emblem cs-icon-emblem--note"><svg aria-hidden="true" class="cs-icon cs-icon--note"><use href="/assets/icons/cartesian/icons.svg#icon-note"></use></svg></div>
+<div>
+<div class="callout-title">Moving on — not now</div>
+<div class="callout-body">We intentionally stop here. On memory management, object lifetimes, and module <code class="inline">gc</code> we will return later in the course, when data structures appear that can actually form cycles (for example, objects referring to each other). For now, it is enough to know that such a situation exists and Python has a mechanism for it.</div>
+</div>
+</div>
+<h2 id="del">A small note about del</h2>
+<p>Command <code class="inline">del</code> deletes not the object, but a specific connection (name):</p>
+<div class="code-block">
+<div class="code-label"><span>del_demo.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>x = <span class="tok-num">100</span>
+y = x
+<span class="tok-kw">del</span> x
+<span class="tok-fn">print</span>(y)  <span class="tok-com"># 100 — the object has not disappeared anywhere</span></code></pre>
+</div>
+<p><code class="inline">del x</code> removes the name <code class="inline">x</code> from
+    namespace — but does NOT mean "delete object 100, whatever happens." Because
+    <code class="inline">y</code> still points to <code class="inline">100</code>,
+    the object remains fully accessible via <code class="inline">y</code>.</p>
+<h2 id="prostaya-model-pamyati">Namespace</h2>
+<p>While the program is running, Python keeps a list of all the names created and what each
+    of them currently points to — this is called <strong>namespace</strong> (namespace).
+    The diagrams above exactly show a slice of such a namespace at different points
+    during program execution.</p>
+<h2 id="nameerror">Using a name that has not been created yet</h2>
+<p>If you refer to a name before it was created by assignment, Python cannot
+    guess what you mean — and reports an error:</p>
+<div class="code-block">
+<div class="code-label"><span>broken.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(favourite_city)
+favourite_city = <span class="tok-str">"Warsaw"</span></code></pre>
+</div>
+<div class="code-block">
+<div class="code-label"><span>Error</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>NameError: name 'favourite_city' is not defined</code></pre>
+</div>
+<p>Detailed about errors and how to read such messages — in section 3.13.</p>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: names and values</div>
+<div class="nc-sub">Interactive notebook right in the browser — assignment, reading, NameError</div>
+<div class="practice-inline-status" data-lesson-id="03-07"></div>
+</div>
+<a class="nc-btn" href="/en/practice/03-07/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["03-07"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="03-07"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-03/03-10-input-i-dialog.html"><div class="dir">← Back</div><div class="lbl">input(): first dialogue</div></a><a class="next" href="/en/chapters/chapter-03/03-12-kommentarii-i-stil.html"><div class="dir">Next →</div><div class="lbl">Comments and readable code</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

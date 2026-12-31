@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Splitting the game into classes — Python from Scratch — Cartesian School</title>
+<meta content="How the final version of the space shooter is divided into classes Game, Player, Bullet, Enemy, and Explosion, and why." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-21/21-09-arhitektura-proekta.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-21/21-09-arhitektura-proekta.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-21/21-09-arhitektura-proekta.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-21/21-09-arhitektura-proekta.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-21/21-09-arhitektura-proekta.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Splitting the game into classes — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="How the final version of the space shooter is divided into classes Game, Player, Bullet, Enemy, and Explosion, and why." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-21/21-09-arhitektura-proekta.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Splitting the game into classes — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="How the final version of the space shooter is divided into classes Game, Player, Bullet, Enemy, and Explosion, and why." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Splitting the game into classes — Python from Scratch — Cartesian School","description":"How the final version of the space shooter is divided into classes Game, Player, Bullet, Enemy, and Explosion, and why.","url":"https://www.cartesianschool.org/en/chapters/chapter-21/21-09-arhitektura-proekta.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-21/21-09-arhitektura-proekta.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-21/21-09-arhitektura-proekta.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 21 · Space Shooter</div><ul class="toc-list"><li><a href="/en/chapters/chapter-21/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-21/21-01-igra-import-init.html">Game plan and project preparation</a></li><li><a href="/en/chapters/chapter-21/21-02-cikl-korabl.html">Game loop and player’s ship</a></li><li><a href="/en/chapters/chapter-21/21-03-dvizhenie-vragi.html">Ship movement and enemy appearance</a></li><li><a href="/en/chapters/chapter-21/21-04-strelba.html">Shooting: creating and moving bullets</a></li><li><a href="/en/chapters/chapter-21/21-05-tablo-scheta.html">Score and information on the screen</a></li><li><a href="/en/chapters/chapter-21/21-06-unichtozhenie.html">Hits and collisions</a></li><li><a href="/en/chapters/chapter-21/21-07-game-over.html">Game over and "Game Over" screen</a></li><li><a href="/en/chapters/chapter-21/21-08-polnyj-kod-itogi.html">First working version of the game</a></li><li><a class="active" href="/en/chapters/chapter-21/21-09-arhitektura-proekta.html">Dividing the game into classes</a></li><li><a href="/en/chapters/chapter-21/21-10-assety-i-zvuk.html">Game resources: graphics and sound</a></li><li><a href="/en/chapters/chapter-21/21-11-vector2-tochnoe-dvizhenie.html">Precise movement with Vector2</a></li><li><a href="/en/chapters/chapter-21/21-12-igrovoe-pole-i-hud.html">Game field and player interface</a></li><li><a href="/en/chapters/chapter-21/21-13-skorostrelnost.html">Firing rate and interval between shots</a></li><li><a href="/en/chapters/chapter-21/21-14-poyavlenie-vragov.html">How enemies appear</a></li><li><a href="/en/chapters/chapter-21/21-15-stolknoveniya-i-schet.html">Hits on enemies and scoring points</a></li><li><a href="/en/chapters/chapter-21/21-16-uron-i-neuyazvimost.html">Life, damage, and temporary invulnerability</a></li><li><a href="/en/chapters/chapter-21/21-17-slozhnost-i-volny.html">How game complexity grows</a></li><li><a href="/en/chapters/chapter-21/21-18-sostoyaniya-igry.html">Menu, game, pause and completion</a></li><li><a href="/en/chapters/chapter-21/21-19-perezapusk.html">Restarting the game without restarting the program</a></li><li><a href="/en/chapters/chapter-21/21-20-animatsiya-vzryva.html">Explosion animation</a></li><li><a href="/en/chapters/chapter-21/21-21-zvukovye-effekty.html">Sounds of shooting, hitting, and explosion</a></li><li><a href="/en/chapters/chapter-21/21-22-zvyozdnyj-fon.html">Starry background and drawing order</a></li><li><a href="/en/chapters/chapter-21/21-23-otladka-shutera.html">How to find and fix errors in a shooter</a></li><li><a href="/en/chapters/chapter-21/21-24-testiruemost.html">How to make a game convenient for automated tests</a></li><li><a href="/en/chapters/chapter-21/21-25-finalnaya-arhitektura.html">Putting together the final version of the game</a></li><li><a href="/en/chapters/chapter-21/21-26-itogi-proekta.html">What we have built and how to develop the game further</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/21-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-01: Practice</a></li><li><a href="/en/practice/21-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-02: Practice</a></li><li><a href="/en/practice/21-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-03: Practice</a></li><li><a href="/en/practice/21-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-04: Practice</a></li><li><a href="/en/practice/21-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-06: Practice</a></li><li><a href="/en/practice/21-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-08: Practice</a></li><li><a href="/en/practice/21-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-09: Practice</a></li><li><a href="/en/practice/21-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-11: Practice</a></li><li><a href="/en/practice/21-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-13: Practice</a></li><li><a href="/en/practice/21-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-14: Practice</a></li><li><a href="/en/practice/21-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-15: Practice</a></li><li><a href="/en/practice/21-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-16: Practice</a></li><li><a href="/en/practice/21-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-17: Practice</a></li><li><a href="/en/practice/21-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-20: Practice</a></li><li><a href="/en/practice/21-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-25: Practice</a></li></ul><div class="sidebar-title">Source code</div><ul class="toc-list"><li><a href="../../../projects/pygame/space-shooter/space_shooter.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> space_shooter.py</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-21/21-09-arhitektura-proekta.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-21/21-09-arhitektura-proekta.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-21/index.html">Chapter 21</a> / Split the game into classes</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 21 · Project: Space Shooter</div>
+<h1>Dividing the game into classes</h1>
+<p class="lede">Five classes with clear responsibilities — instead of just global variables and lists.</p>
+<p>Historical code of sections 21.1–21.7 stores the ship, enemies, and bullets as separate variables
+    and lists <code class="inline">Rect</code>, and all the logic — directly in the body of the game loop. This works for a small game, but does not scale well: the more rules there are, the harder it is to understand which code is responsible for what. The final version divides the game into five classes with clear responsibilities.</p>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><div style="display:flex;justify-content:center"><div style="display:inline-block"><svg aria-label="Game owns all the game state and coordinates the other classes — it itself does not draw the enemy or move the bullet directly." data-diagram="uml-class" role="img" style="width:100%;height:auto;max-width:280px" viewbox="0 0 280 474" xmlns="http://www.w3.org/2000/svg"><rect fill="#EDE9FE" height="474" rx="2" stroke="#5B24F9" stroke-width="2" width="260" x="10" y="0"></rect><rect fill="#5B24F9" height="40" rx="0" width="260" x="10" y="0"></rect><text fill="#fff" font-family="'JetBrains Mono', monospace" font-size="16" font-weight="700" text-anchor="middle" x="140.0" y="26.0">Game</text><line stroke="#5B24F9" stroke-width="1.5" x1="10" x2="270" y1="40" y2="40"></line><text fill="#0D0230" font-family="'JetBrains Mono', monospace" font-size="13.5"><tspan x="26" y="62">screen</tspan></text><text fill="#0D0230" font-family="'JetBrains Mono', monospace" font-size="13.5"><tspan x="26" y="90">clock</tspan></text><text fill="#0D0230" font-family="'JetBrains Mono', monospace" font-size="13.5"><tspan x="26" y="118">assets</tspan></text><text fill="#0D0230" font-family="'JetBrains Mono', monospace" font-size="13.5"><tspan x="26" y="146">player</tspan></text><text fill="#0D0230" font-family="'JetBrains Mono', monospace" font-size="13.5"><tspan x="26" y="174">bullets</tspan></text><text fill="#0D0230" font-family="'JetBrains Mono', monospace" font-size="13.5"><tspan x="26" y="202">enemies</tspan></text><text fill="#0D0230" font-family="'JetBrains Mono', monospace" font-size="13.5"><tspan x="26" y="230">explosions</tspan></text><text fill="#0D0230" font-family="'JetBrains Mono', monospace" font-size="13.5"><tspan x="26" y="258">state</tspan></text><text fill="#0D0230" font-family="'JetBrains Mono', monospace" font-size="13.5"><tspan x="26" y="286">score</tspan></text><text fill="#0D0230" font-family="'JetBrains Mono', monospace" font-size="13.5"><tspan x="26" y="314">lives</tspan></text><line stroke="#5B24F9" stroke-width="1.5" x1="10" x2="270" y1="324" y2="324"></line><text fill="#5B24F9" font-family="'JetBrains Mono', monospace" font-size="13.5" font-weight="600"><tspan x="26" y="346">handle_events()</tspan></text><text fill="#5B24F9" font-family="'JetBrains Mono', monospace" font-size="13.5" font-weight="600"><tspan x="26" y="374">handle_input(dt)</tspan></text><text fill="#5B24F9" font-family="'JetBrains Mono', monospace" font-size="13.5" font-weight="600"><tspan x="26" y="402">update(dt)</tspan></text><text fill="#5B24F9" font-family="'JetBrains Mono', monospace" font-size="13.5" font-weight="600"><tspan x="26" y="430">render()</tspan></text><text fill="#5B24F9" font-family="'JetBrains Mono', monospace" font-size="13.5" font-weight="600"><tspan x="26" y="458">run()</tspan></text></svg></div></div><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">Game owns all the game state and coordinates the other classes — it itself does not draw the enemy or move the bullet directly.</figcaption></figure>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><div style="width:min(100%, 610px);margin:0 auto"><svg aria-label="Game stores one instance of Player." data-diagram="uml-relationship" role="img" style="width:100%;height:auto;max-width:610px" viewbox="0 0 610 152" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-18-arrowrelis" markerheight="14" markerwidth="16" orient="auto-start-reverse" refx="13" refy="6" viewbox="0 0 14 12"><path d="M1,1 L13,6 L1,11 z" fill="#FAFAFC" stroke="#5B24F9" stroke-width="1.5"></path></marker><marker id="en-svg-18-arrowrelhas" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#059669"></path></marker><marker id="en-svg-18-diamondrel" markerheight="7" markerwidth="11" orient="auto-start-reverse" refx="1" refy="5" viewbox="0 0 16 10"><path d="M1,5 L8,1 L15,5 L8,9 z" fill="#059669"></path></marker></defs><rect fill="#EDE9FE" height="72" rx="2" stroke="#0D0230" stroke-width="2" width="220" x="10" y="10.0"></rect><text fill="#0D0230" font-family="'JetBrains Mono', monospace" font-size="17" font-weight="700" text-anchor="middle"><tspan x="120.0" y="52">Game</tspan></text><rect fill="#DCFCE7" height="72" rx="2" stroke="#0D0230" stroke-width="2" width="220" x="370" y="10.0"></rect><text fill="#0D0230" font-family="'JetBrains Mono', monospace" font-size="17" font-weight="700" text-anchor="middle"><tspan x="480.0" y="52">Player</tspan></text><line marker-end="url(#en-svg-18-arrowrelhas)" marker-start="url(#en-svg-18-diamondrel)" stroke="#059669" stroke-width="2.5" x1="240" x2="368" y1="46" y2="46"></line><text fill="#059669" font-family="Sora, sans-serif" font-size="15" font-weight="700" letter-spacing="0.04em" text-anchor="middle" x="300.0" y="32">OWNS</text></svg></div><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">Game stores one instance of Player.</figcaption></figure>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><div style="width:min(100%, 610px);margin:0 auto"><svg aria-label="Game stores one pygame.sprite.Group each for Bullet, Enemy, and Explosion." data-diagram="uml-relationship" role="img" style="width:100%;height:auto;max-width:610px" viewbox="0 0 610 152" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-19-arrowrelis" markerheight="14" markerwidth="16" orient="auto-start-reverse" refx="13" refy="6" viewbox="0 0 14 12"><path d="M1,1 L13,6 L1,11 z" fill="#FAFAFC" stroke="#5B24F9" stroke-width="1.5"></path></marker><marker id="en-svg-19-arrowrelhas" markerheight="8" markerwidth="8" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#059669"></path></marker><marker id="en-svg-19-diamondrel" markerheight="7" markerwidth="11" orient="auto-start-reverse" refx="1" refy="5" viewbox="0 0 16 10"><path d="M1,5 L8,1 L15,5 L8,9 z" fill="#059669"></path></marker></defs><rect fill="#EDE9FE" height="72" rx="2" stroke="#0D0230" stroke-width="2" width="220" x="10" y="10.0"></rect><text fill="#0D0230" font-family="'JetBrains Mono', monospace" font-size="17" font-weight="700" text-anchor="middle"><tspan x="120.0" y="52">Game</tspan></text><rect fill="#DCFCE7" height="72" rx="2" stroke="#0D0230" stroke-width="2" width="220" x="370" y="10.0"></rect><text fill="#0D0230" font-family="'JetBrains Mono', monospace" font-size="17" font-weight="700" text-anchor="middle"><tspan x="480.0" y="52">Sprite groups</tspan></text><line marker-end="url(#en-svg-19-arrowrelhas)" marker-start="url(#en-svg-19-diamondrel)" stroke="#059669" stroke-width="2.5" x1="240" x2="368" y1="46" y2="46"></line><text fill="#059669" font-family="Sora, sans-serif" font-size="15" font-weight="700" letter-spacing="0.04em" text-anchor="middle" x="300.0" y="32">OWNS</text></svg></div><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">Game stores one pygame.sprite.Group each for Bullet, Enemy, and Explosion.</figcaption></figure>
+<p><code class="inline">Bullet</code>, <code class="inline">Enemy</code> and
+    <code class="inline">Explosion</code> — descendants <code class="inline">pygame.sprite.Sprite</code>
+    (section 20.19 has already shown why sprites are needed: the object gets <code class="inline">.image</code>
+    and <code class="inline">.rect</code>, which understand ready-made collision and group functions). Store them in <code class="inline">pygame.sprite.Group</code>, and not in the usual list, convenient because
+    for the same reason as in section 21.6: the group can delete the object itself (<code class="inline">.kill()</code>)
+    without the risk of "breaking" the iteration loop, and <code class="inline">pygame.sprite.groupcollide()</code>
+    (section 21.15) checks collisions between whole groups with a single call.</p>
+<div class="code-block">
+<div class="code-label"><span>fragment_game_init.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">class</span> Game:
+    <span class="tok-kw">def</span> __init__(self, *, rng=<span class="tok-kw">None</span>, debug=<span class="tok-kw">False</span>):
+        pygame.init()
+        self.screen = pygame.display.set_mode((WIDTH, HEIGHT))
+        self.clock = pygame.time.Clock()
+        self.assets = AssetStore(IMAGE_DIR, AUDIO_DIR)
+        self.rng = rng <span class="tok-kw">if</span> rng <span class="tok-kw">is</span> <span class="tok-kw">not</span> <span class="tok-kw">None</span> <span class="tok-kw">else</span> random.Random()
+
+        self.state = GameStatus.MENU
+        self.bullets = pygame.sprite.Group()
+        self.enemies = pygame.sprite.Group()
+        self.explosions = pygame.sprite.Group()
+        self.player = self._make_player()
+        self.score = <span class="tok-num">0</span>
+        self.lives = STARTING_LIVES</code></pre>
+</div>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">This is a sketch, not a complete file</div>
+<div class="callout-body">A complete, ready-to-run class <code class="inline">Game</code> — in the file <code class="inline">projects/pygame/space-shooter/space_shooter.py</code>, which thoroughly analyzes section 21.25.</div>
+</div>
+</div>
+<div class="callout callout-warning">
+<div>
+<div class="callout-title">This architecture is not a universal law</div>
+<div class="callout-body">Separation into Game/Player/Bullet/Enemy/Explosion — a convenient solution specifically for a project of this size, and not the only correct way to build any game. Section 20.8 already explained: different tools and projects can have very different architectures.</div>
+</div>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: draft of the Game class</div>
+<div class="nc-sub">Pygame opens a native Python window — run it locally in VS Code, PyCharm, or Jupyter</div>
+<div class="practice-inline-status" data-lesson-id="21-09">Practice runs locally</div>
+</div>
+<a class="nc-btn" href="/en/practice/21-09/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["21-09"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="21-09"]');
+        if (entry && entry.status === "completed-local" && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Done locally\u003c/strong> — result was not checked automatically";
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-21/21-08-polnyj-kod-itogi.html"><div class="dir">← Back</div><div class="lbl">First working version of the game</div></a><a class="next" href="/en/chapters/chapter-21/21-10-assety-i-zvuk.html"><div class="dir">Next →</div><div class="lbl">Game resources: graphics and sound</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

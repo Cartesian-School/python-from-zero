@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Chapter 9. Follow my command! — Python from Scratch — Cartesian School</title>
+<meta content="Until now, our programs have mainly executed commands one after another. Now we will teach them to choose which command to execute next. We will examine algorithms and control flow, how conditions create branches, and how Python makes decisions using True, False, and if/elif/else — and path together the first real game." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<style>
+  .chapter-hero {
+    background: radial-gradient(ellipse 900px 500px at 20% -20%, #2a1470 0%, var(--navy-900) 45%, var(--navy-950) 100%);
+    color: var(--color-text-inverse);
+    padding: var(--spacing-4xl) var(--spacing-2xl);
+  }
+  .chapter-hero-inner { max-width: 900px; margin: 0 auto; }
+  .chapter-num { display: flex; align-items: flex-start; gap: 8px; font-family: 'JetBrains Mono', monospace; color: var(--blue-300); font-size: 15px; margin-bottom: var(--spacing-sm); }
+  .chapter-num img { width: 22px; height: 22px; display: block; flex-shrink: 0; }
+  .chapter-hero h1 { color: white; font-size: 44px; max-width: 640px; }
+  .chapter-hero p { color: var(--gray-400); font-size: 18px; max-width: 560px; margin-top: var(--spacing-md); }
+  .chapter-meta { display: flex; gap: var(--spacing-xl); margin-top: var(--spacing-xl); font-size: 14px; color: var(--blue-300); flex-wrap: wrap; }
+  .section-list { max-width: 900px; margin: var(--spacing-2xl) auto; padding: 0 var(--spacing-2xl); }
+  .section-item { display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin-bottom: var(--spacing-sm); text-decoration: none; color: var(--color-text-primary); }
+  .section-item:hover { border-color: var(--color-brand-blue); }
+  .section-item > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .section-item .si-num { font-family: 'JetBrains Mono', monospace; color: var(--color-text-muted); font-size: 13px; margin-right: var(--spacing-md); }
+  .section-item .si-page { flex: none; margin-left: var(--spacing-md); font-family: 'JetBrains Mono', monospace; color: var(--color-text-muted); font-size: 13px; }
+  .chapter-intro { max-width: 900px; margin: var(--spacing-2xl) auto 0; padding: 0 var(--spacing-2xl); }
+  @media (max-width: 860px) { .chapter-hero h1 { font-size: 30px; } }
+</style>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-09/index.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-09/index.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-09/index.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-09/index.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-09/index.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Chapter 9. Follow my command! — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Until now, our programs have mainly executed commands one after another. Now we will teach them to choose which command to execute next. We will examine algorithms and control flow, how conditions create branches, and how Python makes decisions using True, False, and if/elif/else — and path together the first real game." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-09/index.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Chapter 9. Follow my command! — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Until now, our programs have mainly executed commands one after another. Now we will teach them to choose which command to execute next. We will examine algorithms and control flow, how conditions create branches, and how Python makes decisions using True, False, and if/elif/else — and path together the first real game." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Chapter 9. Follow my command! — Python from Scratch — Cartesian School","description":"Until now, our programs have mainly executed commands one after another. Now we will teach them to choose which command to execute next. We will examine algorithms and control flow, how conditions create branches, and how Python makes decisions using True, False, and if/elif/else — and path together the first real game.","url":"https://www.cartesianschool.org/en/chapters/chapter-09/index.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"chapter","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-09/index.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-09/index.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<nav class="mobile-nav-panel" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-09/index.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-09/index.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<div class="chapter-hero">
+<div class="chapter-hero-inner">
+<div class="chapter-num"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>CHAPTER 9 · PAGE 448</div>
+<h1>Execute my command!</h1>
+<p>Until now, our programs have mainly executed commands one after another. Now we will teach them to choose which command to execute next. We will examine algorithms and control flow, how conditions create branches, and how Python makes decisions using True, False, and if/elif/else — and path together the first real game.</p>
+<div class="chapter-meta"><span><svg aria-hidden="true" class="cs-icon cs-icon--timer"><use href="/assets/icons/cartesian/icons.svg#icon-timer"></use></svg> ~6–7 hours</span><span><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> algorithms · conditions · if/elif/else</span><span><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 24 practices</span><span><svg aria-hidden="true" class="cs-icon cs-icon--game"><use href="/assets/icons/cartesian/icons.svg#icon-game"></use></svg> 5 mini-projects</span></div>
+</div>
+</div>
+<div class="chapter-intro">
+</div>
+<div class="section-list">
+<a class="section-item" href="/en/chapters/chapter-09/09-07-algoritmy-i-komandy.html"><span><span class="si-num">9.1</span>Algorithms and commands</span><span class="si-page">449</span></a><a class="section-item" href="/en/chapters/chapter-09/09-08-tri-struktury-i-vetvlenie.html"><span><span class="si-num">9.2</span>Three algorithm structures and branching</span><span class="si-page">454</span></a><a class="section-item" href="/en/chapters/chapter-09/09-01-istina-ili-lozh.html"><span><span class="si-num">9.3</span>True or false</span><span class="si-page">460</span></a><a class="section-item" href="/en/chapters/chapter-09/09-02-sravnenie-i-reshenie.html"><span><span class="si-num">9.4</span>Compare and make a decision</span><span class="si-page">462</span></a><a class="section-item" href="/en/chapters/chapter-09/09-09-ravno-i-sravnenie-strok.html"><span><span class="si-num">9.5</span>The difference between = and ==, and how to compare strings</span><span class="si-page">465</span></a><a class="section-item" href="/en/chapters/chapter-09/09-10-cepochki-sravnenij.html"><span><span class="si-num">9.6</span>Comparison chains</span><span class="si-page">468</span></a><a class="section-item" href="/en/chapters/chapter-09/09-11-truthiness-i-none.html"><span><span class="si-num">9.7</span>Truthiness and None</span><span class="si-page">469</span></a><a class="section-item" href="/en/chapters/chapter-09/09-03-if-inache.html"><span><span class="si-num">9.8</span>If this happens — follow the command!</span><span class="si-page">472</span></a><a class="section-item" href="/en/chapters/chapter-09/09-12-elif-lestnica.html"><span><span class="si-num">9.9</span>elif — several options</span><span class="si-page">477</span></a><a class="section-item" href="/en/chapters/chapter-09/09-13-neskolko-if-protiv-elif.html"><span><span class="si-num">9.10</span>Several if ≠ if/elif/else</span><span class="si-page">481</span></a><a class="section-item" href="/en/chapters/chapter-09/09-14-and.html"><span><span class="si-num">9.11</span>and — all conditions together</span><span class="si-page">482</span></a><a class="section-item" href="/en/chapters/chapter-09/09-15-or.html"><span><span class="si-num">9.12</span>or — at least one</span><span class="si-page">484</span></a><a class="section-item" href="/en/chapters/chapter-09/09-16-not.html"><span><span class="si-num">9.13</span>not — we reverse the condition</span><span class="si-page">486</span></a><a class="section-item" href="/en/chapters/chapter-09/09-04-neskolko-uslovij.html"><span><span class="si-num">9.14</span>More than one condition!</span><span class="si-page">487</span></a><a class="section-item" href="/en/chapters/chapter-09/09-17-short-circuit.html"><span><span class="si-num">9.15</span>Short-circuit: Python sometimes gets lazy</span><span class="si-page">489</span></a><a class="section-item" href="/en/chapters/chapter-09/09-18-in-not-in.html"><span><span class="si-num">9.16</span>in / not in as a condition</span><span class="si-page">492</span></a><a class="section-item" href="/en/chapters/chapter-09/09-19-is-vs-ravno.html"><span><span class="si-num">9.17</span>is vs ==</span><span class="si-page">493</span></a><a class="section-item" href="/en/chapters/chapter-09/09-20-vlozhennye-uslovija.html"><span><span class="si-num">9.18</span>Nested conditions</span><span class="si-page">495</span></a><a class="section-item" href="/en/chapters/chapter-09/09-21-proektirovanie-uslovij.html"><span><span class="si-num">9.19</span>Designing the condition</span><span class="si-page">497</span></a><a class="section-item" href="/en/chapters/chapter-09/09-22-otladka-logiki.html"><span><span class="si-num">9.20</span>Debugging logical errors</span><span class="si-page">500</span></a><a class="section-item" href="/en/chapters/chapter-09/09-05-mini-proekt-ugadaj-chislo.html"><span><span class="si-num">9.21</span>Mini-project — "Guess the Number"</span><span class="si-page">503</span></a><a class="section-item" href="/en/chapters/chapter-09/09-23-mini-proekt-klub-i-pogoda.html"><span><span class="si-num">9.22</span>Mini-projects — club and weather</span><span class="si-page">508</span></a><a class="section-item" href="/en/chapters/chapter-09/09-24-mini-proekt-ocenki-i-komandy.html"><span><span class="si-num">9.23</span>Mini-projects — grades and commands</span><span class="si-page">510</span></a><a class="section-item" href="/en/chapters/chapter-09/09-06-nakoplenie-uslovij-itogi.html"><span><span class="si-num">9.24</span>Conditions accumulate and results</span><span class="si-page">512</span></a><a class="section-item" href="/en/chapters/chapter-09/09-06-nakoplenie-uslovij-itogi.html#itogi"><span><span class="si-num"></span>Results</span></a>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

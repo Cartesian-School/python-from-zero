@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Saving and loading JSON — Python from Scratch — Cartesian School</title>
+<meta content="The drawing document is saved and loaded as JSON — Canvas does not export itself to PNG directly." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-18/18-30-sohranenie-json.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-18/18-30-sohranenie-json.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-18/18-30-sohranenie-json.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-18/18-30-sohranenie-json.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-18/18-30-sohranenie-json.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Saving and loading JSON — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="The drawing document is saved and loaded as JSON — Canvas does not export itself to PNG directly." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-18/18-30-sohranenie-json.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Saving and loading JSON — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="The drawing document is saved and loaded as JSON — Canvas does not export itself to PNG directly." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Saving and loading JSON — Python from Scratch — Cartesian School","description":"The drawing document is saved and loaded as JSON — Canvas does not export itself to PNG directly.","url":"https://www.cartesianschool.org/en/chapters/chapter-18/18-30-sohranenie-json.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-18/18-30-sohranenie-json.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-18/18-30-sohranenie-json.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 18 · Drawing</div><ul class="toc-list"><li><a href="/en/chapters/chapter-18/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-18/18-01-obyasnenie-nachalo.html">What are we building? Getting started</a></li><li><a href="/en/chapters/chapter-18/18-02-ekran-holst.html">Screen and canvas (Canvas)</a></li><li><a href="/en/chapters/chapter-18/18-03-menu-parametry.html">Toolbar and options</a></li><li><a href="/en/chapters/chapter-18/18-04-mysh-linii.html">Mouse position and drawing lines</a></li><li><a href="/en/chapters/chapter-18/18-05-figury.html">Squares, rectangles, circles, and ovals</a></li><li><a href="/en/chapters/chapter-18/18-06-razmer-cveta.html">Choose size and color</a></li><li><a href="/en/chapters/chapter-18/18-07-polnaya-programma-itogi.html">First complete program</a></li><li><a href="/en/chapters/chapter-18/18-08-mentalnaya-model.html">Canvas stores objects, not pixels</a></li><li><a href="/en/chapters/chapter-18/18-09-sistema-koordinat.html">Coordinate system Canvas</a></li><li><a href="/en/chapters/chapter-18/18-10-item-id.html">Item ID: that returns create_*</a></li><li><a href="/en/chapters/chapter-18/18-11-tegi.html">Tags: grouping and selecting elements</a></li><li><a href="/en/chapters/chapter-18/18-12-zhest-myshi.html">Life cycle of a mouse gesture</a></li><li><a href="/en/chapters/chapter-18/18-13-sostoyanie-risovaniya.html">Drawing state</a></li><li><a href="/en/chapters/chapter-18/18-14-karandash.html">Pencil: continuous stroke</a></li><li><a href="/en/chapters/chapter-18/18-15-instrument-liniya.html">"Line" tool</a></li><li><a href="/en/chapters/chapter-18/18-16-geometriya-pryamougolnika.html">Geometry of a rectangle</a></li><li><a href="/en/chapters/chapter-18/18-17-geometriya-ovala.html">Oval geometry</a></li><li><a href="/en/chapters/chapter-18/18-18-zhivoe-prevyu.html">Live preview: coords()</a></li><li><a href="/en/chapters/chapter-18/18-19-redaktirovanie-elementov.html">itemconfig, move, delete</a></li><li><a href="/en/chapters/chapter-18/18-20-poryadok-sloev.html">Order of overlay</a></li><li><a href="/en/chapters/chapter-18/18-21-sistema-cveta.html">Color system</a></li><li><a href="/en/chapters/chapter-18/18-22-tolschina-kisti.html">Brush thickness</a></li><li><a href="/en/chapters/chapter-18/18-23-lastik.html">Eraser</a></li><li><a href="/en/chapters/chapter-18/18-24-otmena-deystviy.html">Undo actions (Undo)</a></li><li><a href="/en/chapters/chapter-18/18-25-povtor-deystviy.html">Repeating actions (Redo)</a></li><li><a href="/en/chapters/chapter-18/18-26-ochistka-holsta.html">Clearing the canvas</a></li><li><a href="/en/chapters/chapter-18/18-27-goryachie-klavishi.html">Hotkeys</a></li><li><a href="/en/chapters/chapter-18/18-28-stroka-sostoyaniya.html">Status line</a></li><li><a href="/en/chapters/chapter-18/18-29-arhitektura-paintapp.html">Architecture PaintApp</a></li><li><a class="active" href="/en/chapters/chapter-18/18-30-sohranenie-json.html">Saving and loading JSON</a></li><li><a href="/en/chapters/chapter-18/18-31-debug-labs.html">Debug Labs</a></li><li><a href="/en/chapters/chapter-18/18-32-paint-pro-itogi.html">Paint Pro — chapter summary</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/18-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-02: Practice</a></li><li><a href="/en/practice/18-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-03: Practice</a></li><li><a href="/en/practice/18-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-04: Practice</a></li><li><a href="/en/practice/18-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-05: Practice</a></li><li><a href="/en/practice/18-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-06: Practice</a></li><li><a href="/en/practice/18-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-07: Practice</a></li><li><a href="/en/practice/18-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-09: Practice</a></li><li><a href="/en/practice/18-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-10: Practice</a></li><li><a href="/en/practice/18-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-11: Practice</a></li><li><a href="/en/practice/18-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-12: Practice</a></li><li><a href="/en/practice/18-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-13: Practice</a></li><li><a href="/en/practice/18-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-14: Practice</a></li><li><a href="/en/practice/18-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-15: Practice</a></li><li><a href="/en/practice/18-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-16: Practice</a></li><li><a href="/en/practice/18-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-17: Practice</a></li><li><a href="/en/practice/18-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-18: Practice</a></li><li><a href="/en/practice/18-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-19: Practice</a></li><li><a href="/en/practice/18-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-20: Practice</a></li><li><a href="/en/practice/18-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-21: Practice</a></li><li><a href="/en/practice/18-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-22: Practice</a></li><li><a href="/en/practice/18-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-23: Practice</a></li><li><a href="/en/practice/18-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-24: Practice</a></li><li><a href="/en/practice/18-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-25: Practice</a></li><li><a href="/en/practice/18-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-26: Practice</a></li><li><a href="/en/practice/18-27/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-27: Practice</a></li><li><a href="/en/practice/18-28/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-28: Practice</a></li><li><a href="/en/practice/18-29/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-29: Practice</a></li><li><a href="/en/practice/18-30/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-30: Practice</a></li><li><a href="/en/practice/18-31/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-31: Practice</a></li><li><a href="/en/practice/18-32/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 18-32: Practice</a></li></ul><div class="sidebar-title">Source code</div><ul class="toc-list"><li><a href="../../../projects/tkinter/paint-app/paint_app_basic.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> paint_app_basic.py — first prototype (18.7)</a></li><li><a href="../../../projects/tkinter/paint-app/paint_app.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> paint_app.py — final version Pro (18.32)</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-18/18-30-sohranenie-json.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-18/18-30-sohranenie-json.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-18/index.html">Chapter 18</a> / Saving and loading</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 18 · Finishing touches</div>
+<h1>Saving and loading JSON</h1>
+<p class="lede">Not the image, but the document of shapes is saved — Canvas can rebuild the canvas from it at any moment.</p>
+<h2>Canvas does not save the drawing as a file — the document saves it</h2>
+<p>Important honest disclaimer: <code class="inline">Canvas</code> itself can't
+    export itself as an ordinary PNG or JPEG — reliable cross-platform raster export
+    needs extra dependencies and is beyond the scope of this chapter. Instead, we save
+    DOCUMENT — list of shapes, from which Canvas is already built via
+    <code class="inline">render_document()</code> (section 18.29):</p>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><div style="display:flex;flex-direction:column;align-items:center"><div data-diagram-node="pipeline" style="min-width:220px;max-width:340px;padding:14px 20px;border-radius:4px;background:#EDE9FE;border:2px solid #5B24F9;text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:#5B24F9">document: list[Shape]</div></div><div style="display:flex;flex-direction:column;align-items:center;margin:2px 0"><span style="font-size:20px;color:#B9A0FC">↓</span></div><div data-diagram-node="pipeline" style="min-width:220px;max-width:340px;padding:14px 20px;border-radius:4px;background:#E5E7EB;border:2px solid #0D0230;text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:#0D0230">save_document()</div></div><div style="display:flex;flex-direction:column;align-items:center;margin:2px 0"><span style="font-size:20px;color:#B9A0FC">↓</span></div><div data-diagram-node="pipeline" style="min-width:220px;max-width:340px;padding:14px 20px;border-radius:4px;background:#EDE9FE;border:2px solid #5B24F9;text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:#5B24F9">A JSON file on disk</div></div></div><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:12px">Saving.</figcaption></figure>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><div style="display:flex;flex-direction:column;align-items:center"><div data-diagram-node="pipeline" style="min-width:220px;max-width:340px;padding:14px 20px;border-radius:4px;background:#EDE9FE;border:2px solid #5B24F9;text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:#5B24F9">A JSON file on disk</div></div><div style="display:flex;flex-direction:column;align-items:center;margin:2px 0"><span style="font-size:20px;color:#B9A0FC">↓</span></div><div data-diagram-node="pipeline" style="min-width:220px;max-width:340px;padding:14px 20px;border-radius:4px;background:#E5E7EB;border:2px solid #0D0230;text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:#0D0230">load_document()</div></div><div style="display:flex;flex-direction:column;align-items:center;margin:2px 0"><span style="font-size:20px;color:#B9A0FC">↓</span></div><div data-diagram-node="pipeline" style="min-width:220px;max-width:340px;padding:14px 20px;border-radius:4px;background:#EDE9FE;border:2px solid #5B24F9;text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:#5B24F9">document: list[Shape]</div></div><div style="display:flex;flex-direction:column;align-items:center;margin:2px 0"><span style="font-size:20px;color:#B9A0FC">↓</span></div><div data-diagram-node="pipeline" style="min-width:220px;max-width:340px;padding:14px 20px;border-radius:4px;background:#E5E7EB;border:2px solid #0D0230;text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:#0D0230">render_document()</div></div><div style="display:flex;flex-direction:column;align-items:center;margin:2px 0"><span style="font-size:20px;color:#B9A0FC">↓</span></div><div data-diagram-node="pipeline" style="min-width:220px;max-width:340px;padding:14px 20px;border-radius:4px;background:#EDE9FE;border:2px solid #5B24F9;text-align:center"><div style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;color:#5B24F9">Canvas</div></div></div><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:12px">Loading — must always end with a redraw, not just file reading.</figcaption></figure>
+<div class="code-block">
+<div class="code-label"><span>drawing.json</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>{
+  "version": 1,
+  "canvas": {"background": "#ffffff"},
+  "items": [
+    {
+      "kind": "line",
+      "coords": [34, 52, 180, 90],
+      "color": "#2563eb",
+      "width": 4
+    },
+    {
+      "kind": "rectangle",
+      "coords": [80, 120, 220, 210],
+      "color": "#dc2626",
+      "width": 3
+    }
+  ]
+}
+</code></pre>
+</div>
+<div class="code-block">
+<div class="code-label"><span>sohranenie_json.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> save_document(self):
+    path_str = filedialog.asksaveasfilename(
+        defaultextension=<span class="tok-str">".json"</span>, filetypes=[(<span class="tok-str">'Drawing JSON'</span>, <span class="tok-str">"*.json"</span>)]
+    )
+    <span class="tok-kw">if</span> <span class="tok-kw">not</span> path_str:  <span class="tok-com"># user clicked "Cancel" — path_str == ""</span>
+        <span class="tok-kw">return</span>
+    data = {
+        <span class="tok-str">"version"</span>: <span class="tok-num">1</span>,
+        <span class="tok-str">"canvas"</span>: {<span class="tok-str">"background"</span>: CANVAS_BG},
+        <span class="tok-str">"items"</span>: [shape.to_dict() <span class="tok-kw">for</span> shape <span class="tok-kw">in</span> self.document],
+    }
+    Path(path_str).write_text(json.dumps(data, ensure_ascii=<span class="tok-kw">False</span>, indent=<span class="tok-num">2</span>), encoding=<span class="tok-str">"utf-8"</span>)</code></pre>
+</div>
+<figure style="margin:24px 0">
+<img alt="Real window: drawing with several figures directly before saving" src="/assets/img/chapter-18/output/saved-document.png" style="width:100%;height:auto;border-radius:var(--radius-lg,20px);border:1px solid var(--color-border-default,#ddd);display:block" width="420"/>
+<figcaption style="text-align:center;font-size:13px;color:var(--color-text-muted,#6B6B7D);margin-top:8px">Real window: picture before Ctrl+S — the same document will appear in the JSON-file.</figcaption>
+</figure>
+<figure style="margin:24px 0">
+<img alt="Real window: the same drawing restored after loading JSON in a new session" src="/assets/img/chapter-18/output/loaded-document.png" style="width:100%;height:auto;border-radius:var(--radius-lg,20px);border:1px solid var(--color-border-default,#ddd);display:block" width="420"/>
+<figcaption style="text-align:center;font-size:13px;color:var(--color-text-muted,#6B6B7D);margin-top:8px">Real window: the same picture after Ctrl+O in another program run — restored from JSON, not from the memory of the previous process.</figcaption>
+</figure>
+<div class="callout callout-warning">
+<div>
+<div class="callout-title">Canceling the dialog is not an error but a normal path</div>
+<div class="callout-body">AND <code class="inline">asksaveasfilename()</code>, and <code class="inline">askopenfilename()</code> return an empty string <code class="inline">""</code>, if the user pressed “Cancel” — not <code class="inline">None</code> and do not raise an exception. Your code must check this BEFORE passing the path to <code class="inline">Path(...)</code>: <code class="inline">Path("")</code> — a valid but meaningless object pointing to the current directory, not to the file the user selected.</div>
+</div>
+</div>
+<h2 id="povrezhdennyj-fajl">What if the file is corrupted?</h2>
+<p>User opens a file — which means they can choose anything: someone else's JSON, an image,
+    an unfinished file after a crash, manually edited drawing with a typo. Chapter 15
+    (section 15.25) already showed that <code class="inline">json.load()</code> reports this
+    through <code class="inline">json.JSONDecodeError</code>. Here, several more features are added to it: key <code class="inline">"items"</code> may not exist at all, a shape may lack a field, and the color may be a string unknown to Tk.</p>
+<p>It is important not just to 'not fall,' but to not lose the drawing that the user has already worked on.
+    Therefore, the loading parses the file into <strong>local</strong> list and replaces the document only when the parsing entirely succeeded:</p>
+<div class="code-block">
+<div class="code-label"><span>zagruzka_bezopasno.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> load_from_path(self, path):
+    <span class="tok-kw">try</span>:
+        data = json.loads(path.read_text(encoding=<span class="tok-str">"utf-8"</span>))
+        shapes = [Shape.from_dict(item) <span class="tok-kw">for</span> item <span class="tok-kw">in</span> data[<span class="tok-str">"items"</span>]]
+        <span class="tok-kw">for</span> shape <span class="tok-kw">in</span> shapes:
+            self.canvas.winfo_rgb(shape.color)   <span class="tok-com"># color exists?</span>
+    <span class="tok-kw">except</span> json.JSONDecodeError <span class="tok-kw">as</span> exc:
+        messagebox.showerror(<span class="tok-str">'Failed to open file'</span>, <span class="tok-str">f"</span><span class="tok-str">This is not a correct JSON.\n</span>{exc}<span class="tok-str">"</span>)
+        <span class="tok-kw">return</span>
+    <span class="tok-kw">except</span> (KeyError, TypeError, ValueError, tk.TclError) <span class="tok-kw">as</span> exc:
+        messagebox.showerror(<span class="tok-str">'Failed to open file'</span>, <span class="tok-str">f"</span><span class="tok-str">This is not a saved drawing.\n</span>{exc}<span class="tok-str">"</span>)
+        <span class="tok-kw">return</span>
+
+    <span class="tok-com"># Parsing succeeded — only now do we change the application state.</span>
+    self.document = shapes
+    self.undo_stack.clear()
+    self.redo_stack.clear()
+    self.render_document()</code></pre>
+</div>
+<div class="callout callout-warning">
+<div>
+<div class="callout-title">First parse, then replace — not the other way around</div>
+<div class="callout-body">The temptation to write <code class="inline">self.document = [...]</code> immediately, and <code class="inline">try</code> hang only on <code class="inline">json.loads()</code>. Then a file with an unknown color will be parsed, the document will already be replaced — and it will crash <code class="inline">render_document()</code>. Result: the previous drawing is lost, the undo history is cleared, and every subsequent attempt to draw anything falls again because the redraw each time hits the same bad shape. Checking BEFORE assignment requires one extra variable and saves the user's work.</div>
+</div>
+</div>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">Only the canvas can check color</div>
+<div class="callout-body"><code class="inline">Shape</code> deliberately knows nothing about Tkinter (section 18.29), so it cannot check the color string — for it <code class="inline">"#2563eb"</code> and <code class="inline">"не-цвет"</code> equally similar to color. But <code class="inline">canvas.winfo_rgb(color)</code> asks Tk itself and raises <code class="inline">TclError</code>, if there is no such color. The separation of duties is preserved: the model checks the structure, the canvas — what relates to drawing.</div>
+</div>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: saving and loading a drawing in JSON</div>
+<div class="nc-sub">Module tkinter opens a native Python window — run locally in VS Code, PyCharm or Jupyter</div>
+<div class="practice-inline-status" data-lesson-id="18-30">Practice runs locally</div>
+</div>
+<a class="nc-btn" href="/en/practice/18-30/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["18-30"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="18-30"]');
+        if (entry && entry.status === "completed-local" && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Done locally\u003c/strong> — result was not checked automatically";
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-18/18-29-arhitektura-paintapp.html"><div class="dir">← Back</div><div class="lbl">Architecture PaintApp</div></a><a class="next" href="/en/chapters/chapter-18/18-31-debug-labs.html"><div class="dir">Next →</div><div class="lbl">Debug Labs</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

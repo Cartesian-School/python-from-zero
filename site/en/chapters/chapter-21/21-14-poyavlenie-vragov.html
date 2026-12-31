@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>How enemies appear — Python from Scratch — Cartesian School</title>
+<meta content="Enemy spawn timer in seconds with retention of leftover time beyond the interval, safe spawn coordinates, and two types of enemies." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-21/21-14-poyavlenie-vragov.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-21/21-14-poyavlenie-vragov.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-21/21-14-poyavlenie-vragov.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-21/21-14-poyavlenie-vragov.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-21/21-14-poyavlenie-vragov.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="How enemies appear — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Enemy spawn timer in seconds with retention of leftover time beyond the interval, safe spawn coordinates, and two types of enemies." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-21/21-14-poyavlenie-vragov.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="How enemies appear — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Enemy spawn timer in seconds with retention of leftover time beyond the interval, safe spawn coordinates, and two types of enemies." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"How enemies appear — Python from Scratch — Cartesian School","description":"Enemy spawn timer in seconds with retention of leftover time beyond the interval, safe spawn coordinates, and two types of enemies.","url":"https://www.cartesianschool.org/en/chapters/chapter-21/21-14-poyavlenie-vragov.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-21/21-14-poyavlenie-vragov.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-21/21-14-poyavlenie-vragov.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 21 · Space Shooter</div><ul class="toc-list"><li><a href="/en/chapters/chapter-21/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-21/21-01-igra-import-init.html">Game plan and project preparation</a></li><li><a href="/en/chapters/chapter-21/21-02-cikl-korabl.html">Game loop and player’s ship</a></li><li><a href="/en/chapters/chapter-21/21-03-dvizhenie-vragi.html">Ship movement and enemy appearance</a></li><li><a href="/en/chapters/chapter-21/21-04-strelba.html">Shooting: creating and moving bullets</a></li><li><a href="/en/chapters/chapter-21/21-05-tablo-scheta.html">Score and information on the screen</a></li><li><a href="/en/chapters/chapter-21/21-06-unichtozhenie.html">Hits and collisions</a></li><li><a href="/en/chapters/chapter-21/21-07-game-over.html">Game over and "Game Over" screen</a></li><li><a href="/en/chapters/chapter-21/21-08-polnyj-kod-itogi.html">First working version of the game</a></li><li><a href="/en/chapters/chapter-21/21-09-arhitektura-proekta.html">Dividing the game into classes</a></li><li><a href="/en/chapters/chapter-21/21-10-assety-i-zvuk.html">Game resources: graphics and sound</a></li><li><a href="/en/chapters/chapter-21/21-11-vector2-tochnoe-dvizhenie.html">Precise movement with Vector2</a></li><li><a href="/en/chapters/chapter-21/21-12-igrovoe-pole-i-hud.html">Game field and player interface</a></li><li><a href="/en/chapters/chapter-21/21-13-skorostrelnost.html">Firing rate and interval between shots</a></li><li><a class="active" href="/en/chapters/chapter-21/21-14-poyavlenie-vragov.html">How enemies appear</a></li><li><a href="/en/chapters/chapter-21/21-15-stolknoveniya-i-schet.html">Hits on enemies and scoring points</a></li><li><a href="/en/chapters/chapter-21/21-16-uron-i-neuyazvimost.html">Life, damage, and temporary invulnerability</a></li><li><a href="/en/chapters/chapter-21/21-17-slozhnost-i-volny.html">How game complexity grows</a></li><li><a href="/en/chapters/chapter-21/21-18-sostoyaniya-igry.html">Menu, game, pause and completion</a></li><li><a href="/en/chapters/chapter-21/21-19-perezapusk.html">Restarting the game without restarting the program</a></li><li><a href="/en/chapters/chapter-21/21-20-animatsiya-vzryva.html">Explosion animation</a></li><li><a href="/en/chapters/chapter-21/21-21-zvukovye-effekty.html">Sounds of shooting, hitting, and explosion</a></li><li><a href="/en/chapters/chapter-21/21-22-zvyozdnyj-fon.html">Starry background and drawing order</a></li><li><a href="/en/chapters/chapter-21/21-23-otladka-shutera.html">How to find and fix errors in a shooter</a></li><li><a href="/en/chapters/chapter-21/21-24-testiruemost.html">How to make a game convenient for automated tests</a></li><li><a href="/en/chapters/chapter-21/21-25-finalnaya-arhitektura.html">Putting together the final version of the game</a></li><li><a href="/en/chapters/chapter-21/21-26-itogi-proekta.html">What we have built and how to develop the game further</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/21-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-01: Practice</a></li><li><a href="/en/practice/21-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-02: Practice</a></li><li><a href="/en/practice/21-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-03: Practice</a></li><li><a href="/en/practice/21-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-04: Practice</a></li><li><a href="/en/practice/21-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-06: Practice</a></li><li><a href="/en/practice/21-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-08: Practice</a></li><li><a href="/en/practice/21-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-09: Practice</a></li><li><a href="/en/practice/21-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-11: Practice</a></li><li><a href="/en/practice/21-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-13: Practice</a></li><li><a href="/en/practice/21-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-14: Practice</a></li><li><a href="/en/practice/21-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-15: Practice</a></li><li><a href="/en/practice/21-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-16: Practice</a></li><li><a href="/en/practice/21-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-17: Practice</a></li><li><a href="/en/practice/21-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-20: Practice</a></li><li><a href="/en/practice/21-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-25: Practice</a></li></ul><div class="sidebar-title">Source code</div><ul class="toc-list"><li><a href="../../../projects/pygame/space-shooter/space_shooter.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> space_shooter.py</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-21/21-14-poyavlenie-vragov.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-21/21-14-poyavlenie-vragov.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-21/index.html">Chapter 21</a> / How enemies appear</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 21 · Project: Space Shooter</div>
+<h1>How enemies appear</h1>
+<p class="lede">Spawn timer in seconds — with the same while-loop accumulator as the animation timer in chapter 20.</p>
+<p>In section 21.3 we already measured the time until the next enemy in seconds: the timer decreased by
+    <code class="inline">dt</code> each frame, and when triggered it added the interval again, rather than
+    assigning it — so the remainder was not lost. Now let's apply the same principle in the final
+    game architecture and make the timer suitable for an interval that changes along with
+    the difficulty.</p>
+<div class="code-block">
+<div class="code-label"><span>fragment_spawn_timer.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>self.spawn_timer -= dt
+<span class="tok-kw">while</span> self.spawn_timer &lt;= <span class="tok-num">0.0</span>:
+    self._spawn_enemy()
+    self.spawn_timer += enemy_appearance_interval(self.score)</code></pre>
+</div>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">Two independent mechanisms, not one</div>
+<div class="callout-body"><code class="inline">self.spawn_timer += enemy_appearance_interval(self.score)</code> — what you need on each frame: the time left over from the interval isn't discarded but carried over to the next enemy, just as in section 21.3 and like the animation timer in section 20.23. This remainder carrying also works with ordinary <code class="inline">if</code> — it does not require <code class="inline">while</code>. Itself <code class="inline">while</code> needed for something else: if one processed step lasted longer than several enemy spawn intervals at once, it would honestly create several enemies in a row in one call, and <code class="inline">if</code> would have advanced the appearance of only one enemy and silently lost all other accumulated time.</div>
+</div>
+</div>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">In this particular game, the second case has not occurred yet</div>
+<div class="callout-body">The final version of the game limits <code class="inline">dt</code> value <code class="inline">MAX_DT = 0.05</code> seconds before each update (protection against a jump after debugger pause or OS hang), and the lower boundary of enemy spawn interval — <code class="inline">MIN_SPAWN_INTERVAL = 0.35</code> seconds: even the longest allowed frame is shorter than any possible interval between enemies. That means the body <code class="inline">while</code> in this game, it never runs more than once per frame right now — and written with <code class="inline">if</code> code would behave exactly the same here. <code class="inline">while</code> left as a more general and reliable method: it will not break if later MAX_DT is increased or the enemy spawn interval is reduced more than now, and <code class="inline">if</code> in this case it would have to be changed.</div>
+</div>
+</div>
+<h2>Exactly where the enemy appears</h2>
+<p>Coordinate X must ensure that the enemy fully fits inside the game field —
+    without partial "cutting" at the edge:</p>
+<div class="code-block">
+<div class="code-label"><span>fragment_spawn_x.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> enemy_spawn_x(rng, enemy_width, pole):
+    left, rights = pole.left, pole.right - enemy_width
+    <span class="tok-kw">if</span> rights &lt;= left:
+        <span class="tok-kw">return</span> <span class="tok-fn">float</span>(left)
+    <span class="tok-kw">return</span> rng.uniform(left, rights)</code></pre>
+</div>
+<p>This is a separate, pure function — it takes <code class="inline">rng</code> as an explicit argument
+    (section 21.24 explains why), and does not refer to a global <code class="inline">random</code>
+    directly, so it is convenient to test without running the whole game.</p>
+<h2>Two types of enemies</h2>
+<figure style="margin:24px 0">
+<img alt="Real window: several enemies of different sizes and colors descend the game field in a group" src="/assets/img/chapter-21/output/08-enemy-wave.png" style="width:100%;height:auto;border-radius:var(--radius-lg,20px);border:1px solid var(--color-border-default,#ddd);display:block" width="320"/>
+<figcaption style="text-align:center;font-size:13px;color:var(--color-text-muted,#6B6B7D);margin-top:8px">Real window — wave of enemies: small fast scouts and larger fighters appear mixed.</figcaption>
+</figure>
+<div style="overflow-x:auto;margin:20px 0">
+<table class="compare-table">
+<thead><tr><th></th><th>Scout (scout)</th><th>Fighter (fighter)</th></tr></thead>
+<tbody><tr><td>Speed</td><td>Above</td><td>Below</td></tr><tr><td>Size</td><td>Less</td><td>More</td></tr><tr><td>Points for destruction</td><td>100</td><td>200</td></tr><tr><td>Appearance probability</td><td>Above, at the start of the game</td><td>Grows together with the score (section 21.17)</td></tr></tbody>
+</table>
+</div>
+<div class="code-block">
+<div class="code-label"><span>fragment_enemy_spec.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>@dataclass(frozen=<span class="tok-kw">True</span>)
+<span class="tok-kw">class</span> EnemySpec:
+    name: <span class="tok-fn">str</span>
+    base_speed: <span class="tok-fn">float</span>
+    points: <span class="tok-fn">int</span>
+    image_key: <span class="tok-fn">str</span>
+
+ENEMY_SPECS = {
+    <span class="tok-str">"scout"</span>: EnemySpec(<span class="tok-str">"scout"</span>, base_speed=<span class="tok-num">150.0</span>, points=<span class="tok-num">100</span>, image_key=<span class="tok-str">"enemy_scout"</span>),
+    <span class="tok-str">"fighter"</span>: EnemySpec(<span class="tok-str">"fighter"</span>, base_speed=<span class="tok-num">85.0</span>, points=<span class="tok-num">200</span>, image_key=<span class="tok-str">"enemy_fighter"</span>),
+}</code></pre>
+</div>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">EnemySpec describes a type, not an individual enemy</div>
+<div class="callout-body"><code class="inline">@dataclass</code> from chapter 14 automatically creates a constructor for four fields. Parameter <code class="inline">frozen=True</code> prohibits changing these fields after the object is created: the general specification scout or fighter remains unchanged, while coordinates and current speed are stored in each instance <code class="inline">Enemy</code>. To add an enemy type in exercise 21.25, create a new <code class="inline">EnemySpec</code>, do not change the existing one.</div>
+</div>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: enemy spawn timer</div>
+<div class="nc-sub">Checked directly in the browser — installing Pygame is not required</div>
+<div class="practice-inline-status" data-lesson-id="21-14">Practice runs locally</div>
+</div>
+<a class="nc-btn" href="/en/practice/21-14/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["21-14"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="21-14"]');
+        if (entry && entry.status === "completed-local" && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Done locally\u003c/strong> — result was not checked automatically";
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-21/21-13-skorostrelnost.html"><div class="dir">← Back</div><div class="lbl">Firing rate and interval between shots</div></a><a class="next" href="/en/chapters/chapter-21/21-15-stolknoveniya-i-schet.html"><div class="dir">Next →</div><div class="lbl">Hits on enemies and scoring points</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

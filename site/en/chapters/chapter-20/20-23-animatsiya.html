@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Sprite animation: frames and sprite sheet — Python from Scratch — Cartesian School</title>
+<meta content="Sprite sheets, subsurface() and own animation timer, independent from the game's frame rate." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-20/20-23-animatsiya.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-20/20-23-animatsiya.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-20/20-23-animatsiya.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-20/20-23-animatsiya.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-20/20-23-animatsiya.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Sprite animation: frames and sprite sheet — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Sprite sheets, subsurface() and own animation timer, independent from the game&#x27;s frame rate." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-20/20-23-animatsiya.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Sprite animation: frames and sprite sheet — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Sprite sheets, subsurface() and own animation timer, independent from the game&#x27;s frame rate." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Sprite animation: frames and sprite sheet — Python from Scratch — Cartesian School","description":"Sprite sheets, subsurface() and own animation timer, independent from the game's frame rate.","url":"https://www.cartesianschool.org/en/chapters/chapter-20/20-23-animatsiya.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-20/20-23-animatsiya.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-20/20-23-animatsiya.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 20 · Pygame</div><ul class="toc-list"><li><a href="/en/chapters/chapter-20/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-20/20-01-chto-takoe-pygame.html">Pygame and pygame-ce</a></li><li><a href="/en/chapters/chapter-20/20-02-igrovoj-ekran.html">Window and game loop</a></li><li><a href="/en/chapters/chapter-20/20-03-personazhi.html">First game objects</a></li><li><a href="/en/chapters/chapter-20/20-04-peremeshenie-klavishi.html">Keyboard control</a></li><li><a href="/en/chapters/chapter-20/20-05-mini-proekt-myach-itogi.html">Mini-project: bouncing ball</a></li><li><a href="/en/chapters/chapter-20/20-06-mir-gejmdeva.html">How game development works</a></li><li><a href="/en/chapters/chapter-20/20-07-zhanry-igr.html">Genres and game mechanics</a></li><li><a href="/en/chapters/chapter-20/20-08-dvizhok-ili-biblioteka.html">Library, framework, engine</a></li><li><a href="/en/chapters/chapter-20/20-09-platformy-desktop-konsoli.html">Computers and consoles</a></li><li><a href="/en/chapters/chapter-20/20-10-platformy-veb-oblako.html">Web, XR, cloud</a></li><li><a href="/en/chapters/chapter-20/20-11-mobilnyj-vvod.html">Touch input</a></li><li><a href="/en/chapters/chapter-20/20-12-mobilnyj-ekran.html">Mobile game screen</a></li><li><a href="/en/chapters/chapter-20/20-13-mobilnyj-realnost.html">Limitations of mobile games</a></li><li><a href="/en/chapters/chapter-20/20-14-igrovoj-cikl.html">Game loop</a></li><li><a href="/en/chapters/chapter-20/20-15-fps-i-vremya-kadra.html">FPS and frame time</a></li><li><a href="/en/chapters/chapter-20/20-16-delta-time.html">Delta time</a></li><li><a href="/en/chapters/chapter-20/20-17-surface.html">Surface</a></li><li><a href="/en/chapters/chapter-20/20-18-rect-i-koordinaty.html">Rect and coordinates</a></li><li><a href="/en/chapters/chapter-20/20-19-sprajty-i-assety.html">Sprites and resources</a></li><li><a href="/en/chapters/chapter-20/20-20-vvod-sobytiya-sostoyanie.html">Events and key holding</a></li><li><a href="/en/chapters/chapter-20/20-21-stolknoveniya.html">Collisions and hitboxes</a></li><li><a href="/en/chapters/chapter-20/20-22-prostaya-fizika.html">Fundamentals of game physics</a></li><li><a class="active" href="/en/chapters/chapter-20/20-23-animatsiya.html">Sprite animation</a></li><li><a href="/en/chapters/chapter-20/20-24-zvuk.html">Sound and music</a></li><li><a href="/en/chapters/chapter-20/20-25-sostoyaniya-igry.html">Game states</a></li><li><a href="/en/chapters/chapter-20/20-26-arhitektura-class-game.html">Game structure: the Game class</a></li><li><a href="/en/chapters/chapter-20/20-27-proizvoditelnost.html">FPS and staff budget</a></li><li><a href="/en/chapters/chapter-20/20-28-otladka-igr.html">Game debugging</a></li><li><a href="/en/chapters/chapter-20/20-29-upakovka-desktop.html">Desktop version of the game</a></li><li><a href="/en/chapters/chapter-20/20-30-publikatsiya-veb.html">Game in the browser</a></li><li><a href="/en/chapters/chapter-20/20-31-mobilnye-konsolnye-sborki.html">Android, iOS, consoles</a></li><li><a href="/en/chapters/chapter-20/20-32-karyera-v-gejmdeve.html">Professions and portfolio</a></li><li><a href="/en/chapters/chapter-20/20-33-finalnyj-proekt-myach-pro.html">Final project</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/20-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-02: Practice</a></li><li><a href="/en/practice/20-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-03: Practice</a></li><li><a href="/en/practice/20-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-04: Practice</a></li><li><a href="/en/practice/20-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-05: Practice</a></li><li><a href="/en/practice/20-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-14: Practice</a></li><li><a href="/en/practice/20-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-15: Practice</a></li><li><a href="/en/practice/20-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-16: Practice</a></li><li><a href="/en/practice/20-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-17: Practice</a></li><li><a href="/en/practice/20-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-18: Practice</a></li><li><a href="/en/practice/20-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-19: Practice</a></li><li><a href="/en/practice/20-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-20: Practice</a></li><li><a href="/en/practice/20-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-21: Practice</a></li><li><a href="/en/practice/20-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-22: Practice</a></li><li><a href="/en/practice/20-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-23: Practice</a></li><li><a href="/en/practice/20-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-24: Practice</a></li><li><a href="/en/practice/20-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-25: Practice</a></li><li><a href="/en/practice/20-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-26: Practice</a></li><li><a href="/en/practice/20-27/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-27: Practice</a></li><li><a href="/en/practice/20-28/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-28: Practice</a></li><li><a href="/en/practice/20-33/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 20-33: Practice</a></li></ul><div class="sidebar-title">Source code</div><ul class="toc-list"><li><a href="../../../projects/pygame/bouncing-ball/bouncing_ball_basic.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> bouncing_ball_basic.py — first prototype (20.5)</a></li><li><a href="../../../projects/pygame/bouncing-ball/bouncing_ball.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> bouncing_ball.py — final version Pro (20.33)</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-20/20-23-animatsiya.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-20/20-23-animatsiya.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-20/index.html">Chapter 20</a> / Sprite Animation</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 20 · Game Development with Pygame</div>
+<h1>Sprite animation: frames and sprite sheet</h1>
+<p class="lede">Animation is a fast change of frames of a single image by its own timer, not matching the game's frame rate.</p>
+<p>So far, characters have been static shapes or a single still image. Animation —
+    a rapid succession of drawn frames creating the illusion of movement — is the same principle
+    as in a cartoon or flipbook.</p>
+<h2>Sprite sheet</h2>
+<p>A sprite sheet is a single image in which the animation frames are laid out in a row.
+    To show the frame you need, a rectangular region is cropped from the full image using
+    <code class="inline">subsurface()</code>:</p>
+<div class="code-block">
+<div class="code-label"><span>kadr_iz_lista.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>FRAME_WIDTH, FRAME_HEIGHT = <span class="tok-num">32</span>, <span class="tok-num">32</span>
+sprajt_list = pygame.image.load(<span class="tok-str">"assets/hodba.png"</span>).convert_alpha()
+
+<span class="tok-kw">def</span> get_frame(number):
+    x = number * FRAME_WIDTH
+    <span class="tok-kw">return</span> sprajt_list.subsurface((x, <span class="tok-num">0</span>, FRAME_WIDTH, FRAME_HEIGHT))</code></pre>
+</div>
+<h2>Animation timer</h2>
+<p>Animation frames should not change each frame of the game loop — this is too fast (at 60
+    FPS that is 60 image changes per second). Instead, time accumulates in the accumulator, and
+    the animation frame switches on its own, slower timer:</p>
+<div class="code-block">
+<div class="code-label"><span>tajmer_animacii.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>FRAME_INTERVAL = <span class="tok-num">0.12</span>   <span class="tok-com"># seconds per animation frame</span>
+current_frame = <span class="tok-num">0</span>
+animation_time = <span class="tok-num">0.0</span>
+
+animation_time += dt
+<span class="tok-kw">while</span> animation_time &gt;= FRAME_INTERVAL:
+    animation_time -= FRAME_INTERVAL
+    current_frame = (current_frame + <span class="tok-num">1</span>) % NUMBER_OF_FRAMES</code></pre>
+</div>
+<p><code class="inline">% NUMBER_OF_FRAMES</code> (remainder of division, chapter 4) makes
+    the frame counter loop: after the last frame, the animation starts again from zero.
+    Here precisely <code class="inline">while</code>, not <code class="inline">if</code>: if one game frame lasts longer than several animation intervals at once because of an FPS drop, <code class="inline">while</code> will switch the animation frame the required number of times in a row
+    and save the remaining time in <code class="inline">animation_time</code> for the next pass. <code class="inline">if</code> instead, I would advance the animation by only one frame and quietly lose the extra accumulated time.</p>
+<figure style="margin:24px 0">
+<img alt="Four real windows side by side: the blue figure's leg shifts to the right from frame to frame, measuring the step" src="/assets/img/chapter-20/output/animation-strip.png" style="width:100%;height:auto;border-radius:var(--radius-lg,20px);border:1px solid var(--color-border-default,#ddd);display:block" width="680"/>
+<figcaption style="text-align:center;font-size:13px;color:var(--color-text-muted,#6B6B7D);margin-top:8px">Real window: four frames of the same simple walking animation, drawn manually for this example — same principle as a real sprite sheet.</figcaption>
+</figure>
+<div class="callout callout-debug">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div>
+<div class="callout-title">Update after rendering — animation lags by a frame</div>
+<div class="callout-body">If the code that switches <code class="inline">current_frame</code>, worth it <strong>after</strong> When rendering the current frame, the player on the screen always sees the previous state of the animation, not the one just calculated. The order Update → Render from section 20.14 exists precisely to avoid such one-frame desynchronization.</div>
+</div>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: sprite sheet and animation timer</div>
+<div class="nc-sub">Pygame opens a native Python window — run it locally in VS Code, PyCharm, or Jupyter</div>
+<div class="practice-inline-status" data-lesson-id="20-23">Practice runs locally</div>
+</div>
+<a class="nc-btn" href="/en/practice/20-23/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["20-23"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="20-23"]');
+        if (entry && entry.status === "completed-local" && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Done locally\u003c/strong> — result was not checked automatically";
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-20/20-22-prostaya-fizika.html"><div class="dir">← Back</div><div class="lbl">Fundamentals of game physics</div></a><a class="next" href="/en/chapters/chapter-20/20-24-zvuk.html"><div class="dir">Next →</div><div class="lbl">Sound and music</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

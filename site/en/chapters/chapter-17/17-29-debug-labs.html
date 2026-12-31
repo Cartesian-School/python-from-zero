@@ -1,0 +1,651 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Debug Labs — Typical mistakes of event-driven game — Python from Scratch — Cartesian School</title>
+<meta content="Seventeen bugs of an event-driven game dissected: focus, lambda late binding, the order of checks, hover-as-a-turn, duplicate bindings, and more." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-17/17-29-debug-labs.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-17/17-29-debug-labs.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-17/17-29-debug-labs.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-17/17-29-debug-labs.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-17/17-29-debug-labs.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Debug Labs — Typical mistakes of event-driven game — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Seventeen bugs of an event-driven game dissected: focus, lambda late binding, the order of checks, hover-as-a-turn, duplicate bindings, and more." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-17/17-29-debug-labs.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Debug Labs — Typical mistakes of event-driven game — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Seventeen bugs of an event-driven game dissected: focus, lambda late binding, the order of checks, hover-as-a-turn, duplicate bindings, and more." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Debug Labs — Typical mistakes of event-driven game — Python from Scratch — Cartesian School","description":"Seventeen bugs of an event-driven game dissected: focus, lambda late binding, the order of checks, hover-as-a-turn, duplicate bindings, and more.","url":"https://www.cartesianschool.org/en/chapters/chapter-17/17-29-debug-labs.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-17/17-29-debug-labs.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-17/17-29-debug-labs.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 17 · tic-tac-toe</div><ul class="toc-list"><li><a href="/en/chapters/chapter-17/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-17/17-01-privyazka-sobytij.html">Event binding</a></li><li><a href="/en/chapters/chapter-17/17-02-obyasnenie-nastrojka.html">Explanation of the game and Tkinter setup</a></li><li><a href="/en/chapters/chapter-17/17-03-peremennye-knopki.html">Global variables and buttons</a></li><li><a href="/en/chapters/chapter-17/17-04-risuem-na-knopke.html">When pressed, we draw on the button</a></li><li><a href="/en/chapters/chapter-17/17-05-proverka-pobedy.html">Checking for victory</a></li><li><a href="/en/chapters/chapter-17/17-06-novaya-igra-itogi.html">New game and first full version</a></li><li><a href="/en/chapters/chapter-17/17-07-event-callback-command-binding.html">Event, callback, command and binding</a></li><li><a href="/en/chapters/chapter-17/17-08-obyekt-event.html">Object Event</a></li><li><a href="/en/chapters/chapter-17/17-09-sintaksis-sobytij.html">Tk event syntax</a></li><li><a href="/en/chapters/chapter-17/17-10-command-vs-bind.html">command vs bind — what to choose</a></li><li><a href="/en/chapters/chapter-17/17-11-focus-i-klaviatura.html">Focus and keyboard</a></li><li><a href="/en/chapters/chapter-17/17-12-enter-leave-hover.html">Mouse Enter/Leave and hover</a></li><li><a href="/en/chapters/chapter-17/17-13-model-sostoyaniya.html">Game state model</a></li><li><a href="/en/chapters/chapter-17/17-14-indeksy-stroki-stolbcy.html">Indexes, rows, and columns</a></li><li><a href="/en/chapters/chapter-17/17-15-algoritm-hoda.html">Correct move algorithm</a></li><li><a href="/en/chapters/chapter-17/17-16-vosem-linij-pobedy.html">Eight winning lines</a></li><li><a href="/en/chapters/chapter-17/17-17-pobeda-nichya-terminal.html">Win, draw, and terminal state</a></li><li><a href="/en/chapters/chapter-17/17-18-model-a-ne-widgets.html">From widgets-as-state to board model</a></li><li><a href="/en/chapters/chapter-17/17-19-gamestate-dataclass.html">GameState with dataclass</a></li><li><a href="/en/chapters/chapter-17/17-20-arhitektura-app.html">TicTacToeApp Architecture</a></li><li><a href="/en/chapters/chapter-17/17-21-adaptivnoe-pole.html">Adaptive game field</a></li><li><a href="/en/chapters/chapter-17/17-22-vizualnyj-stil.html">Visual style X/O</a></li><li><a href="/en/chapters/chapter-17/17-23-hover-preview.html">Hover preview through bind()</a></li><li><a href="/en/chapters/chapter-17/17-24-upravlenie-klaviaturoj.html">Keyboard control</a></li><li><a href="/en/chapters/chapter-17/17-25-podsvetka-linii.html">Highlighting the winning line</a></li><li><a href="/en/chapters/chapter-17/17-26-schyot-matchej.html">Match score</a></li><li><a href="/en/chapters/chapter-17/17-27-new-round-vs-new-match.html">New Round vs New Match</a></li><li><a href="/en/chapters/chapter-17/17-28-testiruem-bez-tkinter.html">Test the game without Tkinter</a></li><li><a class="active" href="/en/chapters/chapter-17/17-29-debug-labs.html">Debug Labs</a></li><li><a href="/en/chapters/chapter-17/17-30-visual-effects-after.html">Visual effects and after()</a></li><li><a href="/en/chapters/chapter-17/17-31-tic-tac-toe-pro-itogi.html">Tic-Tac-Toe Pro — chapter summary</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/17-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-01: Practice</a></li><li><a href="/en/practice/17-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-03: Practice</a></li><li><a href="/en/practice/17-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-04: Practice</a></li><li><a href="/en/practice/17-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-05: Practice</a></li><li><a href="/en/practice/17-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-06: Practice</a></li><li><a href="/en/practice/17-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-07: Practice</a></li><li><a href="/en/practice/17-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-08: Practice</a></li><li><a href="/en/practice/17-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-09: Practice</a></li><li><a href="/en/practice/17-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-10: Practice</a></li><li><a href="/en/practice/17-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-11: Practice</a></li><li><a href="/en/practice/17-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-12: Practice</a></li><li><a href="/en/practice/17-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-13: Practice</a></li><li><a href="/en/practice/17-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-14: Practice</a></li><li><a href="/en/practice/17-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-15: Practice</a></li><li><a href="/en/practice/17-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-16: Practice</a></li><li><a href="/en/practice/17-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-17: Practice</a></li><li><a href="/en/practice/17-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-18: Practice</a></li><li><a href="/en/practice/17-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-19: Practice</a></li><li><a href="/en/practice/17-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-20: Practice</a></li><li><a href="/en/practice/17-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-21: Practice</a></li><li><a href="/en/practice/17-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-22: Practice</a></li><li><a href="/en/practice/17-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-23: Practice</a></li><li><a href="/en/practice/17-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-24: Practice</a></li><li><a href="/en/practice/17-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-25: Practice</a></li><li><a href="/en/practice/17-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-26: Practice</a></li><li><a href="/en/practice/17-27/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-27: Practice</a></li><li><a href="/en/practice/17-28/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-28: Practice</a></li><li><a href="/en/practice/17-29/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-29: Practice</a></li><li><a href="/en/practice/17-30/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-30: Practice</a></li><li><a href="/en/practice/17-31/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 17-31: Practice</a></li></ul><div class="sidebar-title">Source code</div><ul class="toc-list"><li><a href="../../../projects/tkinter/tic-tac-toe/tic_tac_toe_basic.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> tic_tac_toe_basic.py — first prototype (17.6)</a></li><li><a href="../../../projects/tkinter/tic-tac-toe/tic_tac_toe.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> tic_tac_toe.py — final version Pro (17.31)</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-17/17-29-debug-labs.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-17/17-29-debug-labs.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-17/index.html">Chapter 17</a> / Debug Labs</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 17 · Testing</div>
+<h1>Debug Labs — common bugs in event-driven games</h1>
+<p class="lede">Every bug here occurs in real student projects — learn to recognize the symptom before you open the debugger.</p>
+<p>A small collection of typical errors in event-driven games — each with a symptom and
+ correction. Some of them you have already seen earlier in the chapter; here they are compiled as reference.</p>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 1: Your own widget binding with break mutes game keys</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>focus_problem.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>root.bind(<span class="tok-str">"&lt;Key&gt;"</span>, on_key)
+
+entry = tk.Entry(root)
+entry.pack()
+entry.bind(<span class="tok-str">"&lt;Key&gt;"</span>, <span class="tok-kw">lambda</span> e: <span class="tok-str">"break"</span>)   <span class="tok-com"># stops the bindtags chain</span>
+entry.focus_set()</code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Пока фокус в entry, нажатия цифр не долетают до on_key —
+# entry.bind(..., 'break') обрывает цепочку прямо здесь.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>Keyboard event first goes to the focused widget and further along the chain bindtags: the widget itself → its class → root → "all" (section 17.11). If SOME handler on this path explicitly returns <code class="inline">"break"</code> — further bindings in the chain (including <code class="inline">root.bind</code>) for this event will simply not be called. Without that <code class="inline">"break"</code> an event would usually continue on its path as far as <code class="inline">root</code> too — the focus itself does not block top-level binding.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>focus_fixed.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>root.bind(<span class="tok-str">"&lt;Key&gt;"</span>, on_key)
+
+entry = tk.Entry(root)
+entry.pack()
+entry.focus_set()   <span class="tok-com"># without its own &lt;Key&gt; binding, the event also reaches root</span></code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 2: lambda without i=indeks — late binding</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>lambda_pozdnyaya_privyazka.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">for</span> indeks <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">9</span>):
+    btn = tk.Button(frame, command=<span class="tok-kw">lambda</span>: attempt_move(indeks))
+    btn.grid(row=indeks // <span class="tok-num">3</span>, column=indeks % <span class="tok-num">3</span>)</code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Клик по ЛЮБОЙ из девяти кнопок ставит отметку в клетку 8 —
+# потому что все lambda читают ОДНУ И ТУ ЖЕ переменную indeks.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>By the time of the click, the loop has long ended, and <code class="inline">indeks</code> equal to 8 for all nine closures at once — they did not "remember" the value at the time of creation, they refer to the variable. Section 17.4 analyzed exactly this error.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>lambda_fixed.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">for</span> indeks <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">9</span>):
+    btn = tk.Button(frame, command=<span class="tok-kw">lambda</span> i=indeks: attempt_move(i))
+    btn.grid(row=indeks // <span class="tok-num">3</span>, column=indeks % <span class="tok-num">3</span>)</code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 3: Hovering confuses the preview with the actual move</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>hover_kak_hod.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> on_cell_enter(self, index):
+    self.buttons[index].config(text=self.state.current_player)
+
+<span class="tok-kw">def</span> find_winner_from_widgets(self):
+    board = [b[<span class="tok-str">"text"</span>] <span class="tok-kw">for</span> b <span class="tok-kw">in</span> self.buttons]   <span class="tok-com"># reads BUTTON TEXT</span>
+    <span class="tok-kw">return</span> find_winner(board)</code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Просто наведя курсор на три пустые клетки одной линии подряд,
+# можно получить объявление победы без единого клика.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>If the winner check reads the state from <code class="inline">button["text"]</code>, and hovering temporarily writes text there — the preview becomes indistinguishable from a real move. Section 17.18 explains why the model must be the source of truth.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>hover_ne_hod.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> on_cell_enter(self, index):
+    <span class="tok-kw">if</span> self.state.game_over <span class="tok-kw">or</span> self.state.board[index]:
+        <span class="tok-kw">return</span>
+    self.buttons[index].config(text=self.state.current_player, fg=HOVER_COLOR)
+
+<span class="tok-kw">def</span> find_winner_call(self):
+    <span class="tok-kw">return</span> find_winner(self.state.board)   <span class="tok-com"># reads the MODEL, not the buttons</span></code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 4: The player switches BEFORE checking the winner</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>smena_do_proverki.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>state.board[index] = state.current_player
+state.current_player = <span class="tok-str">"O"</span> <span class="tok-kw">if</span> state.current_player == <span class="tok-str">"X"</span> <span class="tok-kw">else</span> <span class="tok-str">"X"</span>
+
+winner, line = find_winner(state.board)
+<span class="tok-kw">if</span> winner:
+    status_var.<span class="tok-fn">set</span>(<span class="tok-str">f"</span><span class="tok-str">Player won </span>{winner}<span class="tok-str">!</span><span class="tok-str">"</span>)   <span class="tok-com"># but current_player has already changed</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Статус верный ('Победил X'), но если где-то дальше по коду
+# используется state.current_player как 'кто только что выиграл' — там уже 'O'.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>The order of operations is important: changing the player must occur AFTER checking the winner and ONLY if the game continues. Otherwise, any code that looks at <code class="inline">current_player</code> immediately after the turn will see the next player, not the author of the winning move.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>smena_posle_proverki.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>state.board[index] = state.current_player
+winner, line = find_winner(state.board)
+<span class="tok-kw">if</span> winner:
+    state.winner = winner   <span class="tok-com"># 'who won' is recorded BEFORE the player changes</span>
+    state.game_over = <span class="tok-kw">True</span>
+<span class="tok-kw">elif</span> <span class="tok-kw">not</span> is_draw(state.board):
+    state.current_player = <span class="tok-str">"O"</span> <span class="tok-kw">if</span> state.current_player == <span class="tok-str">"X"</span> <span class="tok-kw">else</span> <span class="tok-str">"X"</span></code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 5: Draw is checked before win</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>nichya_do_pobedy.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">if</span> all(state.board):
+    status_var.<span class="tok-fn">set</span>(<span class="tok-str">"Draw!"</span>)
+<span class="tok-kw">elif</span> find_winner(state.board)[<span class="tok-num">0</span>]:
+    status_var.<span class="tok-fn">set</span>(<span class="tok-str">'Victory!'</span>)</code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Девятый ход одновременно заполняет поле и выигрывает диагональ —
+# программа объявляет 'Ничья!', хотя есть явный победитель.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>Section 17.17 showed exactly this scenario. The check "is the field filled" should go AFTER the winner check, otherwise the winning last move is lost due to a false draw.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>pobeda_do_nichyej.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>winner, line = find_winner(state.board)
+<span class="tok-kw">if</span> winner:
+    status_var.<span class="tok-fn">set</span>(<span class="tok-str">f"</span><span class="tok-str">Player won </span>{winner}<span class="tok-str">!</span><span class="tok-str">"</span>)
+<span class="tok-kw">elif</span> all(state.board):
+    status_var.<span class="tok-fn">set</span>(<span class="tok-str">"Draw!"</span>)</code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 6: Moving to an occupied cell is allowed</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>zanyataya_kletka.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> attempt_move(index):
+    state.board[index] = state.current_player   <span class="tok-com"># no check!</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Повторный клик по уже занятой клетке перезаписывает X на O
+# (или наоборот) — чужой ход стирается.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>Validation should go as the FIRST line, before any state change — section 17.15 formulates this as a mandatory first step of the move algorithm.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>zanyataya_kletka_fixed.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> attempt_move(index):
+    <span class="tok-kw">if</span> state.game_over <span class="tok-kw">or</span> state.board[index]:
+        <span class="tok-kw">return</span>
+    state.board[index] = state.current_player</code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 7: The player switches even on an invalid click</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>smena_pri_nevalidnom_klike.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> attempt_move(index):
+    <span class="tok-kw">if</span> <span class="tok-kw">not</span> state.board[index]:
+        state.board[index] = state.current_player
+    state.current_player = <span class="tok-str">"O"</span> <span class="tok-kw">if</span> state.current_player == <span class="tok-str">"X"</span> <span class="tok-kw">else</span> <span class="tok-str">"X"</span>   <span class="tok-com"># from the outside if!</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Клик по занятой клетке ничего не рисует —
+# но ход всё равно передаётся сопернику. Игрок теряет очередь ни за что.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>The player change line turned out to be OUTSIDE the block <code class="inline">if</code> — it executes regardless of whether the move was valid. Section 17.15: an invalid move should not switch the player.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>smena_pri_nevalidnom_klike_fixed.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> attempt_move(index):
+    <span class="tok-kw">if</span> state.board[index]:
+        <span class="tok-kw">return</span>
+    state.board[index] = state.current_player
+    state.current_player = <span class="tok-str">"O"</span> <span class="tok-kw">if</span> state.current_player == <span class="tok-str">"X"</span> <span class="tok-kw">else</span> <span class="tok-str">"X"</span></code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 8: No game_over check — the game continues after victory</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>net_game_over.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> attempt_move(index):
+    <span class="tok-kw">if</span> state.board[index]:
+        <span class="tok-kw">return</span>
+    state.board[index] = state.current_player
+    <span class="tok-com"># ... winner check, but NO return/guard at the start of the function</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># После объявления победы X можно продолжать кликать по пустым клеткам —
+# и даже 'перезаписать' исход партии дополнительными ходами O.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>Without explicit checking <code class="inline">state.game_over</code> at the beginning <code class="inline">attempt_move()</code> nothing prevents continuing the match after it has already ended.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>game_over_guard.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> attempt_move(index):
+    <span class="tok-kw">if</span> state.game_over <span class="tok-kw">or</span> state.board[index]:
+        <span class="tok-kw">return</span>
+    ...</code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 9: Typo in WINNING_LINES</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>opechatka_v_linii.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>WINNING_LINES = (
+    (<span class="tok-num">0</span>, <span class="tok-num">1</span>, <span class="tok-num">2</span>), (<span class="tok-num">3</span>, <span class="tok-num">4</span>, <span class="tok-num">5</span>), (<span class="tok-num">6</span>, <span class="tok-num">7</span>, <span class="tok-num">8</span>),
+    (<span class="tok-num">0</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>), (<span class="tok-num">1</span>, <span class="tok-num">4</span>, <span class="tok-num">7</span>), (<span class="tok-num">2</span>, <span class="tok-num">5</span>, <span class="tok-num">8</span>),
+    (<span class="tok-num">0</span>, <span class="tok-num">4</span>, <span class="tok-num">6</span>), (<span class="tok-num">2</span>, <span class="tok-num">4</span>, <span class="tok-num">6</span>),   <span class="tok-com"># the first diagonal must be (0, 4, 8)!</span>
+)</code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># X ставит 0, 4 и 8 — три подряд по настоящей диагонали —
+# но игра не объявляет победителя, потому что такой кортеж не в списке.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>Typo is silent: the code is syntactically correct and even passes a superficial test for "some" diagonal. Only a regression test, checking ALL eight lines (section 17.28), would specifically catch this error.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>linii_fixed.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>WINNING_LINES = (
+    (<span class="tok-num">0</span>, <span class="tok-num">1</span>, <span class="tok-num">2</span>), (<span class="tok-num">3</span>, <span class="tok-num">4</span>, <span class="tok-num">5</span>), (<span class="tok-num">6</span>, <span class="tok-num">7</span>, <span class="tok-num">8</span>),
+    (<span class="tok-num">0</span>, <span class="tok-num">3</span>, <span class="tok-num">6</span>), (<span class="tok-num">1</span>, <span class="tok-num">4</span>, <span class="tok-num">7</span>), (<span class="tok-num">2</span>, <span class="tok-num">5</span>, <span class="tok-num">8</span>),
+    (<span class="tok-num">0</span>, <span class="tok-num">4</span>, <span class="tok-num">8</span>), (<span class="tok-num">2</span>, <span class="tok-num">4</span>, <span class="tok-num">6</span>),
+)</code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 10: Reset the interface, but not the model</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>reset_tolko_ui.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> new_round(self):
+    <span class="tok-kw">for</span> btn <span class="tok-kw">in</span> self.buttons:
+        btn.config(text=<span class="tok-str">""</span>)   <span class="tok-com"># buttons cleared...</span>
+    <span class="tok-com"># ...but self.state.board still stores the old X/O!</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Поле выглядит пустым, но следующий attempt_move()
+# натыкается на 'клетка уже занята' там, где на экране пусто.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>Visual reset is not the same as model reset. Section 17.18: buttons only display state; if you clear only them, the model continues to lie about the true state of the party.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>reset_model_i_ui.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> new_round(self):
+    self.state.board = [<span class="tok-str">""</span>] * <span class="tok-num">9</span>
+    self.state.current_player = <span class="tok-str">"X"</span>
+    self.state.game_over = <span class="tok-kw">False</span>
+    self.render()   <span class="tok-com"># UI is updated FROM the model, not separately</span></code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 11: Reset the model, but did not call render()</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>reset_tolko_model.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> new_round(self):
+    self.state.board = [<span class="tok-str">""</span>] * <span class="tok-num">9</span>
+    self.state.current_player = <span class="tok-str">"X"</span>
+    self.state.game_over = <span class="tok-kw">False</span>
+    <span class="tok-com"># forgot self.render() at the end!</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Модель для нового раунда готова правильно —
+# но на экране всё ещё видны старые X и O из прошлой партии.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>The reverse side of the same mistake: without a call <code class="inline">render()</code> model changes never appear on the screen. Section 17.20 formulates this principle: <code class="inline">render()</code> — a place that draws widgets FROM the model (state), and it needs to be called explicitly after each change of this model.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>reset_s_render.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> new_round(self):
+    self.state.board = [<span class="tok-str">""</span>] * <span class="tok-num">9</span>
+    self.state.current_player = <span class="tok-str">"X"</span>
+    self.state.game_over = <span class="tok-kw">False</span>
+    self.render()</code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 12: "New game" randomly resets the match score</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>novaya_igra_obnulyaet_schet.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> new_round(self):
+    self.state.score_x = <span class="tok-num">0</span>   <span class="tok-com"># this should be only in new_match()!</span>
+    self.state.score_o = <span class="tok-num">0</span>
+    self.state.board = [<span class="tok-str">""</span>] * <span class="tok-num">9</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># После каждой победы счёт тут же обнуляется —
+# турнирный счёт невозможно накопить.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>Section 17.27: New Round and New Match — different operations. Resetting the score belongs EXCLUSIVELY <code class="inline">new_match()</code>.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>new_round_bez_scheta.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> new_round(self):
+    self.state.board = [<span class="tok-str">""</span>] * <span class="tok-num">9</span>
+    <span class="tok-com"># count (score_x/score_o/draws) we do not touch here</span></code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 13: on_cell_leave erases the move that has already been made</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>leave_stiraet_hod.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> on_cell_leave(self, index):
+    self.buttons[index].config(text=<span class="tok-str">""</span>)   <span class="tok-com"># naively "remove the preview"</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># После того как игрок делает настоящий ход и потом уводит курсор,
+# отметка на клетке пропадает с экрана — хотя в модели ход остался.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p><code class="inline">on_cell_leave</code> does not know if there was a preview or an actual move on the cell — it simply erases the text unconditionally. The correct approach: do not guess, but redraw from the model that knows the truth for sure.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>leave_fixed.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> on_cell_leave(self, index):
+    self.render()   <span class="tok-com"># the model decides what should be on the cell</span></code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 14: event.widget is used as game state</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>widget_kak_state.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> on_click(self, event):
+    event.widget.config(text=self.state.current_player)
+    <span class="tok-com"># where is the entry in board? It's not there — the state exists ONLY in the widget</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># find_winner(self.state.board) никогда не видит эти ходы —
+# победа не определяется, потому что модель не менялась.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p><code class="inline">event.widget</code> — the source of UI-events (section 17.8), not the game domain. The move record must get into <code class="inline">state.board</code>, otherwise all the domain logic (finding a winner or a draw) works blind.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>widget_i_model.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> on_click(self, event, index):
+    self.attempt_move(index)   <span class="tok-com"># changes state.board, then render()</span></code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 15: Naked &lt;Button-1&gt; substitutes the semantic action Button</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>goloj_button1.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>btn.bind(<span class="tok-str">"&lt;Button-1&gt;"</span>, <span class="tok-kw">lambda</span> e, i=index: attempt_move(i))
+<span class="tok-com"># command= is not set at all</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Обработчик связан только с конкретным событием мыши.
+# Основное действие Button больше не описано через command=.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p>Section 17.10: <code class="inline">command=</code> describes the main action of Button, and the built-in behavior of the widget class decides which activation methods will trigger it. Specific keys depend on the type of Button, theme, and platform. Bare binding <code class="inline">&lt;Button-1&gt;</code> knows only about mouse click and bypasses this semantics — therefore do not use it instead of command by default.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>command_fixed.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>btn.config(command=<span class="tok-kw">lambda</span> i=index: attempt_move(i))</code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 16: time.sleep() in victory animation freezes the window</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>sleep_v_animacii.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">import</span> time
+
+<span class="tok-kw">def</span> pulse_winning_line(self):
+    <span class="tok-kw">for</span> <span class="tok-kw">_</span> <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">6</span>):
+        self.buttons[<span class="tok-num">0</span>].config(bg=<span class="tok-str">"green"</span>)
+        time.sleep(<span class="tok-num">0.15</span>)
+        self.buttons[<span class="tok-num">0</span>].config(bg=<span class="tok-str">"white"</span>)
+        time.sleep(<span class="tok-num">0.15</span>)</code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Окно перестаёт отвечать почти на две секунды анимации —
+# та же ошибка, что и в главе 16 (раздел 16.32).</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p><code class="inline">time.sleep()</code> blocks the entire event loop. For animation without blocking, self-rescheduling via <code class="inline">after()</code> — section 17.30.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>after_fixed.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">def</span> pulse_winning_line(self, tick=<span class="tok-num">0</span>):
+    color = PULSE_BG <span class="tok-kw">if</span> tick == <span class="tok-num">0</span> <span class="tok-kw">else</span> WIN_BG
+    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> self.state.winning_line:
+        self.buttons[i].config(bg=color)
+    <span class="tok-kw">if</span> tick == <span class="tok-num">0</span>:
+        self.root.after(<span class="tok-num">400</span>, self.pulse_winning_line, <span class="tok-num">1</span>)</code></pre>
+</div>
+</div>
+</div>
+<div style="margin:28px 0;padding:4px 4px 20px;border:2px dashed #DB2777;border-radius:var(--radius-lg,20px)">
+<div style="display:flex;align-items:center;gap:12px;padding:16px 20px 6px">
+<div class="cs-icon-emblem cs-icon-emblem--debug"><svg aria-hidden="true" class="cs-icon cs-icon--debug"><use href="/assets/icons/cartesian/icons.svg#icon-debug"></use></svg></div>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:13px;
+        letter-spacing:.05em;text-transform:uppercase;color:#DB2777">Debug Lab 17: Additional bind(..., add="+") over command= causes reset twice</div>
+</div>
+<div style="padding:0 20px">
+<div class="code-block">
+<div class="code-label"><span>dublirovannaya_privyazka.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>btn = ttk.Button(controls, text=<span class="tok-str">"New round"</span>, command=self.new_round)
+btn.bind(<span class="tok-str">"&lt;Button-1&gt;"</span>, <span class="tok-kw">lambda</span> e: self.new_round(), add=<span class="tok-str">"+"</span>)
+<span class="tok-com"># now one click launches new_round() THROUGH command AND through bind — twice in a row</span></code></pre>
+</div>
+<figure style="margin:24px 0">
+<pre style="background:#0D0230;color:#E7DEFF;border-radius:var(--radius-lg,20px);
+        padding:18px 22px;overflow-x:auto;font-family:'JetBrains Mono',monospace;font-size:14px;
+        line-height:1.7"><code># Само по себе new_round() дважды подряд не ломает игру —
+# но если бы это была, например, функция увеличения счёта, счёт скакнул бы на 2.</code></pre>
+<figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">What is visible on the screen</figcaption>
+</figure>
+<p><code class="inline">add="+"</code> adds ONE MORE handler without replacing the existing one (section 17.12 mentioned this as "a bit deeper"). If the same click is already handled through <code class="inline">command=</code>, a duplicate binding via <code class="inline">bind(..., add="+")</code> on the same event triggers the logic again — use <code class="inline">add="+"</code> deliberately, only when it is really necessary to have SEVERAL independent handlers for one event.</p>
+<div style="font-family:Sora,sans-serif;font-weight:700;font-size:12px;letter-spacing:.05em;
+          text-transform:uppercase;color:#059669;margin:16px 0 8px">Corrected code</div>
+<div class="code-block">
+<div class="code-label"><span>bez_dublirovaniya.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>btn = ttk.Button(controls, text=<span class="tok-str">"New round"</span>, command=self.new_round)
+<span class="tok-com"># and that's it — one binding is enough</span></code></pre>
+</div>
+</div>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: find a bug by its symptom</div>
+<div class="nc-sub">Automatic check — for a set of described symptoms, we choose the correct cause/fix</div>
+<div class="practice-inline-status" data-lesson-id="17-29"></div>
+</div>
+<a class="nc-btn" href="/en/practice/17-29/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["17-29"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="17-29"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-17/17-28-testiruem-bez-tkinter.html"><div class="dir">← Back</div><div class="lbl">Testing without Tkinter</div></a><a class="next" href="/en/chapters/chapter-17/17-30-visual-effects-after.html"><div class="dir">Next →</div><div class="lbl">Visual effects and after()</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

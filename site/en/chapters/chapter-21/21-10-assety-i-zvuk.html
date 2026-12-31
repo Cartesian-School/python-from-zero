@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Game resources: graphics and sound — Python from Scratch — Cartesian School</title>
+<meta content="Custom sprites and sounds of the final game version and the AssetStore class that loads them once." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-21/21-10-assety-i-zvuk.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-21/21-10-assety-i-zvuk.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-21/21-10-assety-i-zvuk.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-21/21-10-assety-i-zvuk.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-21/21-10-assety-i-zvuk.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Game resources: graphics and sound — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Custom sprites and sounds of the final game version and the AssetStore class that loads them once." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-21/21-10-assety-i-zvuk.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Game resources: graphics and sound — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Custom sprites and sounds of the final game version and the AssetStore class that loads them once." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Game resources: graphics and sound — Python from Scratch — Cartesian School","description":"Custom sprites and sounds of the final game version and the AssetStore class that loads them once.","url":"https://www.cartesianschool.org/en/chapters/chapter-21/21-10-assety-i-zvuk.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-21/21-10-assety-i-zvuk.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-21/21-10-assety-i-zvuk.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 21 · Space Shooter</div><ul class="toc-list"><li><a href="/en/chapters/chapter-21/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-21/21-01-igra-import-init.html">Game plan and project preparation</a></li><li><a href="/en/chapters/chapter-21/21-02-cikl-korabl.html">Game loop and player’s ship</a></li><li><a href="/en/chapters/chapter-21/21-03-dvizhenie-vragi.html">Ship movement and enemy appearance</a></li><li><a href="/en/chapters/chapter-21/21-04-strelba.html">Shooting: creating and moving bullets</a></li><li><a href="/en/chapters/chapter-21/21-05-tablo-scheta.html">Score and information on the screen</a></li><li><a href="/en/chapters/chapter-21/21-06-unichtozhenie.html">Hits and collisions</a></li><li><a href="/en/chapters/chapter-21/21-07-game-over.html">Game over and "Game Over" screen</a></li><li><a href="/en/chapters/chapter-21/21-08-polnyj-kod-itogi.html">First working version of the game</a></li><li><a href="/en/chapters/chapter-21/21-09-arhitektura-proekta.html">Dividing the game into classes</a></li><li><a class="active" href="/en/chapters/chapter-21/21-10-assety-i-zvuk.html">Game resources: graphics and sound</a></li><li><a href="/en/chapters/chapter-21/21-11-vector2-tochnoe-dvizhenie.html">Precise movement with Vector2</a></li><li><a href="/en/chapters/chapter-21/21-12-igrovoe-pole-i-hud.html">Game field and player interface</a></li><li><a href="/en/chapters/chapter-21/21-13-skorostrelnost.html">Firing rate and interval between shots</a></li><li><a href="/en/chapters/chapter-21/21-14-poyavlenie-vragov.html">How enemies appear</a></li><li><a href="/en/chapters/chapter-21/21-15-stolknoveniya-i-schet.html">Hits on enemies and scoring points</a></li><li><a href="/en/chapters/chapter-21/21-16-uron-i-neuyazvimost.html">Life, damage, and temporary invulnerability</a></li><li><a href="/en/chapters/chapter-21/21-17-slozhnost-i-volny.html">How game complexity grows</a></li><li><a href="/en/chapters/chapter-21/21-18-sostoyaniya-igry.html">Menu, game, pause and completion</a></li><li><a href="/en/chapters/chapter-21/21-19-perezapusk.html">Restarting the game without restarting the program</a></li><li><a href="/en/chapters/chapter-21/21-20-animatsiya-vzryva.html">Explosion animation</a></li><li><a href="/en/chapters/chapter-21/21-21-zvukovye-effekty.html">Sounds of shooting, hitting, and explosion</a></li><li><a href="/en/chapters/chapter-21/21-22-zvyozdnyj-fon.html">Starry background and drawing order</a></li><li><a href="/en/chapters/chapter-21/21-23-otladka-shutera.html">How to find and fix errors in a shooter</a></li><li><a href="/en/chapters/chapter-21/21-24-testiruemost.html">How to make a game convenient for automated tests</a></li><li><a href="/en/chapters/chapter-21/21-25-finalnaya-arhitektura.html">Putting together the final version of the game</a></li><li><a href="/en/chapters/chapter-21/21-26-itogi-proekta.html">What we have built and how to develop the game further</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/21-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-01: Practice</a></li><li><a href="/en/practice/21-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-02: Practice</a></li><li><a href="/en/practice/21-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-03: Practice</a></li><li><a href="/en/practice/21-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-04: Practice</a></li><li><a href="/en/practice/21-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-06: Practice</a></li><li><a href="/en/practice/21-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-08: Practice</a></li><li><a href="/en/practice/21-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-09: Practice</a></li><li><a href="/en/practice/21-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-11: Practice</a></li><li><a href="/en/practice/21-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-13: Practice</a></li><li><a href="/en/practice/21-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-14: Practice</a></li><li><a href="/en/practice/21-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-15: Practice</a></li><li><a href="/en/practice/21-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-16: Practice</a></li><li><a href="/en/practice/21-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-17: Practice</a></li><li><a href="/en/practice/21-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-20: Practice</a></li><li><a href="/en/practice/21-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 21-25: Practice</a></li></ul><div class="sidebar-title">Source code</div><ul class="toc-list"><li><a href="../../../projects/pygame/space-shooter/space_shooter.py"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> space_shooter.py</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-21/21-10-assety-i-zvuk.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-21/21-10-assety-i-zvuk.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-21/index.html">Chapter 21</a> / Game resources: graphics and sound</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 21 · Project: Space Shooter</div>
+<h1>Game resources: graphics and sound</h1>
+<p class="lede">Real sprites instead of rectangles — and a class that loads them exactly once.</p>
+<p>So far the ship, enemies, and bullets were drawn as simple rectangles and circles — convenient for the first steps (section 20.3). The final version uses custom sprites, drawn specifically for this project, instead of geometric placeholders.</p>
+<h2>Project sprites</h2>
+<figure style="margin:24px 0">
+<img alt="Real window: a small orange scout enemy on the left and a larger pink-red fighter enemy on the right, blue player ship at the bottom" src="/assets/img/chapter-21/output/19-two-enemy-types.png" style="width:100%;height:auto;border-radius:var(--radius-lg,20px);border:1px solid var(--color-border-default,#ddd);display:block" width="320"/>
+<figcaption style="text-align:center;font-size:13px;color:var(--color-text-muted,#6B6B7D);margin-top:8px">Three custom sprites at once: a scout, a fighter, and the player ship — different silhouettes and colors so you can tell the enemies apart at a glance.</figcaption>
+</figure>
+<p>All images are saved as files <code class="inline">.png</code> with a transparent background.
+    When loaded, they enter the Surface that supports the alpha channel (flag
+    <code class="inline">pygame.SRCALPHA</code> when creating such Surface, section 20.17, —
+    this is a property of Surface itself in pygame, not of PNG-file), so transparent pixels remain
+    transparent on the screen as well. Sprites are drawn directly through
+    <code class="inline">pygame.draw</code> in a separate script
+    <code class="inline">scripts/generate_chapter_21_assets.py</code>, not downloaded from somewhere —
+    simple geometric shapes, without a single existing commercial sprite.</p>
+<div style="overflow-x:auto;margin:20px 0">
+<table class="compare-table">
+<thead><tr><th>File</th><th>Role</th><th>Feature</th></tr></thead>
+<tbody><tr><td>player_ship.png</td><td>Player's ship</td><td>Arrow-shaped silhouette, light cabin, engine glow</td></tr><tr><td>enemy_scout.png</td><td>Fast, cheap enemy</td><td>Small, orange-red triangle</td></tr><tr><td>enemy_fighter.png</td><td>A slow, costly enemy</td><td>Larger, purplish-red, with side modules</td></tr><tr><td>bullet.png</td><td>Player's projectile</td><td>Small bright yellow capsule</td></tr><tr><td>explosion_sheet.png</td><td>Explosion animation</td><td>6 frames in a row — section 21.20 cuts them out with subsurface().</td></tr></tbody>
+</table>
+</div>
+<h2>AssetStore — load once</h2>
+<p>Section 20.24 already warned: loading a file inside the game loop is a common cause
+    of frame drops. Here everything is loaded once, when the game is created, in a separate class:</p>
+<div class="code-block">
+<div class="code-label"><span>fragment_asset_store.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">class</span> AssetStore:
+    <span class="tok-kw">def</span> __init__(self, image_dir, audio_dir):
+        self.images = {{}}
+        <span class="tok-kw">for</span> key <span class="tok-kw">in</span> (<span class="tok-str">"player_ship"</span>, <span class="tok-str">"enemy_scout"</span>, <span class="tok-str">"enemy_fighter"</span>, <span class="tok-str">"bullet"</span>):
+            self.images[key] = pygame.image.load(image_dir / <span class="tok-str">f"</span><span class="tok-str">{</span>{<span class="tok-str">key}</span>}<span class="tok-str">.png</span><span class="tok-str">"</span>).convert_alpha()
+
+        self.sounds = {{}}
+        <span class="tok-kw">for</span> key <span class="tok-kw">in</span> (<span class="tok-str">"laser"</span>, <span class="tok-str">"explosion"</span>, <span class="tok-str">"player_hit"</span>):
+            path = audio_dir / <span class="tok-str">f"</span><span class="tok-str">{</span>{<span class="tok-str">key}</span>}<span class="tok-str">.wav</span><span class="tok-str">"</span>
+            <span class="tok-kw">try</span>:
+                self.sounds[key] = pygame.mixer.Sound(<span class="tok-fn">str</span>(path))
+            <span class="tok-kw">except</span> (pygame.error, FileNotFoundError):
+                self.sounds[key] = <span class="tok-kw">None</span></code></pre>
+</div>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">convert_alpha() — the same meaning as in chapter 20</div>
+<div class="callout-body"><code class="inline">pygame.image.load(...)</code> already preserves the transparency of the loaded PNG on its own — <code class="inline">.convert_alpha()</code> does not "create" transparency but only prepares a copy in screen pixel format for quick rerendering (section 20.19). Here it is called immediately after uploading, while there are few images and this does not need to be delayed.</div>
+</div>
+</div>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">Sound — not required to start the game</div>
+<div class="callout-body">If the system has no sound device (e.g., during automated testing), <code class="inline">pygame.mixer.Sound(...)</code> may end with an error — in that case <code class="inline">self.sounds[key]</code> remains <code class="inline">None</code>, and the game still launches and works, just without sound. Section 21.21 shows how playback accounts for this on each call.</div>
+</div>
+</div>
+<div class="section-nav"><a href="/en/chapters/chapter-21/21-09-arhitektura-proekta.html"><div class="dir">← Back</div><div class="lbl">Dividing the game into classes</div></a><a class="next" href="/en/chapters/chapter-21/21-11-vector2-tochnoe-dvizhenie.html"><div class="dir">Next →</div><div class="lbl">Precise movement with Vector2</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

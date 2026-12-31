@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>What a number is for a computer — Python from Scratch — Cartesian School</title>
+<meta content="The difference between a mathematical number and its representation in a computer, and how names point to immutable numeric objects — without a 'box' model." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-04/04-01-chisla-i-peremennye.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-04/04-01-chisla-i-peremennye.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-04/04-01-chisla-i-peremennye.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-04/04-01-chisla-i-peremennye.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-04/04-01-chisla-i-peremennye.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="What a number is for a computer — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="The difference between a mathematical number and its representation in a computer, and how names point to immutable numeric objects — without a &#x27;box&#x27; model." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-04/04-01-chisla-i-peremennye.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="What a number is for a computer — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="The difference between a mathematical number and its representation in a computer, and how names point to immutable numeric objects — without a &#x27;box&#x27; model." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"What a number is for a computer — Python from Scratch — Cartesian School","description":"The difference between a mathematical number and its representation in a computer, and how names point to immutable numeric objects — without a 'box' model.","url":"https://www.cartesianschool.org/en/chapters/chapter-04/04-01-chisla-i-peremennye.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-04/04-01-chisla-i-peremennye.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-04/04-01-chisla-i-peremennye.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 4 · Numbers</div><ul class="toc-list"><li><a href="/en/chapters/chapter-04/index.html">Let's get started</a></li><li><a class="active" href="/en/chapters/chapter-04/04-01-chisla-i-peremennye.html">What a number is for a computer</a></li><li><a href="/en/chapters/chapter-04/04-06-int-glubzhe.html">int — integers without fear</a></li><li><a href="/en/chapters/chapter-04/04-07-sistemy-schisleniya.html">Number systems</a></li><li><a href="/en/chapters/chapter-04/04-02-kommentarii.html">Comments in calculations</a></li><li><a href="/en/chapters/chapter-04/04-08-operatory.html">Arithmetic operators</a></li><li><a href="/en/chapters/chapter-04/04-09-poryadok-operacij.html">Order of operations</a></li><li><a href="/en/chapters/chapter-04/04-10-delenie-i-ostatok.html">Division and remainder</a></li><li><a href="/en/chapters/chapter-04/04-11-stepeni.html">Powers and abs()</a></li><li><a href="/en/chapters/chapter-04/04-03-vidy-chisel.html">Map of number types</a></li><li><a href="/en/chapters/chapter-04/04-12-float-osnovy.html">float — fractional numbers</a></li><li><a href="/en/chapters/chapter-04/04-13-pochemu-01-02.html">Why 0.1 + 0.2 does not equal 0.3</a></li><li><a href="/en/chapters/chapter-04/04-14-sravnenie-float.html">Compare float correctly</a></li><li><a href="/en/chapters/chapter-04/04-15-okruglenie.html">Rounding: round, floor, ceil, trunc</a></li><li><a href="/en/chapters/chapter-04/04-16-decimal.html">Decimal — exact decimal arithmetic</a></li><li><a href="/en/chapters/chapter-04/04-17-fraction.html">Fraction — exact fractions</a></li><li><a href="/en/chapters/chapter-04/04-18-kompleksnye-chisla.html">complex and cmath</a></li><li><a href="/en/chapters/chapter-04/04-04-preobrazovanie-tipov.html">Type conversion of numbers</a></li><li><a href="/en/chapters/chapter-04/04-19-modul-math.html">Module math</a></li><li><a href="/en/chapters/chapter-04/04-20-random-i-secrets.html">random and secrets</a></li><li><a href="/en/chapters/chapter-04/04-21-statistics-i-inf-nan.html">statistics, inf and nan</a></li><li><a href="/en/chapters/chapter-04/04-22-chislovye-oshibki.html">Numeric errors and debugging</a></li><li><a href="/en/chapters/chapter-04/04-05-mini-proekt-itogi.html">Mini-projects and results</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/04-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-01: Practice</a></li><li><a href="/en/practice/04-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-02: Practice</a></li><li><a href="/en/practice/04-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-06: Practice</a></li><li><a href="/en/practice/04-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-07: Practice</a></li><li><a href="/en/practice/04-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-08: Practice</a></li><li><a href="/en/practice/04-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-09: Practice</a></li><li><a href="/en/practice/04-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-10: Practice</a></li><li><a href="/en/practice/04-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-11: Practice</a></li><li><a href="/en/practice/04-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-12: Practice</a></li><li><a href="/en/practice/04-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-13: Practice</a></li><li><a href="/en/practice/04-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-14: Practice</a></li><li><a href="/en/practice/04-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-15: Practice</a></li><li><a href="/en/practice/04-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-16: Practice</a></li><li><a href="/en/practice/04-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-17: Practice</a></li><li><a href="/en/practice/04-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-18: Practice</a></li><li><a href="/en/practice/04-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-19: Practice</a></li><li><a href="/en/practice/04-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-20: Practice</a></li><li><a href="/en/practice/04-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-21: Practice</a></li><li><a href="/en/practice/04-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-22: Practice</a></li><li><a href="/en/practice/04-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-03: Practice</a></li><li><a href="/en/practice/04-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-04: Practice</a></li><li><a href="/en/practice/04-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 04-05: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-04/04-01-chisla-i-peremennye.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-04/04-01-chisla-i-peremennye.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-04/index.html">Chapter 4</a> / What is a number for a computer</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 4 · Python likes numbers</div>
+<h1>What a number is for a computer</h1>
+<p class="lede">Before studying the types of numbers, let's figure out what a "number" actually means from the computer's point of view, and how names are connected to numerical objects.</p>
+<p>People see numbers as abstract concepts: <code class="inline">10</code>,
+    <code class="inline">3.14</code>, <code class="inline">1/3</code>, even
+    <code class="inline">∞</code>. The computer does not 'understand' numbers mathematically — it stores them <strong>representation</strong>: a specific sequence of bytes according to specific rules.</p>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><svg aria-label="A mathematical number and its representation in a computer are related but do not always match" data-diagram="process-flow" role="img" style="width:100%;height:auto;max-width:664px;" viewbox="0 0 664 152" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-23-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><rect fill="#EDE9FE" height="112" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="92.0" y="32">Number in</tspan><tspan x="92.0" y="50">in mathematics</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="92.0" y="78">10, 3.14, 1/3, ∞</tspan></text><line marker-end="url(#en-svg-23-arrow)" stroke="#5B24F9" stroke-width="2" x1="190" x2="234" y1="66.0" y2="66.0"></line><rect fill="#EDE9FE" height="112" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="240" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="332.0" y="32">Representation in</tspan><tspan x="332.0" y="50">computer</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="332.0" y="78">a specific way</tspan><tspan x="332.0" y="92">storage</tspan></text><line marker-end="url(#en-svg-23-arrow)" stroke="#5B24F9" stroke-width="2" x1="430" x2="474" y1="66.0" y2="66.0"></line><rect fill="#EDE9FE" height="112" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="480" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="572.0" y="32">Result</tspan><tspan x="572.0" y="50">calculations</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="572.0" y="78">sometimes precise, sometimes</tspan><tspan x="572.0" y="92">— no</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">A mathematical number and its representation in a computer are related but do not always match</figcaption></figure>
+<p>For integers this distinction is almost imperceptible — the representation in the computer behaves
+    just like a number in mathematics. But for fractional numbers the difference becomes important — and we
+    will examine it in detail in sections 4.10–4.11, when we get to <code class="inline">float</code>.
+    For now, it’s enough to remember the principle itself: what you write in code and what is actually stored
+    inside are related but not necessarily identical things.</p>
+<h2 id="imena-i-chisla">Names refer to numeric objects</h2>
+<p>In Chapter 3 we discussed an important principle: a name (variable) is not a "box" into which a value is path, but rather an arrow pointing to an object. The same principle applies to numbers.</p>
+<div class="code-block">
+<div class="code-label"><span>age.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>age = <span class="tok-num">10</span>
+<span class="tok-fn">print</span>(age)</code></pre>
+</div>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto;display:flex;justify-content:center;flex-direction:column;align-items:center"><svg aria-label="age indicates the numeric object 10 — does not 'contain' it" data-diagram="reference-diagram" role="img" style="width:100%;height:auto;max-width:400px" viewbox="0 0 400 90" xmlns="http://www.w3.org/2000/svg">
+<defs><marker id="en-svg-24-arrow2" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs>
+<text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="20" font-weight="700" x="10" y="52">age</text>
+<line marker-end="url(#en-svg-24-arrow2)" stroke="#5B24F9" stroke-width="2.5" x1="95" x2="220" y1="45" y2="45"></line>
+<rect fill="#EDE9FE" height="60" rx="4" stroke="#5B24F9" stroke-width="2" width="160" x="230" y="15"></rect>
+<text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="17" text-anchor="middle" x="310" y="52">10</text>
+</svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">age indicates the numeric object 10 — does not 'contain' it</figcaption></figure>
+<h2 id="peremennaya-menyaet-znachenie">What happens when age = age + 1</h2>
+<p>Numbers in Python — <strong>immutable</strong> (immutable) objects: the object itself
+    <code class="inline">10</code> it is impossible to "edit" in 11. When we write:</p>
+<div class="code-block">
+<div class="code-label"><span>age2.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>age = <span class="tok-num">10</span>
+age = age + <span class="tok-num">1</span>
+<span class="tok-fn">print</span>(age)  <span class="tok-com"># 11</span></code></pre>
+</div>
+<p>it is not editing that occurs, but reassignment — Python calculates a new value and
+    forces the name <code class="inline">age</code> point to a NEW object:</p>
+<figure style="margin:24px 0;padding:20px 20px 12px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto;display:flex;flex-direction:column;align-items:center"><svg aria-label="BEFORE: age points to 10" data-diagram="reference-diagram" role="img" style="width:100%;height:auto;max-width:370px" viewbox="0 0 370 90" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-25-arrowns" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700"><tspan x="0" y="45.0">age (before)</tspan></text><line marker-end="url(#en-svg-25-arrowns)" stroke="#5B24F9" stroke-width="2.5" x1="140" x2="192" y1="39.0" y2="39.0"></line><rect fill="#EDE9FE" height="46" rx="4" stroke="#5B24F9" stroke-width="2" width="160" x="200" y="16"></rect><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle"><tspan x="280.0" y="44.0">10</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">BEFORE: age points to 10</figcaption></figure>
+<p style="text-align:center;font-family:'JetBrains Mono',monospace;color:var(--ink-soft,#6B6B7D);margin:8px 0">
+    calculation: 10 + 1 → 11
+    </p>
+<figure style="margin:24px 0;padding:20px 20px 12px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto;display:flex;flex-direction:column;align-items:center"><svg aria-label="AFTER: age points to the new object 11 — the old object 10 is no longer needed" data-diagram="reference-diagram" role="img" style="width:100%;height:auto;max-width:370px" viewbox="0 0 370 90" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-26-arrowns" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="17" font-weight="700"><tspan x="0" y="45.0">age (after)</tspan></text><line marker-end="url(#en-svg-26-arrowns)" stroke="#5B24F9" stroke-width="2.5" x1="140" x2="192" y1="39.0" y2="39.0"></line><rect fill="#EDE9FE" height="46" rx="4" stroke="#5B24F9" stroke-width="2" width="160" x="200" y="16"></rect><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="15" text-anchor="middle"><tspan x="280.0" y="44.0">11</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">AFTER: age points to the new object 11 — the old object 10 is no longer needed</figcaption></figure>
+<div class="callout callout-warning">
+<div class="cs-icon-emblem cs-icon-emblem--warning"><svg aria-hidden="true" class="cs-icon cs-icon--warning"><use href="/assets/icons/cartesian/icons.svg#icon-warning"></use></svg></div>
+<div>
+<div class="callout-title">Exact wording is important</div>
+<div class="callout-body">Python did not "change the number 10 to 11." Integers <strong>are immutable</strong>: Python calculated the result <code class="inline">10 + 1</code>, got a new object <code class="inline">11</code> and reassigned the name <code class="inline">age</code> to this new object. This is exactly the same model “name → object” and “reassignment changes the binding, not the object itself” that we discussed in Chapter 3.</div>
+</div>
+</div>
+<p>We will return to this principle of immutability throughout the course — it
+    explains the behavior of strings, tuples and (unlike them) why lists behave
+    differently when we get to them in the next chapters.</p>
+<div class="callout callout-tip">
+<div class="cs-icon-emblem cs-icon-emblem--practice"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg></div>
+<div>
+<div class="callout-title">Let's try</div>
+<div class="callout-body">Type this example in the browser practice or in REPL (chapter 3) — and check after each line <code class="inline">id(age)</code>. The number (the object's memory address in CPython) will change after reassignment — clear evidence that the object really has become a different one.</div>
+</div>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: numbers as objects, not boxes</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="04-01"></div>
+</div>
+<a class="nc-btn" href="/en/practice/04-01/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["04-01"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="04-01"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-04/index.html"><div class="dir">← Back</div><div class="lbl">Let's get started</div></a><a class="next" href="/en/chapters/chapter-04/04-06-int-glubzhe.html"><div class="dir">Next →</div><div class="lbl">int — integers without fear</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Debugging loops: 10 typical mistakes — Python from Scratch — Cartesian School</title>
+<meta content="10 named types of loop errors, trace method, off-by-one, variable after for, names and shadowing." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-10/10-13-otladka-ciklov.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-10/10-13-otladka-ciklov.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-10/10-13-otladka-ciklov.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-10/10-13-otladka-ciklov.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-10/10-13-otladka-ciklov.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Debugging loops: 10 typical mistakes — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="10 named types of loop errors, trace method, off-by-one, variable after for, names and shadowing." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-10/10-13-otladka-ciklov.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Debugging loops: 10 typical mistakes — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="10 named types of loop errors, trace method, off-by-one, variable after for, names and shadowing." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Debugging loops: 10 typical mistakes — Python from Scratch — Cartesian School","description":"10 named types of loop errors, trace method, off-by-one, variable after for, names and shadowing.","url":"https://www.cartesianschool.org/en/chapters/chapter-10/10-13-otladka-ciklov.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-10/10-13-otladka-ciklov.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-10/10-13-otladka-ciklov.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 10 · Loops</div><ul class="toc-list"><li><a href="/en/chapters/chapter-10/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-10/10-01-cikly-for.html">Repetition and first loop for</a></li><li><a href="/en/chapters/chapter-10/10-09-range-podrobno.html">range() in detail: start, stop, step</a></li><li><a href="/en/chapters/chapter-10/10-10-enumerate-i-nakoplenie.html">Index, value, enumerate(), and accumulation</a></li><li><a href="/en/chapters/chapter-10/10-02-if-vlozhennye-cikly.html">if inside loops, nested loops</a></li><li><a href="/en/chapters/chapter-10/10-03-perebor-strok-while.html">Iterating over strings and while loops</a></li><li><a href="/en/chapters/chapter-10/10-04-break-continue.html">break, continue, and loop-else</a></li><li><a href="/en/chapters/chapter-10/10-11-poisk-filtr-summa.html">Search, filtering, and summation</a></li><li><a href="/en/chapters/chapter-10/10-12-proverka-vvoda.html">Input checking in a loop</a></li><li><a href="/en/chapters/chapter-10/10-05-mini-proekt-ugadaj-v2.html">Mini-project: "Guess the Number", version 2</a></li><li><a class="active" href="/en/chapters/chapter-10/10-13-otladka-ciklov.html">Debugging loops: 10 common mistakes</a></li><li><a href="/en/chapters/chapter-10/10-06-avtomatiziruem-figury.html">Automate a square and any shape</a></li><li><a href="/en/chapters/chapter-10/10-07-avtomatiziruem-mandalu.html">Automatically draw a mandala</a></li><li><a href="/en/chapters/chapter-10/10-14-sluchajnye-uzory.html">Random patterns: wandering and stars</a></li><li><a href="/en/chapters/chapter-10/10-15-setka-figur.html">Figure grid: nested loops in Turtle</a></li><li><a href="/en/chapters/chapter-10/10-08-spirali-itogi.html">Spirals of arcs and summary</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/10-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-01: Practice</a></li><li><a href="/en/practice/10-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-09: Practice</a></li><li><a href="/en/practice/10-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-10: Practice</a></li><li><a href="/en/practice/10-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-11: Practice</a></li><li><a href="/en/practice/10-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-02: Practice</a></li><li><a href="/en/practice/10-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-12: Practice</a></li><li><a href="/en/practice/10-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-24: Practice</a></li><li><a href="/en/practice/10-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-03: Practice</a></li><li><a href="/en/practice/10-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-23: Practice</a></li><li><a href="/en/practice/10-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-04: Practice</a></li><li><a href="/en/practice/10-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-13: Practice</a></li><li><a href="/en/practice/10-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-14: Practice</a></li><li><a href="/en/practice/10-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-22: Practice</a></li><li><a href="/en/practice/10-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-15: Practice</a></li><li><a href="/en/practice/10-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-05: Practice</a></li><li><a href="/en/practice/10-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-16: Practice</a></li><li><a href="/en/practice/10-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-17: Practice</a></li><li><a href="/en/practice/10-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-18: Practice</a></li><li><a href="/en/practice/10-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-06: Practice</a></li><li><a href="/en/practice/10-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-07: Practice</a></li><li><a href="/en/practice/10-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-19: Practice</a></li><li><a href="/en/practice/10-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-20: Practice</a></li><li><a href="/en/practice/10-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-08: Practice</a></li><li><a href="/en/practice/10-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 10-21: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-10/10-13-otladka-ciklov.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-10/10-13-otladka-ciklov.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-10/index.html">Chapter 10</a> / Debugging loops</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 10 · A bit of automation!</div>
+<h1>Debugging loops</h1>
+<p class="lede">Ten common loop errors and a universal method to find them — a manually built trace table, line by line.</p>
+<h2>How to read someone else's (and your own) broken loop</h2>
+<p>Loops are the most common place where the program <em>works</em>, but gives the wrong result,
+    or completely freezes. Good news: the overwhelming majority of such errors fit
+    into just a dozen typical scenarios. Let's go through them one by one.</p>
+<div class="callout callout-warning">
+<div>
+<div class="callout-title">Important: we will NOT run hanging code</div>
+<div class="callout-body">Some examples below describe infinite loops — in practice on this page you will <strong>to read and predict</strong> behavior of the code, and not to run a real hanging loop in the browser. If the code in your program really hangs — stop it manually (<code class="inline">Ctrl+C</code> in the terminal, "Interrupt kernel" in Jupyter), without waiting for self-stop.</div>
+</div>
+</div>
+<h2>10 Typical Loop Errors</h2>
+<div style="margin:18px 0;padding:16px 20px;background:var(--color-bg-surface,#FAFAFC);border-left:4px solid #DB2777;border-radius:10px"><div style="font-family:Sora,sans-serif;font-weight:700;margin-bottom:8px">1. Forgot to update the state</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">while</span> count &lt; <span class="tok-num">5</span>:
+    <span class="tok-fn">print</span>(count)
+    <span class="tok-com"># forgot count += 1</span></code></pre>
+</div><p style="margin-top:8px">A condition will never become false — an infinite loop. Check that inside while there is a string that changes the variable from the condition.</p></div><div style="margin:18px 0;padding:16px 20px;background:var(--color-bg-surface,#FAFAFC);border-left:4px solid #DB2777;border-radius:10px"><div style="font-family:Sora,sans-serif;font-weight:700;margin-bottom:8px">2. Off-by-one error in range()</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">1</span>, <span class="tok-num">10</span>):
+    <span class="tok-fn">print</span>(i)  <span class="tok-com"># will not output 10!</span></code></pre>
+</div><p style="margin-top:8px">range(1, 10) gives 1..9 — if you need to include 10, it is range(1, 11). Classic off-by-one mistake.</p></div><div style="margin:18px 0;padding:16px 20px;background:var(--color-bg-surface,#FAFAFC);border-left:4px solid #DB2777;border-radius:10px"><div style="font-family:Sora,sans-serif;font-weight:700;margin-bottom:8px">3. Incorrect indentation of the body</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">for</span> n <span class="tok-kw">in</span> numbers:
+<span class="tok-fn">print</span>(n)  <span class="tok-com"># SyntaxError: expected indentation</span></code></pre>
+</div><p style="margin-top:8px">The loop body must be indented. Without it, Python will not even start the program.</p></div><div style="margin:18px 0;padding:16px 20px;background:var(--color-bg-surface,#FAFAFC);border-left:4px solid #DB2777;border-radius:10px"><div style="font-family:Sora,sans-serif;font-weight:700;margin-bottom:8px">4. The counter is reset inside the loop</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">for</span> n <span class="tok-kw">in</span> numbers:
+    count = <span class="tok-num">0</span>
+    count += <span class="tok-num">1</span></code></pre>
+</div><p style="margin-top:8px">count is reset on each iteration — at the end it always has 1, not the total count. Initialization must be BEFORE the loop, not inside.</p></div><div style="margin:18px 0;padding:16px 20px;background:var(--color-bg-surface,#FAFAFC);border-left:4px solid #DB2777;border-radius:10px"><div style="font-family:Sora,sans-serif;font-weight:700;margin-bottom:8px">5. break at the wrong indentation level</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">for</span> n <span class="tok-kw">in</span> numbers:
+    <span class="tok-kw">if</span> n == <span class="tok-num">5</span>:
+    <span class="tok-kw">break</span>  <span class="tok-com"># not inside the body of if!</span></code></pre>
+</div><p style="margin-top:8px">break, located outside if (due to indentation), will trigger on the first iteration regardless of the condition. Check indentations as carefully as conditions.</p></div><div style="margin:18px 0;padding:16px 20px;background:var(--color-bg-surface,#FAFAFC);border-left:4px solid #DB2777;border-radius:10px"><div style="font-family:Sora,sans-serif;font-weight:700;margin-bottom:8px">6. continue before updating</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">while</span> count &lt; <span class="tok-num">5</span>:
+    <span class="tok-kw">if</span> count == <span class="tok-num">2</span>:
+        <span class="tok-kw">continue</span>
+    <span class="tok-fn">print</span>(count)
+    count += <span class="tok-num">1</span></code></pre>
+</div><p style="margin-top:8px">When count == 2, continue skips count += 1 — and count will remain equal to 2 forever. An infinite loop, and it is especially hard to notice.</p></div><div style="margin:18px 0;padding:16px 20px;background:var(--color-bg-surface,#FAFAFC);border-left:4px solid #DB2777;border-radius:10px"><div style="font-family:Sora,sans-serif;font-weight:700;margin-bottom:8px">7. Confusion of nested loop variables</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">3</span>):
+    <span class="tok-kw">for</span> i <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">4</span>):
+        <span class="tok-fn">print</span>(i)</code></pre>
+</div><p style="margin-top:8px">The inner loop uses the same name i as the outer one — the external value i is overwritten and lost. Use different names, for example i and j.</p></div><div style="margin:18px 0;padding:16px 20px;background:var(--color-bg-surface,#FAFAFC);border-left:4px solid #DB2777;border-radius:10px"><div style="font-family:Sora,sans-serif;font-weight:700;margin-bottom:8px">8. Incorrect negative step</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">for</span> n <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">10</span>, <span class="tok-num">0</span>):
+    <span class="tok-fn">print</span>(n)  <span class="tok-com"># will output nothing</span></code></pre>
+</div><p style="margin-top:8px">range(10, 0) with the default step +1 will never go from 10 to 0 — range(10, 0, -1 is needed).</p></div><div style="margin:18px 0;padding:16px 20px;background:var(--color-bg-surface,#FAFAFC);border-left:4px solid #DB2777;border-radius:10px"><div style="font-family:Sora,sans-serif;font-weight:700;margin-bottom:8px">9. Mismatch of state and condition</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">while</span> list:
+    <span class="tok-fn">print</span>(list[<span class="tok-num">0</span>])
+    <span class="tok-com"># forgot to remove an element from list</span></code></pre>
+</div><p style="margin-top:8px">The condition checks list (while the list is not empty), but the body never shrinks the list — an infinite loop, even though it looks different from a counter.</p></div><div style="margin:18px 0;padding:16px 20px;background:var(--color-bg-surface,#FAFAFC);border-left:4px solid #DB2777;border-radius:10px"><div style="font-family:Sora,sans-serif;font-weight:700;margin-bottom:8px">10. Condition false from the very beginning</div>
+<div class="code-block">
+<div class="code-label"><span>bug.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>n = <span class="tok-num">10</span>
+<span class="tok-kw">while</span> n &lt; <span class="tok-num">5</span>:
+    <span class="tok-fn">print</span>(n)
+    n += <span class="tok-num">1</span></code></pre>
+</div><p style="margin-top:8px">The body will not execute even once — zero iterations. This is not an error in itself, but a common surprise if the condition was not checked in advance.</p></div>
+<h2>Debugging method: manual trace table</h2>
+<p>When a loop behaves unexpectedly, the most reliable way to figure it out is to build the same trace table we used throughout this section, but now for the real, broken code:</p>
+<div style="overflow-x:auto;margin:20px 0">
+<table class="compare-table">
+<thead><tr><th>Iteration</th><th>Condition</th><th>Variables BEFORE the body</th><th>What is printed</th><th>Variables AFTER the body</th></tr></thead>
+<tbody><tr><td>1</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>2</td><td>…</td><td>…</td><td>…</td><td>…</td></tr><tr><td>…</td><td>…</td><td>…</td><td>…</td><td>…</td></tr></tbody>
+</table>
+</div>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">Fill in the table row by row, as if you are Python</div>
+<div class="callout-body">Do not try to guess the result entirely. Take the first iteration, write out the condition in full, variable values before and after the body — and repeat until you see where the expectation diverged from what happens in reality.</div>
+</div>
+</div>
+<h2>Off-by-one — separate parsing</h2>
+<p>"Off-by-one error" — the most common family of loop bugs: the loop runs one time
+    more or less than necessary.</p>
+<div style="display:flex;gap:20px;flex-wrap:wrap;margin:20px 0;align-items:flex-start">
+<div style="flex:1 1 260px;min-width:220px"><figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto;display:flex;flex-direction:column;align-items:center"><svg aria-label="range(1, 10) — the last value is 9, not 10!" role="img" style="width:100%;height:auto;max-width:802px" viewbox="0 0 802 110" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-25-arrowrd" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#B9A0FC"></path></marker></defs><circle cx="50" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="50" y="85">1</text><line marker-end="url(#en-svg-25-arrowrd)" stroke="#B9A0FC" stroke-width="2.5" x1="60" x2="118" y1="55" y2="55"></line><circle cx="128" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="128" y="85">2</text><line marker-end="url(#en-svg-25-arrowrd)" stroke="#B9A0FC" stroke-width="2.5" x1="138" x2="196" y1="55" y2="55"></line><circle cx="206" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="206" y="85">3</text><line marker-end="url(#en-svg-25-arrowrd)" stroke="#B9A0FC" stroke-width="2.5" x1="216" x2="274" y1="55" y2="55"></line><circle cx="284" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="284" y="85">4</text><line marker-end="url(#en-svg-25-arrowrd)" stroke="#B9A0FC" stroke-width="2.5" x1="294" x2="352" y1="55" y2="55"></line><circle cx="362" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="362" y="85">5</text><line marker-end="url(#en-svg-25-arrowrd)" stroke="#B9A0FC" stroke-width="2.5" x1="372" x2="430" y1="55" y2="55"></line><circle cx="440" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="440" y="85">6</text><line marker-end="url(#en-svg-25-arrowrd)" stroke="#B9A0FC" stroke-width="2.5" x1="450" x2="508" y1="55" y2="55"></line><circle cx="518" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="518" y="85">7</text><line marker-end="url(#en-svg-25-arrowrd)" stroke="#B9A0FC" stroke-width="2.5" x1="528" x2="586" y1="55" y2="55"></line><circle cx="596" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="596" y="85">8</text><line marker-end="url(#en-svg-25-arrowrd)" stroke="#B9A0FC" stroke-width="2.5" x1="606" x2="664" y1="55" y2="55"></line><circle cx="674" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="674" y="85">9</text><line stroke="#E4E1F5" stroke-dasharray="4 4" stroke-width="2.5" x1="684" x2="742" y1="55" y2="55"></line><circle cx="752" cy="55" fill="#fff" r="10" stroke="#B9A0FC" stroke-width="2.5"></circle><text fill="#8A8A9A" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle" x="752" y="85">10</text><text fill="#8A8A9A" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="752" y="35">stop — excluded</text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">range(1, 10) — the last value is 9, not 10!</figcaption></figure></div>
+<div style="flex:1 1 260px;min-width:220px"><figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto;display:flex;flex-direction:column;align-items:center"><svg aria-label="range(1, 11) — correct if you need to reach 10 inclusive" role="img" style="width:100%;height:auto;max-width:880px" viewbox="0 0 880 110" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-26-arrowrd" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#B9A0FC"></path></marker></defs><circle cx="50" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="50" y="85">1</text><line marker-end="url(#en-svg-26-arrowrd)" stroke="#B9A0FC" stroke-width="2.5" x1="60" x2="118" y1="55" y2="55"></line><circle cx="128" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="128" y="85">2</text><line marker-end="url(#en-svg-26-arrowrd)" stroke="#B9A0FC" stroke-width="2.5" x1="138" x2="196" y1="55" y2="55"></line><circle cx="206" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="206" y="85">3</text><line marker-end="url(#en-svg-26-arrowrd)" stroke="#B9A0FC" stroke-width="2.5" x1="216" x2="274" y1="55" y2="55"></line><circle cx="284" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="284" y="85">4</text><line marker-end="url(#en-svg-26-arrowrd)" stroke="#B9A0FC" stroke-width="2.5" x1="294" x2="352" y1="55" y2="55"></line><circle cx="362" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="362" y="85">5</text><line marker-end="url(#en-svg-26-arrowrd)" stroke="#B9A0FC" stroke-width="2.5" x1="372" x2="430" y1="55" y2="55"></line><circle cx="440" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="440" y="85">6</text><line marker-end="url(#en-svg-26-arrowrd)" stroke="#B9A0FC" stroke-width="2.5" x1="450" x2="508" y1="55" y2="55"></line><circle cx="518" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="518" y="85">7</text><line marker-end="url(#en-svg-26-arrowrd)" stroke="#B9A0FC" stroke-width="2.5" x1="528" x2="586" y1="55" y2="55"></line><circle cx="596" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="596" y="85">8</text><line marker-end="url(#en-svg-26-arrowrd)" stroke="#B9A0FC" stroke-width="2.5" x1="606" x2="664" y1="55" y2="55"></line><circle cx="674" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="674" y="85">9</text><line marker-end="url(#en-svg-26-arrowrd)" stroke="#B9A0FC" stroke-width="2.5" x1="684" x2="742" y1="55" y2="55"></line><circle cx="752" cy="55" fill="#5B24F9" r="10"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="14" font-weight="700" text-anchor="middle" x="752" y="85">10</text><line stroke="#E4E1F5" stroke-dasharray="4 4" stroke-width="2.5" x1="762" x2="820" y1="55" y2="55"></line><circle cx="830" cy="55" fill="#fff" r="10" stroke="#B9A0FC" stroke-width="2.5"></circle><text fill="#8A8A9A" font-family="JetBrains Mono, monospace" font-size="13" text-anchor="middle" x="830" y="85">11</text><text fill="#8A8A9A" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="830" y="35">stop — excluded</text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:10px">range(1, 11) — correct if you need to reach 10 inclusive</figcaption></figure></div>
+</div>
+<h3>Boundary cases checklist</h3>
+<div style="overflow-x:auto;margin:20px 0">
+<table class="compare-table">
+<thead><tr><th>Question</th><th>Why check</th></tr></thead>
+<tbody><tr><td>What will happen with zero repetitions (empty sequence)?</td><td>the body of the loop will not execute at all — won’t the code break after the loop</td></tr><tr><td>What will happen with one repetition?</td><td>the most common source of off-by-one errors</td></tr><tr><td>Is the last boundary included where it should be?</td><td>stop range() and slices is not enabled by default</td></tr><tr><td>Does the step direction match the start→stop direction?</td><td>a positive step for growth, a negative one for declining</td></tr></tbody>
+</table>
+</div>
+<div style="overflow-x:auto;margin:20px 0">
+<table class="compare-table">
+<thead><tr><th>Case</th><th>Example</th><th>How many iterations</th></tr></thead>
+<tbody><tr><td>Zero</td><td>for n in []:</td><td>0 — the body will not execute even once</td></tr><tr><td>One</td><td>for n in [7]:</td><td>1</td></tr><tr><td>Many</td><td>for n in range(1000):</td><td>1000</td></tr></tbody>
+</table>
+</div>
+<h2>Loop variable after its completion</h2>
+<div class="code-block">
+<div class="code-label"><span>peremennaya_posle_cikla.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">for</span> n <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">5</span>):
+    <span class="tok-kw">pass</span>
+
+<span class="tok-fn">print</span>(n)  <span class="tok-com"># 4 — the last value that n took</span></code></pre>
+</div>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">The variable does not disappear after for</div>
+<div class="callout-body">After completion <code class="inline">for</code> the loop variable remains bound to the last value it received — unlike in some other languages, loops in Python do not have a separate scope of their own. Exception: if the sequence was empty, the body was never executed, and the loop variable was not created at all — accessing it after the loop in this case causes <code class="inline">NameError</code>.</div>
+</div>
+</div>
+<h2>Loop variable names</h2>
+<p>Short names like <code class="inline">i</code>, <code class="inline">j</code>,
+    <code class="inline">k</code> — a long-standing tradition for simple numeric counters (especially in nested loops), but as soon as variable of a loop has real meaning — name it meaningfully: <code class="inline">for word in words:</code> reads more clearly than
+    <code class="inline">for x in y:</code>.</p>
+<div class="callout callout-warning">
+<div>
+<div class="callout-title">Variable shading (shadowing)</div>
+<div class="callout-body">If you manually assign a new value to the loop variable inside a loop, or use a name that already existed outside the loop, you can accidentally overwrite a value you need. This mistake is especially easy to make in nested loops with the same names (see bug #7 above).</div>
+</div>
+</div>
+<h2>Preview: changing the list while iterating</h2>
+<div class="callout callout-warning">
+<div>
+<div class="callout-title">Don't change the list you're going through now</div>
+<div class="callout-body">Removing or adding elements in list directly during a loop <code class="inline">for элемент in list:</code> may lead to some elements being skipped or processed twice. We will examine this topic and safe ways to work around it in the chapter about lists — for now, it’s enough to know that you shouldn’t do it.</div>
+</div>
+</div>
+<h2>A little about performance</h2>
+<p>Each extra level of loop nesting multiplies the number of iterations (we have already seen this with the
+multiplication table). As long as you are working with thousands rather than millions of values, the difference
+is not noticeable. A formal analysis of algorithm speed awaits you in later chapters — for now
+intuition is enough: a nested loop inside a loop usually runs noticeably slower than a single
+loop of the same size.</p>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: find the error in the loop</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="10-17"></div>
+</div>
+<a class="nc-btn" href="/en/practice/10-17/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["10-17"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="10-17"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: off-by-one — count the iterations</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="10-18"></div>
+</div>
+<a class="nc-btn" href="/en/practice/10-18/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["10-18"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="10-18"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-10/10-05-mini-proekt-ugadaj-v2.html"><div class="dir">← Back</div><div class="lbl">Guess the number v2</div></a><a class="next" href="/en/chapters/chapter-10/10-06-avtomatiziruem-figury.html"><div class="dir">Next →</div><div class="lbl">Automating Shapes</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

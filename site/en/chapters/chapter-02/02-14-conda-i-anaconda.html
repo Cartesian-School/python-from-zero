@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>conda, Miniconda, Miniforge, Anaconda — Python from Scratch — Cartesian School</title>
+<meta content="Analyzing conda as an environment and package manager for data science, the difference between Anaconda/Miniconda/Miniforge and the interaction of conda with pip." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-02/02-14-conda-i-anaconda.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-02/02-14-conda-i-anaconda.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-02/02-14-conda-i-anaconda.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-02/02-14-conda-i-anaconda.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-02/02-14-conda-i-anaconda.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="conda, Miniconda, Miniforge, Anaconda — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Analyzing conda as an environment and package manager for data science, the difference between Anaconda/Miniconda/Miniforge and the interaction of conda with pip." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-02/02-14-conda-i-anaconda.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="conda, Miniconda, Miniforge, Anaconda — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Analyzing conda as an environment and package manager for data science, the difference between Anaconda/Miniconda/Miniforge and the interaction of conda with pip." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"conda, Miniconda, Miniforge, Anaconda — Python from Scratch — Cartesian School","description":"Analyzing conda as an environment and package manager for data science, the difference between Anaconda/Miniconda/Miniforge and the interaction of conda with pip.","url":"https://www.cartesianschool.org/en/chapters/chapter-02/02-14-conda-i-anaconda.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-02/02-14-conda-i-anaconda.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-02/02-14-conda-i-anaconda.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 2 · Installing Python</div><ul class="toc-list"><li><a href="/en/chapters/chapter-02/index.html">Let's get started</a></li><li><a href="/en/chapters/chapter-02/02-01-govorim-na-yazyke-kompyutera.html">What exactly are we installing?</a></li><li><a href="/en/chapters/chapter-02/02-04-terminal-shell-i-path.html">Terminal, shell and PATH</a></li><li><a href="/en/chapters/chapter-02/02-02-windows.html">Setting on Windows</a></li><li><a href="/en/chapters/chapter-02/02-03-mac.html">Installation on macOS</a></li><li><a href="/en/chapters/chapter-02/02-05-linux.html">Installation on Linux</a></li><li><a href="/en/chapters/chapter-02/02-06-kakoj-python-zapushen.html">Which Python is actually running</a></li><li><a href="/en/chapters/chapter-02/02-07-vscode-ustanovka-i-rasshireniya.html">VS Code: installation and extensions</a></li><li><a href="/en/chapters/chapter-02/02-08-vscode-konfiguraciya.html">VS Code: interpreter and workflow</a></li><li><a href="/en/chapters/chapter-02/02-09-pycharm.html">PyCharm: project, interpreter, environment</a></li><li><a href="/en/chapters/chapter-02/02-10-zachem-nuzhny-venv.html">Virtual environments — why they are needed</a></li><li><a href="/en/chapters/chapter-02/02-11-sozdanie-venv.html">Creating .venv</a></li><li><a href="/en/chapters/chapter-02/02-12-pervyj-paket.html">Installing your first package</a></li><li><a href="/en/chapters/chapter-02/02-13-pip-pipx-venv-virtualenv-uv.html">pip, pipx, venv, virtualenv, uv</a></li><li><a class="active" href="/en/chapters/chapter-02/02-14-conda-i-anaconda.html">conda, Miniconda, Miniforge, Anaconda</a></li><li><a href="/en/chapters/chapter-02/02-15-ide-i-okruzheniya.html">How IDE, Python and the environment are connected</a></li><li><a href="/en/chapters/chapter-02/02-16-diagnostika.html">Typical problems and diagnostics</a></li><li><a href="/en/chapters/chapter-02/02-17-rekomendacii-i-itogi.html">Recommendations Cartesian School and results</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-02/02-14-conda-i-anaconda.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-02/02-14-conda-i-anaconda.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-02/index.html">Chapter 2</a> / conda / Anaconda</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 2 · Let's install Python!</div>
+<h1>conda, Miniconda, Miniforge, Anaconda</h1>
+<p class="lede">Another family of tools, originating from data science — with its own model of environments and its own view on packages.</p>
+<p><strong>conda</strong> is another package and environment manager, originally created for
+    data science and scientific computing by Anaconda, Inc. Its key difference from pip:
+    conda can install not only Python-packages but also <strong>non-Python</strong>
+    dependencies — for example, compilers, CUDA libraries for video cards, system libraries for scientific computing — things that pip cannot handle alone.</p>
+<h2 id="semejstvo">Anaconda, Miniconda, Miniforge — what is the difference</h2>
+<p>All three — are <em>ways to get conda on a computer</em>, not three different tools:</p>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto;display:flex;flex-direction:column;align-items:center"><svg aria-label='All three use the same conda tool — only what comes "in the kit" differs' data-diagram="block-diagram" role="img" style="width:100%;height:auto;max-width:644px" viewbox="0 0 644 266" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-1-arrow" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#B9A0FC"></path></marker></defs><rect fill="#5B24F9" height="76" rx="4" width="240" x="202.0" y="10"></rect><text fill="#fff" font-family="Sora, sans-serif" font-size="16" font-weight="700" text-anchor="middle"><tspan x="322.0" y="43.0">Distributions on</tspan><tspan x="322.0" y="63.0">based on conda</tspan></text><line stroke="#5B24F9" stroke-width="2.5" x1="322.0" x2="322.0" y1="86" y2="113"></line><line stroke="#5B24F9" stroke-width="2.5" x1="98.0" x2="546.0" y1="113" y2="113"></line><path d="M98.0,113 V140" fill="none" marker-end="url(#en-svg-1-arrow)" stroke="#B9A0FC" stroke-width="2.5"></path><rect fill="#EDE9FE" height="116" rx="4" stroke="#5B24F9" stroke-width="2" width="196" x="0.0" y="140"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="14" font-weight="700" text-anchor="middle"><tspan x="98.0" y="166">Anaconda</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="11" text-anchor="middle"><tspan x="98.0" y="198">Full set: conda +</tspan><tspan x="98.0" y="212">hundreds of data packets</tspan><tspan x="98.0" y="226">immediately</tspan></text><path d="M322.0,113 V140" fill="none" marker-end="url(#en-svg-1-arrow)" stroke="#B9A0FC" stroke-width="2.5"></path><rect fill="#DBEAFE" height="116" rx="4" stroke="#5B24F9" stroke-width="2" width="196" x="224.0" y="140"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="14" font-weight="700" text-anchor="middle"><tspan x="322.0" y="166">Miniconda</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="11" text-anchor="middle"><tspan x="322.0" y="198">Minimal: only conda,</tspan><tspan x="322.0" y="212">packages — on request</tspan></text><path d="M546.0,113 V140" fill="none" marker-end="url(#en-svg-1-arrow)" stroke="#B9A0FC" stroke-width="2.5"></path><rect fill="#DCFCE7" height="116" rx="4" stroke="#5B24F9" stroke-width="2" width="196" x="448.0" y="140"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="14" font-weight="700" text-anchor="middle"><tspan x="546.0" y="166">Miniforge</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="11" text-anchor="middle"><tspan x="546.0" y="198">Like Miniconda, but with</tspan><tspan x="546.0" y="212">by an open community</tspan><tspan x="546.0" y="226">conda-forge by default</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">All three use the same conda tool — only what comes "in the kit" differs</figcaption></figure>
+<ul>
+<li><strong>Anaconda</strong> — the 'heaviest' option: immediately installs conda and several
+        hundred popular packages for data analysis (several gigabytes on disk);</li>
+<li><strong>Miniconda</strong> — official minimal installer: only conda itself, the rest you install as needed;</li>
+<li><strong>Miniforge</strong> — similar to Miniconda, but by default uses
+        community-repository conda-forge instead of the default channel from Anaconda, Inc.</li>
+</ul>
+<h2 id="conda-okruzheniya">Environments in conda</h2>
+<div class="code-block">
+<div class="code-label"><span>Terminal</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>conda create -n my-project python=3.14
+conda activate my-project
+conda install numpy pandas</code></pre>
+</div>
+<p>The idea is exactly the same as venv (section 2.10) — an isolated environment per project. The difference
+    is in the details: conda stores environments not in the project folder but in a common location on the disk, and you
+    access them by name (<code class="inline">-n my-project</code>), not by path.</p>
+<h2 id="conda-i-pip">How conda and pip coexist together</h2>
+<p>Inside the activated conda-environment the command <code class="inline">pip</code> also works — and is often used for packages that are not in conda. repositories. Rule of good practice: first install via <code class="inline">conda install</code> everything that
+    available this way, and only the remainder is available through <code class="inline">pip install</code>, so as not to confuse conda's own dependency resolution system</p>
+<div class="callout callout-warning">
+<div class="cs-icon-emblem cs-icon-emblem--warning"><svg aria-hidden="true" class="cs-icon cs-icon--warning"><use href="/assets/icons/cartesian/icons.svg#icon-warning"></use></svg></div>
+<div>
+<div class="callout-title">Do not mix venv and conda for the same environment</div>
+<div class="callout-body">conda and venv are two independent ways to create isolated environments. Don't try to activate a venv <em>inside</em> conda environments (or vice versa) for the same project — choose one tool per project.</div>
+</div>
+</div>
+<h2 id="kogda-conda">When to choose conda</h2>
+<div class="callout callout-tip">
+<div class="cs-icon-emblem cs-icon-emblem--launch"><svg aria-hidden="true" class="cs-icon cs-icon--launch"><use href="/assets/icons/cartesian/icons.svg#icon-launch"></use></svg></div>
+<div>
+<div class="callout-title">Practical advice</div>
+<div class="callout-body">If you work in data analysis, machine learning, or scientific computing and use libraries with complex non-Python dependencies (for example, some versions of PyTorch with GPU support), conda is often more convenient. For this course and most ordinary Python projects, the venv + pip combination from sections 2.10–2.13 is quite enough.</div>
+</div>
+</div>
+<div class="section-nav"><a href="/en/chapters/chapter-02/02-13-pip-pipx-venv-virtualenv-uv.html"><div class="dir">← Back</div><div class="lbl">pip / pipx / venv / uv</div></a><a class="next" href="/en/chapters/chapter-02/02-15-ide-i-okruzheniya.html"><div class="dir">Next →</div><div class="lbl">How IDE, Python and the environment are connected</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

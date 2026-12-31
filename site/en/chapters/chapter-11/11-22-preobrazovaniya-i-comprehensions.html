@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Transformations and comprehensions — Python from Scratch — Cartesian School</title>
+<meta content="Transformations between collections, split()/join(), sorted() for different collections, list/set/dict comprehension, generator expressions." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-11/11-22-preobrazovaniya-i-comprehensions.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-11/11-22-preobrazovaniya-i-comprehensions.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-11/11-22-preobrazovaniya-i-comprehensions.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-11/11-22-preobrazovaniya-i-comprehensions.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-11/11-22-preobrazovaniya-i-comprehensions.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Transformations and comprehensions — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Transformations between collections, split()/join(), sorted() for different collections, list/set/dict comprehension, generator expressions." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-11/11-22-preobrazovaniya-i-comprehensions.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Transformations and comprehensions — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Transformations between collections, split()/join(), sorted() for different collections, list/set/dict comprehension, generator expressions." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Transformations and comprehensions — Python from Scratch — Cartesian School","description":"Transformations between collections, split()/join(), sorted() for different collections, list/set/dict comprehension, generator expressions.","url":"https://www.cartesianschool.org/en/chapters/chapter-11/11-22-preobrazovaniya-i-comprehensions.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-11/11-22-preobrazovaniya-i-comprehensions.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-11/11-22-preobrazovaniya-i-comprehensions.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 11 · Data</div><ul class="toc-list"><li><a href="/en/chapters/chapter-11/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-11/11-11-zachem-hranit-mnogo.html">Why store many values</a></li><li><a href="/en/chapters/chapter-11/11-01-spiski-osnovy.html">Lists: basics</a></li><li><a href="/en/chapters/chapter-11/11-02-srezy-spiskov.html">List slices</a></li><li><a href="/en/chapters/chapter-11/11-12-izmenyaem-spisok.html">Changing list</a></li><li><a href="/en/chapters/chapter-11/11-13-append-extend-insert.html">append, extend, insert</a></li><li><a href="/en/chapters/chapter-11/11-14-remove-pop-clear.html">remove, pop, clear, del</a></li><li><a href="/en/chapters/chapter-11/11-03-operacii-so-spiskami.html">Powerful list operations</a></li><li><a href="/en/chapters/chapter-11/11-15-spiski-i-cikly.html">Lists and Loops</a></li><li><a href="/en/chapters/chapter-11/11-16-ssylki-aliasing.html">References, aliasing, == and is</a></li><li><a href="/en/chapters/chapter-11/11-17-kopirovanie-spiskov.html">Copying lists</a></li><li><a href="/en/chapters/chapter-11/11-04-eshche-o-spiskah.html">More about lists</a></li><li><a href="/en/chapters/chapter-11/11-05-mini-proekt-zvezda.html">Mini-project: multicolored star</a></li><li><a href="/en/chapters/chapter-11/11-06-kortezhi.html">Tuples</a></li><li><a href="/en/chapters/chapter-11/11-18-zip-i-raspakovka.html">zip() and unpacking</a></li><li><a href="/en/chapters/chapter-11/11-07-mnozhestva.html">Sets</a></li><li><a href="/en/chapters/chapter-11/11-19-mnozhestva-operacii.html">Set operations and hashability</a></li><li><a href="/en/chapters/chapter-11/11-08-slovari.html">Dictionaries</a></li><li><a href="/en/chapters/chapter-11/11-20-slovari-metody.html">Dictionary methods</a></li><li><a href="/en/chapters/chapter-11/11-21-vlozhennye-struktury.html">Nested structures</a></li><li><a class="active" href="/en/chapters/chapter-11/11-22-preobrazovaniya-i-comprehensions.html">Transformations and comprehensions</a></li><li><a href="/en/chapters/chapter-11/11-09-mini-proekt-cveta.html">Mini-project: infinite colors</a></li><li><a href="/en/chapters/chapter-11/11-23-vybor-struktury.html">How to choose the correct structure</a></li><li><a href="/en/chapters/chapter-11/11-24-debugging-kollekcij.html">Debugging collections</a></li><li><a href="/en/chapters/chapter-11/11-25-slovar-chastoty-slov.html">Mini-project: word frequency</a></li><li><a href="/en/chapters/chapter-11/11-26-mini-proekty-kollekcii.html">Mini-projects with collections</a></li><li><a href="/en/chapters/chapter-11/11-10-mini-proekt-perestanovka-itogi.html">Name permutation and results</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/11-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-11: Practice</a></li><li><a href="/en/practice/11-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-01: Practice</a></li><li><a href="/en/practice/11-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-02: Practice</a></li><li><a href="/en/practice/11-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-12: Practice</a></li><li><a href="/en/practice/11-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-13: Practice</a></li><li><a href="/en/practice/11-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-14: Practice</a></li><li><a href="/en/practice/11-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-03: Practice</a></li><li><a href="/en/practice/11-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-15: Practice</a></li><li><a href="/en/practice/11-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-16: Practice</a></li><li><a href="/en/practice/11-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-17: Practice</a></li><li><a href="/en/practice/11-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-04: Practice</a></li><li><a href="/en/practice/11-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-05: Practice</a></li><li><a href="/en/practice/11-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-06: Practice</a></li><li><a href="/en/practice/11-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-18: Practice</a></li><li><a href="/en/practice/11-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-07: Practice</a></li><li><a href="/en/practice/11-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-19: Practice</a></li><li><a href="/en/practice/11-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-08: Practice</a></li><li><a href="/en/practice/11-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-20: Practice</a></li><li><a href="/en/practice/11-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-21: Practice</a></li><li><a href="/en/practice/11-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-22: Practice</a></li><li><a href="/en/practice/11-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-09: Practice</a></li><li><a href="/en/practice/11-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-23: Practice</a></li><li><a href="/en/practice/11-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-24: Practice</a></li><li><a href="/en/practice/11-25/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-25: Practice</a></li><li><a href="/en/practice/11-26/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-26: Practice</a></li><li><a href="/en/practice/11-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 11-10: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-11/11-22-preobrazovaniya-i-comprehensions.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-11/11-22-preobrazovaniya-i-comprehensions.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-11/index.html">Chapter 11</a> / Transformations and comprehensions</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 11 · A lot of information!</div>
+<h1>Transformations and comprehensions</h1>
+<p class="lede">From list()/tuple()/set() to a compact way to build new collections in one line — but only after understanding the regular loop.</p>
+<h2>Conversions between collections</h2>
+<div class="code-block">
+<div class="code-label"><span>preobrazovaniya.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(<span class="tok-fn">list</span>(<span class="tok-str">"Python"</span>))            <span class="tok-com"># ['P', 'y', 't', 'h', 'o', 'n']</span>
+<span class="tok-fn">print</span>(<span class="tok-fn">tuple</span>([<span class="tok-num">1</span>, <span class="tok-num">2</span>, <span class="tok-num">3</span>]))          <span class="tok-com"># (1, 2, 3)</span>
+<span class="tok-fn">print</span>(<span class="tok-fn">set</span>([<span class="tok-num">1</span>, <span class="tok-num">1</span>, <span class="tok-num">2</span>, <span class="tok-num">3</span>]))          <span class="tok-com"># {1, 2, 3}</span></code></pre>
+</div>
+<div class="callout callout-info">
+<div>
+<div class="callout-title">dict() requires a pair "key, value"</div>
+<div class="callout-body"><code class="inline">dict(...)</code> turns into dictionary not just any collection, but only one from which pairs can be made: for example, <code class="inline">dict(zip(a, b))</code> from §11.14. Simply <code class="inline">dict([1, 2, 3])</code> will cause an error.</div>
+</div>
+</div>
+<h2>String ↔ list — the most common conversion</h2>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><svg aria-label="text.split() → list, ' '.join(list) → string back" data-diagram="process-flow" role="img" style="width:100%;height:auto;max-width:664px;" viewbox="0 0 664 120" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-27-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="92.0" y="32">string</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="92.0" y="60">"a,b,c"</tspan></text><line marker-end="url(#en-svg-27-arrow)" stroke="#5B24F9" stroke-width="2" x1="190" x2="234" y1="50.0" y2="50.0"></line><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="240" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="332.0" y="32">split()</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="332.0" y="60">['a', 'b', 'c']</tspan></text><line marker-end="url(#en-svg-27-arrow)" stroke="#5B24F9" stroke-width="2" x1="430" x2="474" y1="50.0" y2="50.0"></line><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="480" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="572.0" y="32">join()</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="572.0" y="60">"a,b,c"</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">text.split() → list, ' '.join(list) → string back</figcaption></figure>
+<div class="code-block">
+<div class="code-label"><span>split_join.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>text = <span class="tok-str">"python git linux"</span>
+words = text.split()
+<span class="tok-fn">print</span>(words)          <span class="tok-com"># ['python', 'git', 'linux']</span>
+<span class="tok-fn">print</span>(<span class="tok-str">" "</span>.join(words))   <span class="tok-com"># "python git linux"</span></code></pre>
+</div>
+<h2>sorted() for different collections</h2>
+<div class="code-block">
+<div class="code-label"><span>sorted_raznoe.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(<span class="tok-fn">sorted</span>((<span class="tok-num">3</span>, <span class="tok-num">1</span>, <span class="tok-num">2</span>)))          <span class="tok-com"># [1, 2, 3] — from a tuple</span>
+<span class="tok-fn">print</span>(<span class="tok-fn">sorted</span>({<span class="tok-num">3</span>, <span class="tok-num">1</span>, <span class="tok-num">2</span>}))           <span class="tok-com"># [1, 2, 3] — from the set</span>
+<span class="tok-fn">print</span>(<span class="tok-fn">sorted</span>({<span class="tok-str">"b"</span>: <span class="tok-num">1</span>, <span class="tok-str">"a"</span>: <span class="tok-num">2</span>}))   <span class="tok-com"># ['a', 'b'] — keys are sorted from the dictionary</span></code></pre>
+</div>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">sorted() always returns list</div>
+<div class="callout-body">Regardless of what was input — tuple, set, or dictionary — <code class="inline">sorted()</code> always gives the usual <code class="inline">list</code>.</div>
+</div>
+</div>
+<h2>List comprehension — already familiar, now step by step</h2>
+<div class="code-block">
+<div class="code-label"><span>comprehension_klassika.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>squares = []
+<span class="tok-kw">for</span> n <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">1</span>, <span class="tok-num">6</span>):
+    squares.append(n ** <span class="tok-num">2</span>)
+<span class="tok-fn">print</span>(squares)</code></pre>
+</div>
+<div class="code-block">
+<div class="code-label"><span>comprehension_novyj.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>squares = [n ** <span class="tok-num">2</span> <span class="tok-kw">for</span> n <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">1</span>, <span class="tok-num">6</span>)]
+<span class="tok-fn">print</span>(squares)</code></pre>
+</div>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><svg aria-label="[expression for n in source] — the same as a loop, but in one line" data-diagram="process-flow" role="img" style="width:100%;height:auto;max-width:664px;" viewbox="0 0 664 120" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-28-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="92.0" y="32">source</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="92.0" y="60">range(1, 6)</tspan></text><line marker-end="url(#en-svg-28-arrow)" stroke="#5B24F9" stroke-width="2" x1="190" x2="234" y1="50.0" y2="50.0"></line><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="240" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="332.0" y="32">expression</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="332.0" y="60">n ** 2</tspan></text><line marker-end="url(#en-svg-28-arrow)" stroke="#5B24F9" stroke-width="2" x1="430" x2="474" y1="50.0" y2="50.0"></line><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="480" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="572.0" y="32">result</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="572.0" y="60">[1, 4, 9, 16, 25]</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">[expression for n in source] — the same as a loop, but in one line</figcaption></figure>
+<h2>Conditional comprehension</h2>
+<div class="code-block">
+<div class="code-label"><span>comprehension_uslovie.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>even = [n <span class="tok-kw">for</span> n <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">10</span>) <span class="tok-kw">if</span> n % <span class="tok-num">2</span> == <span class="tok-num">0</span>]
+<span class="tok-fn">print</span>(even)   <span class="tok-com"># [0, 2, 4, 6, 8]</span></code></pre>
+</div>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><svg aria-label="Condition at the end — filter: the element will get into the result only if the condition True" data-diagram="process-flow" role="img" style="width:100%;height:auto;max-width:664px;" viewbox="0 0 664 120" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-29-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="92.0" y="32">source</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="92.0" y="60">range(10)</tspan></text><line marker-end="url(#en-svg-29-arrow)" stroke="#5B24F9" stroke-width="2" x1="190" x2="234" y1="50.0" y2="50.0"></line><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="240" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="332.0" y="32">filter</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="332.0" y="60">if n % 2 == 0</tspan></text><line marker-end="url(#en-svg-29-arrow)" stroke="#5B24F9" stroke-width="2" x1="430" x2="474" y1="50.0" y2="50.0"></line><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="480" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="572.0" y="32">result</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="572.0" y="60">[0, 2, 4, 6, 8]</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">Condition at the end — filter: the element will get into the result only if the condition True</figcaption></figure>
+<h2>Set and dict comprehension</h2>
+<div class="code-block">
+<div class="code-label"><span>set_comprehension.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>unique_letters = {ch.lower() <span class="tok-kw">for</span> ch <span class="tok-kw">in</span> <span class="tok-str">"Python"</span>}
+<span class="tok-fn">print</span>(unique_letters)</code></pre>
+</div>
+<div class="code-block">
+<div class="code-label"><span>dict_comprehension.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>dictionary_squares = {n: n ** <span class="tok-num">2</span> <span class="tok-kw">for</span> n <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">5</span>)}
+<span class="tok-fn">print</span>(dictionary_squares)   <span class="tok-com"># {0: 0, 1: 1, 2: 4, 3: 9, 4: 16}</span></code></pre>
+</div>
+<p>The same idea "source → expression → result", only the result is enclosed in curly braces — with a colon we get dictionary, without it — set.</p>
+<div class="callout callout-info">
+<div class="cs-icon-emblem cs-icon-emblem--launch"><svg aria-hidden="true" class="cs-icon cs-icon--launch"><use href="/assets/icons/cartesian/icons.svg#icon-launch"></use></svg></div>
+<div>
+<div class="callout-title">A bit deeper — generator expressions</div>
+<div class="callout-body"><code class="inline">(n ** 2 for n in range(5))</code> — a generator expression, similar to comprehension, but without building list entirely in memory at once, instead yielding values one by one. It will be useful later, when we talk about iterators and working with large amounts of data.</div>
+</div>
+</div>
+<div class="cvm">
+<div class="cvm-header">Building a list: loop vs comprehension</div>
+<div class="cvm-grid">
+<div class="cvm-col classic">
+<div class="cvm-label">Loop with append()</div>
+<pre><code>cubes = []
+<span class="tok-kw">for</span> n <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">1</span>, <span class="tok-num">6</span>):
+    <span class="tok-kw">if</span> n % <span class="tok-num">2</span> == <span class="tok-num">0</span>:
+        cubes.append(n ** <span class="tok-num">3</span>)</code></pre>
+</div>
+<div class="cvm-col modern">
+<div class="cvm-label">List comprehension</div>
+<pre><code>cubes = [n ** <span class="tok-num">3</span> <span class="tok-kw">for</span> n <span class="tok-kw">in</span> <span class="tok-fn">range</span>(<span class="tok-num">1</span>, <span class="tok-num">6</span>) <span class="tok-kw">if</span> n % <span class="tok-num">2</span> == <span class="tok-num">0</span>]</code></pre>
+</div>
+</div>
+<div class="cvm-verdict"><strong>What to use today:</strong> a comprehension for simple transformations and filters is shorter and reads as one idea. But a comprehension is NOT a universal deep-copying tool and does not replace a loop when you need side effects inside (print, writing to a file, several conditions with different logic) — then an ordinary loop with append() reads more clearly.</div>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: transformations and comprehensions</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="11-22"></div>
+</div>
+<a class="nc-btn" href="/en/practice/11-22/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["11-22"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="11-22"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-11/11-21-vlozhennye-struktury.html"><div class="dir">← Back</div><div class="lbl">Nested structures</div></a><a class="next" href="/en/chapters/chapter-11/11-09-mini-proekt-cveta.html"><div class="dir">Next →</div><div class="lbl">Mini-project: infinite colors</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

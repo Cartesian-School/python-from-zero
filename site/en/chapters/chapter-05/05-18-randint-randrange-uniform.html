@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>randint, randrange, uniform — Python from Scratch — Cartesian School</title>
+<meta content="Three random number functions in range: randint (both bounds included), randrange (like range)) and uniform (for float).)" name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-05/05-18-randint-randrange-uniform.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-05/05-18-randint-randrange-uniform.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-05/05-18-randint-randrange-uniform.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-05/05-18-randint-randrange-uniform.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-05/05-18-randint-randrange-uniform.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="randint, randrange, uniform — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Three random number functions in range: randint (both bounds included), randrange (like range)) and uniform (for float).)" />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-05/05-18-randint-randrange-uniform.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="randint, randrange, uniform — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Three random number functions in range: randint (both bounds included), randrange (like range)) and uniform (for float).)" />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"randint, randrange, uniform — Python from Scratch — Cartesian School","description":"Three random number functions in range: randint (both bounds included), randrange (like range)) and uniform (for float).)","url":"https://www.cartesianschool.org/en/chapters/chapter-05/05-18-randint-randrange-uniform.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-05/05-18-randint-randrange-uniform.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-05/05-18-randint-randrange-uniform.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 5 · Numbers play</div><ul class="toc-list"><li><a href="/en/chapters/chapter-05/index.html">Let's get started</a></li><li><a href="/en/chapters/chapter-05/05-01-osnovnye-operacii.html">Expressions and basic operations</a></li><li><a href="/en/chapters/chapter-05/05-07-delenie-s-ostatkom.html">Division with remainder</a></li><li><a href="/en/chapters/chapter-05/05-08-otricatelnoe-delenie.html">Negative floor division</a></li><li><a href="/en/chapters/chapter-05/05-02-specialnye-operacii.html">Powers and Roots</a></li><li><a href="/en/chapters/chapter-05/05-09-unarnye-operatory.html">Unary operators</a></li><li><a href="/en/chapters/chapter-05/05-03-prisvaivanie-poryadok.html">Assignment and order of computations</a></li><li><a href="/en/chapters/chapter-05/05-10-associativnost.html">Associativity of operators</a></li><li><a href="/en/chapters/chapter-05/05-11-skobki-i-formuly.html">Brackets and formulas from variables</a></li><li><a href="/en/chapters/chapter-05/05-12-perevod-formul.html">Translation of formulas: mathematics → Python</a></li><li><a href="/en/chapters/chapter-05/05-04-matematicheskie-funkcii.html">The math module — a map of what it can do</a></li><li><a href="/en/chapters/chapter-05/05-13-korni-rasstoyaniya.html">Roots and distances</a></li><li><a href="/en/chapters/chapter-05/05-14-gcd-lcm-faktorial.html">gcd, lcm, factorial, comb, perm</a></li><li><a href="/en/chapters/chapter-05/05-15-geometriya-s-math.html">Geometry with math</a></li><li><a href="/en/chapters/chapter-05/05-16-trigonometriya.html">Trigonometry without fear</a></li><li><a href="/en/chapters/chapter-05/05-17-logarifmy.html">Logarithms and exponents</a></li><li><a href="/en/chapters/chapter-05/05-05-sluchaynye-chisla.html">The random module: pseudorandomness</a></li><li><a class="active" href="/en/chapters/chapter-05/05-18-randint-randrange-uniform.html">randint, randrange, uniform</a></li><li><a href="/en/chapters/chapter-05/05-19-choice-sample-shuffle.html">choice, choices, sample, shuffle</a></li><li><a href="/en/chapters/chapter-05/05-20-seed.html">seed and reproducibility</a></li><li><a href="/en/chapters/chapter-05/05-21-otladka-vychislenij.html">Debugging calculations</a></li><li><a href="/en/chapters/chapter-05/05-06-mini-proekt-itogi.html">Mini-projects and results</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/05-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-01: Practice</a></li><li><a href="/en/practice/05-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-07: Practice</a></li><li><a href="/en/practice/05-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-08: Practice</a></li><li><a href="/en/practice/05-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-02: Practice</a></li><li><a href="/en/practice/05-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-09: Practice</a></li><li><a href="/en/practice/05-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-10: Practice</a></li><li><a href="/en/practice/05-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-11: Practice</a></li><li><a href="/en/practice/05-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-12: Practice</a></li><li><a href="/en/practice/05-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-04: Practice</a></li><li><a href="/en/practice/05-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-13: Practice</a></li><li><a href="/en/practice/05-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-14: Practice</a></li><li><a href="/en/practice/05-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-15: Practice</a></li><li><a href="/en/practice/05-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-16: Practice</a></li><li><a href="/en/practice/05-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-17: Practice</a></li><li><a href="/en/practice/05-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-05: Practice</a></li><li><a href="/en/practice/05-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-18: Practice</a></li><li><a href="/en/practice/05-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-19: Practice</a></li><li><a href="/en/practice/05-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-20: Practice</a></li><li><a href="/en/practice/05-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-21: Practice</a></li><li><a href="/en/practice/05-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-06: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-05/05-18-randint-randrange-uniform.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-05/05-18-randint-randrange-uniform.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-05/index.html">Chapter 5</a> / randint, randrange, uniform</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 5 · Let's play with numbers!</div>
+<h1>randint, randrange, uniform</h1>
+<p class="lede">Three similar functions with three different rules regarding the range boundaries — and one classic mistake that happens if you mix them up.</p>
+<h2><code class="inline">randint(a, b)</code> — random integer, both boundaries inclusive</h2>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto;display:flex;flex-direction:column;align-items:center"><svg aria-label="randint(1, 6) can return 1, can return 6 — both bounds are included" data-diagram="number-line" role="img" style="width:100%;height:auto;max-width:640px" viewbox="0 0 640 156" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-21-arrownl" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><line stroke="#B9A0FC" stroke-width="2.5" x1="40" x2="600" y1="101" y2="101"></line><line stroke="#B9A0FC" stroke-width="2" x1="40.0" x2="40.0" y1="95" y2="107"></line><text fill="#8A8A9A" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="40.0" y="125">0</text><line stroke="#B9A0FC" stroke-width="2" x1="120.0" x2="120.0" y1="95" y2="107"></line><text fill="#8A8A9A" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="120.0" y="125">1</text><line stroke="#B9A0FC" stroke-width="2" x1="200.0" x2="200.0" y1="95" y2="107"></line><text fill="#8A8A9A" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="200.0" y="125">2</text><line stroke="#B9A0FC" stroke-width="2" x1="280.0" x2="280.0" y1="95" y2="107"></line><text fill="#8A8A9A" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="280.0" y="125">3</text><line stroke="#B9A0FC" stroke-width="2" x1="360.0" x2="360.0" y1="95" y2="107"></line><text fill="#8A8A9A" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="360.0" y="125">4</text><line stroke="#B9A0FC" stroke-width="2" x1="440.0" x2="440.0" y1="95" y2="107"></line><text fill="#8A8A9A" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="440.0" y="125">5</text><line stroke="#B9A0FC" stroke-width="2" x1="520.0" x2="520.0" y1="95" y2="107"></line><text fill="#8A8A9A" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="520.0" y="125">6</text><line stroke="#B9A0FC" stroke-width="2" x1="600.0" x2="600.0" y1="95" y2="107"></line><text fill="#8A8A9A" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" x="600.0" y="125">7</text><path d="M120.0,93 V67 H520.0 V93" fill="none" marker-end="url(#en-svg-21-arrownl)" stroke="#5B24F9" stroke-linejoin="miter" stroke-width="2.5"></path><text fill="#5B24F9" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" text-anchor="middle" x="320.0" y="59">randint(1, 6)</text><circle cx="120.0" cy="101" fill="#0D0230" r="7"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" text-anchor="middle" x="120.0" y="85">1</text><circle cx="520.0" cy="101" fill="#0D0230" r="7"></circle><text fill="#0D0230" font-family="JetBrains Mono, monospace" font-size="13" font-weight="700" text-anchor="middle" x="520.0" y="85">6</text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">randint(1, 6) can return 1, can return 6 — both bounds are included</figcaption></figure>
+<div class="code-block">
+<div class="code-label"><span>randint.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">import</span> random
+
+die = random.randint(<span class="tok-num">1</span>, <span class="tok-num">6</span>)   <span class="tok-com"># can be 1, 2, 3, 4, 5 OR 6</span>
+<span class="tok-fn">print</span>(die)</code></pre>
+</div>
+<div class="callout callout-warning">
+<div>
+<div class="callout-title">Common "off by one" mistake (off-by-one)</div>
+<div class="callout-body">If you need numbers from 1 to 5 (excluding 6), and write <code class="inline">random.randint(1, 6)</code> — the program will sometimes incorrectly output 6. Both boundaries <code class="inline">randint()</code> are included — it's worth keeping this in mind every time.</div>
+</div>
+</div>
+<h2><code class="inline">randrange(start, stop, step)</code> — like <code class="inline">range()</code>, but accidentally</h2>
+<p>Unlike <code class="inline">randint()</code>, at <code class="inline">randrange()</code>
+    upper bound <strong>not included</strong> — just like the usual one <code class="inline">range()</code>,
+    which you'll examine in detail in Chapter 10. There's also an optional step:</p>
+<div class="code-block">
+<div class="code-label"><span>randrange.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">import</span> random
+
+<span class="tok-fn">print</span>(random.randrange(<span class="tok-num">1</span>, <span class="tok-num">7</span>))       <span class="tok-com"># from 1 to 6 inclusive — 7 NOT included, randint(1 analog, 6)</span>
+<span class="tok-fn">print</span>(random.randrange(<span class="tok-num">0</span>, <span class="tok-num">10</span>, <span class="tok-num">2</span>))   <span class="tok-com"># random even number: 0, 2, 4, 6, or 8</span></code></pre>
+</div>
+<div style="overflow-x:auto;margin:20px 0">
+<table class="compare-table">
+<thead><tr><th>Function</th><th>Upper bound</th><th>Step</th></tr></thead>
+<tbody><tr><td><code class="inline">randint(a, b)</code></td><td>enabled</td><td>no — only neighboring integers</td></tr><tr><td><code class="inline">randrange(a, b)</code></td><td>NOT included</td><td>none (default 1)</td></tr><tr><td><code class="inline">randrange(a, b, step)</code></td><td>NOT included</td><td>yes — you can skip</td></tr></tbody>
+</table>
+</div>
+<h2><code class="inline">uniform(a, b)</code> is a random fractional number</h2>
+<p>Works as <code class="inline">randint()</code>, but for <code class="inline">float</code>
+    — any fractional value within the range, not just integers:</p>
+<div class="code-block">
+<div class="code-label"><span>uniform.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">import</span> random
+
+temperatura = random.uniform(<span class="tok-num">18.0</span>, <span class="tok-num">24.0</span>)
+<span class="tok-fn">print</span>(<span class="tok-fn">round</span>(temperatura, <span class="tok-num">1</span>))   <span class="tok-com"># for example, 21.3</span></code></pre>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: randint, randrange, uniform</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="05-18"></div>
+</div>
+<a class="nc-btn" href="/en/practice/05-18/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["05-18"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="05-18"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-05/05-05-sluchaynye-chisla.html"><div class="dir">← Back</div><div class="lbl">The random module: pseudorandomness</div></a><a class="next" href="/en/chapters/chapter-05/05-19-choice-sample-shuffle.html"><div class="dir">Next →</div><div class="lbl">choice, choices, sample, shuffle</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

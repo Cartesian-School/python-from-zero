@@ -1,4 +1,4 @@
-"""RU/PL localization contracts. No browser detection or URL rewriting."""
+"""RU/PL/EN localization contracts. No browser detection or URL rewriting."""
 from __future__ import annotations
 
 import hashlib
@@ -25,17 +25,21 @@ def read_json(path: Path) -> dict:
     return json.loads(path.read_text(encoding='utf-8'), object_pairs_hook=unique)
 
 
-def load_pl_content(name: str, required_keys: tuple[str, ...] = ()) -> dict:
-    """Load one canonical PL content file (manifest/i18n/content/pl/<name>.json).
+def load_content(locale: str, name: str, required_keys: tuple[str, ...] = ()) -> dict:
+    """Load one canonical localized content file (content/<locale>/<name>.json).
 
     Fails fast on a missing required section rather than half-rendering a
     page with silently absent copy.
     """
-    data = read_json(MANIFEST_DIR / 'content' / 'pl' / f'{name}.json')
+    data = read_json(MANIFEST_DIR / 'content' / locale / f'{name}.json')
     missing = [key for key in required_keys if key not in data]
     if missing:
-        raise ValueError(f'PL content {name}.json missing keys: {missing}')
+        raise ValueError(f'{locale.upper()} content {name}.json missing keys: {missing}')
     return data
+
+
+def load_pl_content(name: str, required_keys: tuple[str, ...] = ()) -> dict:
+    return load_content('pl', name, required_keys)
 
 
 REGISTRY = read_json(MANIFEST_DIR / 'locales.json')
@@ -43,6 +47,7 @@ LOCALES = REGISTRY['locales']
 DEFAULT_LOCALE = REGISTRY['default_locale']
 UI_STRINGS = read_json(MANIFEST_DIR / 'ui_strings.json')
 TERMINOLOGY = read_json(MANIFEST_DIR / 'pl_terminology.json')
+TERMINOLOGY_EN = read_json(MANIFEST_DIR / 'en_terminology.json')
 
 
 def polish_count(count: int, forms: tuple[str, str, str] | list[str]) -> str:

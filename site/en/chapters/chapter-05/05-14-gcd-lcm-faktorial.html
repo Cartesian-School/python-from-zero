@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>gcd, lcm, factorial, comb, perm — Python from Scratch — Cartesian School</title>
+<meta content="Greatest common divisor, least common multiple, factorial, and combinatorial functions math in Python." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-05/05-14-gcd-lcm-faktorial.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-05/05-14-gcd-lcm-faktorial.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-05/05-14-gcd-lcm-faktorial.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-05/05-14-gcd-lcm-faktorial.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-05/05-14-gcd-lcm-faktorial.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="gcd, lcm, factorial, comb, perm — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Greatest common divisor, least common multiple, factorial, and combinatorial functions math in Python." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-05/05-14-gcd-lcm-faktorial.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="gcd, lcm, factorial, comb, perm — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Greatest common divisor, least common multiple, factorial, and combinatorial functions math in Python." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"gcd, lcm, factorial, comb, perm — Python from Scratch — Cartesian School","description":"Greatest common divisor, least common multiple, factorial, and combinatorial functions math in Python.","url":"https://www.cartesianschool.org/en/chapters/chapter-05/05-14-gcd-lcm-faktorial.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-05/05-14-gcd-lcm-faktorial.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-05/05-14-gcd-lcm-faktorial.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 5 · Numbers play</div><ul class="toc-list"><li><a href="/en/chapters/chapter-05/index.html">Let's get started</a></li><li><a href="/en/chapters/chapter-05/05-01-osnovnye-operacii.html">Expressions and basic operations</a></li><li><a href="/en/chapters/chapter-05/05-07-delenie-s-ostatkom.html">Division with remainder</a></li><li><a href="/en/chapters/chapter-05/05-08-otricatelnoe-delenie.html">Negative floor division</a></li><li><a href="/en/chapters/chapter-05/05-02-specialnye-operacii.html">Powers and Roots</a></li><li><a href="/en/chapters/chapter-05/05-09-unarnye-operatory.html">Unary operators</a></li><li><a href="/en/chapters/chapter-05/05-03-prisvaivanie-poryadok.html">Assignment and order of computations</a></li><li><a href="/en/chapters/chapter-05/05-10-associativnost.html">Associativity of operators</a></li><li><a href="/en/chapters/chapter-05/05-11-skobki-i-formuly.html">Brackets and formulas from variables</a></li><li><a href="/en/chapters/chapter-05/05-12-perevod-formul.html">Translation of formulas: mathematics → Python</a></li><li><a href="/en/chapters/chapter-05/05-04-matematicheskie-funkcii.html">The math module — a map of what it can do</a></li><li><a href="/en/chapters/chapter-05/05-13-korni-rasstoyaniya.html">Roots and distances</a></li><li><a class="active" href="/en/chapters/chapter-05/05-14-gcd-lcm-faktorial.html">gcd, lcm, factorial, comb, perm</a></li><li><a href="/en/chapters/chapter-05/05-15-geometriya-s-math.html">Geometry with math</a></li><li><a href="/en/chapters/chapter-05/05-16-trigonometriya.html">Trigonometry without fear</a></li><li><a href="/en/chapters/chapter-05/05-17-logarifmy.html">Logarithms and exponents</a></li><li><a href="/en/chapters/chapter-05/05-05-sluchaynye-chisla.html">The random module: pseudorandomness</a></li><li><a href="/en/chapters/chapter-05/05-18-randint-randrange-uniform.html">randint, randrange, uniform</a></li><li><a href="/en/chapters/chapter-05/05-19-choice-sample-shuffle.html">choice, choices, sample, shuffle</a></li><li><a href="/en/chapters/chapter-05/05-20-seed.html">seed and reproducibility</a></li><li><a href="/en/chapters/chapter-05/05-21-otladka-vychislenij.html">Debugging calculations</a></li><li><a href="/en/chapters/chapter-05/05-06-mini-proekt-itogi.html">Mini-projects and results</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/05-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-01: Practice</a></li><li><a href="/en/practice/05-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-07: Practice</a></li><li><a href="/en/practice/05-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-08: Practice</a></li><li><a href="/en/practice/05-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-02: Practice</a></li><li><a href="/en/practice/05-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-09: Practice</a></li><li><a href="/en/practice/05-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-10: Practice</a></li><li><a href="/en/practice/05-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-11: Practice</a></li><li><a href="/en/practice/05-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-12: Practice</a></li><li><a href="/en/practice/05-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-04: Practice</a></li><li><a href="/en/practice/05-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-13: Practice</a></li><li><a href="/en/practice/05-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-14: Practice</a></li><li><a href="/en/practice/05-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-15: Practice</a></li><li><a href="/en/practice/05-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-16: Practice</a></li><li><a href="/en/practice/05-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-17: Practice</a></li><li><a href="/en/practice/05-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-05: Practice</a></li><li><a href="/en/practice/05-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-18: Practice</a></li><li><a href="/en/practice/05-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-19: Practice</a></li><li><a href="/en/practice/05-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-20: Practice</a></li><li><a href="/en/practice/05-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-21: Practice</a></li><li><a href="/en/practice/05-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-06: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-05/05-14-gcd-lcm-faktorial.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-05/05-14-gcd-lcm-faktorial.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-05/index.html">Chapter 5</a> / gcd, lcm, factorial, comb, perm</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 5 · Let's play with numbers!</div>
+<h1>gcd, lcm, factorial, comb, perm</h1>
+<p class="lede">Five functions for working with integers and counting options — with real-world tasks for each.</p>
+<h2><code class="inline">gcd()</code> — greatest common divisor</h2>
+<p>The greatest common divisor (GCD) of two numbers is the largest number that divides both without a remainder. Classic application — simplifying fractions:</p>
+<div class="code-block">
+<div class="code-label"><span>gcd.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">import</span> math
+
+<span class="tok-fn">print</span>(math.gcd(<span class="tok-num">12</span>, <span class="tok-num">18</span>))   <span class="tok-com"># 6 — and 12, and 18 are divisible by 6 without remainder</span>
+
+<span class="tok-com"># simplify the fraction 12/18:</span>
+counter, denominator = <span class="tok-num">12</span>, <span class="tok-num">18</span>
+nod = math.gcd(counter, denominator)
+<span class="tok-fn">print</span>(<span class="tok-str">f"</span>{counter // nod}<span class="tok-str">/</span>{denominator // nod}<span class="tok-str">"</span>)   <span class="tok-com"># 2/3 — the same fraction, but in the simplest form</span></code></pre>
+</div>
+<h2><code class="inline">lcm()</code> — least common multiple</h2>
+<p>Least common multiple (LCM) — the smallest number divisible by both numbers at once. Useful, for example, to understand when two recurring events will coincide again:</p>
+<div class="code-block">
+<div class="code-label"><span>lcm.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">import</span> math
+
+<span class="tok-fn">print</span>(math.lcm(<span class="tok-num">4</span>, <span class="tok-num">6</span>))   <span class="tok-com"># 12 — bus No. 1 runs every 4 minutes, bus No. 2 every 6</span>
+                        <span class="tok-com"># both will be at the stop at the same time every 12 minutes</span></code></pre>
+</div>
+<h2><code class="inline">factorial()</code> — count permutations</h2>
+<p>Factorial <code class="inline">n!</code> — the product of all integers from 1 to
+    <code class="inline">n</code>. It answers the question "in how many ways can
+    n different objects be arranged in order":</p>
+<div class="code-block">
+<div class="code-label"><span>factorial.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">import</span> math
+
+<span class="tok-fn">print</span>(math.factorial(<span class="tok-num">5</span>))   <span class="tok-com"># 120 — 5 books on a shelf can be arranged in 120 different ways</span></code></pre>
+</div>
+<h2><code class="inline">comb()</code> and <code class="inline">perm()</code> — selection and order</h2>
+<p><code class="inline">comb(n, k)</code> — how many ways to choose <code class="inline">k</code>
+    items from <code class="inline">n</code>, if the order of selection <strong>does not matter</strong>.
+    <code class="inline">perm(n, k)</code> — the same thing, but when the order <strong>is important</strong>.</p>
+<div class="code-block">
+<div class="code-label"><span>comb_perm.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-kw">import</span> math
+
+<span class="tok-com"># how many different triples can be chosen from 49 lottery numbers, order doesn't matter:</span>
+<span class="tok-fn">print</span>(math.comb(<span class="tok-num">49</span>, <span class="tok-num">3</span>))   <span class="tok-com"># 18424</span>
+
+<span class="tok-com"># how many different podiums (1st, 2nd, 3rd place) can be made from 10 runners, order matters:</span>
+<span class="tok-fn">print</span>(math.perm(<span class="tok-num">10</span>, <span class="tok-num">3</span>))   <span class="tok-com"># 720</span></code></pre>
+</div>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">perm() always greater than or equal to comb()</div>
+<div class="callout-body">For the same <code class="inline">n</code> and <code class="inline">k</code> <code class="inline">perm()</code> counts EACH order separately, and <code class="inline">comb()</code> — only unique sets. If you are unsure which function to use, ask yourself: "does order matter?" — yes → <code class="inline">perm()</code>, no → <code class="inline">comb()</code>.</div>
+</div>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: gcd, lcm, factorial, comb, perm</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="05-14"></div>
+</div>
+<a class="nc-btn" href="/en/practice/05-14/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["05-14"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="05-14"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-05/05-13-korni-rasstoyaniya.html"><div class="dir">← Back</div><div class="lbl">Roots and distances</div></a><a class="next" href="/en/chapters/chapter-05/05-15-geometriya-s-math.html"><div class="dir">Next →</div><div class="lbl">Geometry with math</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

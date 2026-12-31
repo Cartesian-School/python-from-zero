@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Chapter 15. Python and files — Python from Scratch — Cartesian School</title>
+<meta content="The path data takes from a Python object to a file on disk — and back. The file system, portable paths with pathlib, safely reading and writing text and bytes in UTF-8, JSON and CSV — and how to save a program's state between runs, not just for one session." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<style>
+  .chapter-hero {
+    background: radial-gradient(ellipse 900px 500px at 20% -20%, #2a1470 0%, var(--navy-900) 45%, var(--navy-950) 100%);
+    color: var(--color-text-inverse);
+    padding: var(--spacing-4xl) var(--spacing-2xl);
+  }
+  .chapter-hero-inner { max-width: 900px; margin: 0 auto; }
+  .chapter-num { display: flex; align-items: flex-start; gap: 8px; font-family: 'JetBrains Mono', monospace; color: var(--blue-300); font-size: 15px; margin-bottom: var(--spacing-sm); }
+  .chapter-num img { width: 22px; height: 22px; display: block; flex-shrink: 0; }
+  .chapter-hero h1 { color: white; font-size: 44px; max-width: 640px; }
+  .chapter-hero p { color: var(--gray-400); font-size: 18px; max-width: 560px; margin-top: var(--spacing-md); }
+  .chapter-meta { display: flex; gap: var(--spacing-xl); margin-top: var(--spacing-xl); font-size: 14px; color: var(--blue-300); flex-wrap: wrap; }
+  .section-list { max-width: 900px; margin: var(--spacing-2xl) auto; padding: 0 var(--spacing-2xl); }
+  .section-item { display: flex; align-items: center; justify-content: space-between; padding: var(--spacing-md); border: 1px solid var(--color-border-default); border-radius: var(--radius-md); margin-bottom: var(--spacing-sm); text-decoration: none; color: var(--color-text-primary); }
+  .section-item:hover { border-color: var(--color-brand-blue); }
+  .section-item > span:first-child { min-width: 0; overflow-wrap: anywhere; }
+  .section-item .si-num { font-family: 'JetBrains Mono', monospace; color: var(--color-text-muted); font-size: 13px; margin-right: var(--spacing-md); }
+  .section-item .si-page { flex: none; margin-left: var(--spacing-md); font-family: 'JetBrains Mono', monospace; color: var(--color-text-muted); font-size: 13px; }
+  .chapter-intro { max-width: 900px; margin: var(--spacing-2xl) auto 0; padding: 0 var(--spacing-2xl); }
+  @media (max-width: 860px) { .chapter-hero h1 { font-size: 30px; } }
+</style>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-15/index.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-15/index.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-15/index.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-15/index.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-15/index.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="website" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Chapter 15. Python and files — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="The path data takes from a Python object to a file on disk — and back. The file system, portable paths with pathlib, safely reading and writing text and bytes in UTF-8, JSON and CSV — and how to save a program&#x27;s state between runs, not just for one session." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-15/index.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Chapter 15. Python and files — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="The path data takes from a Python object to a file on disk — and back. The file system, portable paths with pathlib, safely reading and writing text and bytes in UTF-8, JSON and CSV — and how to save a program&#x27;s state between runs, not just for one session." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Chapter 15. Python and files — Python from Scratch — Cartesian School","description":"The path data takes from a Python object to a file on disk — and back. The file system, portable paths with pathlib, safely reading and writing text and bytes in UTF-8, JSON and CSV — and how to save a program's state between runs, not just for one session.","url":"https://www.cartesianschool.org/en/chapters/chapter-15/index.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"chapter","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-15/index.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-15/index.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<nav class="mobile-nav-panel" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-15/index.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-15/index.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<div class="chapter-hero">
+<div class="chapter-hero-inner">
+<div class="chapter-num"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>CHAPTER 15 · PAGE 888</div>
+<h1>Python and files</h1>
+<p>The path data takes from a Python object to a file on disk — and back. The file system, portable paths with pathlib, safely reading and writing text and bytes in UTF-8, JSON and CSV — and how to save a program's state between runs, not just for one session.</p>
+<div class="chapter-meta"><span><svg aria-hidden="true" class="cs-icon cs-icon--timer"><use href="/assets/icons/cartesian/icons.svg#icon-timer"></use></svg> ~9 hours</span><span><svg aria-hidden="true" class="cs-icon cs-icon--folder"><use href="/assets/icons/cartesian/icons.svg#icon-folder"></use></svg> pathlib, JSON, CSV</span><span><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 30 exercises</span></div>
+</div>
+</div>
+<div class="chapter-intro">
+</div>
+<div class="section-list">
+<a class="section-item" href="/en/chapters/chapter-15/15-01-zachem-fajly.html"><span><span class="si-num">15.1</span>Why do we need files? Opening and reading</span><span class="si-page">889</span></a><a class="section-item" href="/en/chapters/chapter-15/15-02-stroka-za-strokoj.html"><span><span class="si-num">15.2</span>Line by line</span><span class="si-page">892</span></a><a class="section-item" href="/en/chapters/chapter-15/15-03-sozdanie-fajlov.html"><span><span class="si-num">15.3</span>Creating new files</span><span class="si-page">895</span></a><a class="section-item" href="/en/chapters/chapter-15/15-04-mini-proekt-itogi.html"><span><span class="si-num">15.4</span>Mini-project: notes diary</span><span class="si-page">896</span></a><a class="section-item" href="/en/chapters/chapter-15/15-05-fajl-i-papka.html"><span><span class="si-num">15.5</span>File, folder, and file system</span><span class="si-page">897</span></a><a class="section-item" href="/en/chapters/chapter-15/15-06-puti-absolyutnye-i-otnositelnye.html"><span><span class="si-num">15.6</span>Paths: absolute and relative</span><span class="si-page">901</span></a><a class="section-item" href="/en/chapters/chapter-15/15-07-tekushaya-rabochaya-directoriya.html"><span><span class="si-num">15.7</span>Current working directory (CWD)</span><span class="si-page">903</span></a><a class="section-item" href="/en/chapters/chapter-15/15-08-pochemu-pathlib.html"><span><span class="si-num">15.8</span>pathlib.Path: paths as objects</span><span class="si-page">907</span></a><a class="section-item" href="/en/chapters/chapter-15/15-09-razbiraem-put.html"><span><span class="si-num">15.9</span>Parsing the path: name, stem, suffix, parent</span><span class="si-page">908</span></a><a class="section-item" href="/en/chapters/chapter-15/15-10-praktika-puti-i-cwd.html"><span><span class="si-num">15.10</span>Practice: paths and the CWD</span><span class="si-page">910</span></a><a class="section-item" href="/en/chapters/chapter-15/15-11-file-object.html"><span><span class="si-num">15.11</span>open() returns a file object</span><span class="si-page">911</span></a><a class="section-item" href="/en/chapters/chapter-15/15-12-zhiznenny-cikl-i-with.html"><span><span class="si-num">15.12</span>File lifecycle and with</span><span class="si-page">912</span></a><a class="section-item" href="/en/chapters/chapter-15/15-13-kursor-fajla.html"><span><span class="si-num">15.13</span>File cursor: tell() and seek()</span><span class="si-page">915</span></a><a class="section-item" href="/en/chapters/chapter-15/15-14-chitaem-fajly.html"><span><span class="si-num">15.14</span>Reading files: read(), readline(), readlines()</span><span class="si-page">918</span></a><a class="section-item" href="/en/chapters/chapter-15/15-15-pishem-i-rezhimy.html"><span><span class="si-num">15.15</span>Writing to files: write() and r/w/a/x modes</span><span class="si-page">921</span></a><a class="section-item" href="/en/chapters/chapter-15/15-16-text-bytes-encoding.html"><span><span class="si-num">15.16</span>Text, bytes and UTF-8 encoding</span><span class="si-page">925</span></a><a class="section-item" href="/en/chapters/chapter-15/15-17-binarnye-fajly-i-perevody-strok.html"><span><span class="si-num">15.17</span>Binary files and line breaks</span><span class="si-page">930</span></a><a class="section-item" href="/en/chapters/chapter-15/15-18-pathlib-udobnye-metody.html"><span><span class="si-num">15.18</span>pathlib: read_text/write_text/read_bytes/write_bytes</span><span class="si-page">933</span></a><a class="section-item" href="/en/chapters/chapter-15/15-19-papki-exists-mkdir.html"><span><span class="si-num">15.19</span>Folders: exists(), is_file(), mkdir()</span><span class="si-page">935</span></a><a class="section-item" href="/en/chapters/chapter-15/15-20-poisk-fajlov-glob.html"><span><span class="si-num">15.20</span>File search: iterdir() and glob()</span><span class="si-page">939</span></a><a class="section-item" href="/en/chapters/chapter-15/15-21-pereimenovanie-kopirovanie-udalenie.html"><span><span class="si-num">15.21</span>Renaming, copying, deletion</span><span class="si-page">941</span></a><a class="section-item" href="/en/chapters/chapter-15/15-22-oshibki-fajlovoj-sistemy.html"><span><span class="si-num">15.22</span>File system errors</span><span class="si-page">943</span></a><a class="section-item" href="/en/chapters/chapter-15/15-23-bolshie-fajly-i-potoki.html"><span><span class="si-num">15.23</span>Large files and streaming processing</span><span class="si-page">946</span></a><a class="section-item" href="/en/chapters/chapter-15/15-24-kak-vybrat-format.html"><span><span class="si-num">15.24</span>How to choose a data storage format</span><span class="si-page">949</span></a><a class="section-item" href="/en/chapters/chapter-15/15-25-json-serializatsiya.html"><span><span class="si-num">15.25</span>JSON: saving data structures</span><span class="si-page">952</span></a><a class="section-item" href="/en/chapters/chapter-15/15-26-mini-proekt-save-player.html"><span><span class="si-num">15.26</span>Mini-project: saving Player</span><span class="si-page">956</span></a><a class="section-item" href="/en/chapters/chapter-15/15-27-csv-tablitsy.html"><span><span class="si-num">15.27</span>CSV: table in text form</span><span class="si-page">959</span></a><a class="section-item" href="/en/chapters/chapter-15/15-28-bezopasnaya-rabota-s-fajlami.html"><span><span class="si-num">15.28</span>Safe file handling</span><span class="si-page">962</span></a><a class="section-item" href="/en/chapters/chapter-15/15-29-mini-proekt-rekordy-i-nastrojki.html"><span><span class="si-num">15.29</span>Mini-project: scoreboard</span><span class="si-page">965</span></a><a class="section-item" href="/en/chapters/chapter-15/15-30-brauzer-vs-lokalny-disk.html"><span><span class="si-num">15.30</span>Browser and local disk</span><span class="si-page">967</span></a><a class="section-item" href="/en/chapters/chapter-15/15-31-itogi-glavy.html"><span><span class="si-num">15.31</span>Chapter summary: file-handling toolkit</span><span class="si-page">970</span></a>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Truthiness and None — Python from Scratch — Cartesian School</title>
+<meta content="What Python considers true and false without an explicit comparison — truthiness — and the special value None." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-09/09-11-truthiness-i-none.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-09/09-11-truthiness-i-none.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-09/09-11-truthiness-i-none.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-09/09-11-truthiness-i-none.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-09/09-11-truthiness-i-none.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Truthiness and None — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="What Python considers true and false without an explicit comparison — truthiness — and the special value None." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-09/09-11-truthiness-i-none.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Truthiness and None — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="What Python considers true and false without an explicit comparison — truthiness — and the special value None." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Truthiness and None — Python from Scratch — Cartesian School","description":"What Python considers true and false without an explicit comparison — truthiness — and the special value None.","url":"https://www.cartesianschool.org/en/chapters/chapter-09/09-11-truthiness-i-none.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-09/09-11-truthiness-i-none.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-09/09-11-truthiness-i-none.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 9 · Conditions</div><ul class="toc-list"><li><a href="/en/chapters/chapter-09/index.html">Chapter overview</a></li><li><a href="/en/chapters/chapter-09/09-07-algoritmy-i-komandy.html">Algorithms and commands</a></li><li><a href="/en/chapters/chapter-09/09-08-tri-struktury-i-vetvlenie.html">Three algorithm structures and branching</a></li><li><a href="/en/chapters/chapter-09/09-01-istina-ili-lozh.html">True or false</a></li><li><a href="/en/chapters/chapter-09/09-02-sravnenie-i-reshenie.html">Compare and make a decision</a></li><li><a href="/en/chapters/chapter-09/09-09-ravno-i-sravnenie-strok.html">The difference between = and ==, and how to compare strings</a></li><li><a href="/en/chapters/chapter-09/09-10-cepochki-sravnenij.html">Comparison chains</a></li><li><a class="active" href="/en/chapters/chapter-09/09-11-truthiness-i-none.html">Truthiness and None</a></li><li><a href="/en/chapters/chapter-09/09-03-if-inache.html">If this happens — follow the command!</a></li><li><a href="/en/chapters/chapter-09/09-12-elif-lestnica.html">elif — several options</a></li><li><a href="/en/chapters/chapter-09/09-13-neskolko-if-protiv-elif.html">Several if ≠ if/elif/else</a></li><li><a href="/en/chapters/chapter-09/09-14-and.html">and — all conditions together</a></li><li><a href="/en/chapters/chapter-09/09-15-or.html">or — at least one</a></li><li><a href="/en/chapters/chapter-09/09-16-not.html">not — we reverse the condition</a></li><li><a href="/en/chapters/chapter-09/09-04-neskolko-uslovij.html">More than one condition!</a></li><li><a href="/en/chapters/chapter-09/09-17-short-circuit.html">Short-circuit: Python sometimes gets lazy</a></li><li><a href="/en/chapters/chapter-09/09-18-in-not-in.html">in / not in as a condition</a></li><li><a href="/en/chapters/chapter-09/09-19-is-vs-ravno.html">is vs ==</a></li><li><a href="/en/chapters/chapter-09/09-20-vlozhennye-uslovija.html">Nested conditions</a></li><li><a href="/en/chapters/chapter-09/09-21-proektirovanie-uslovij.html">Designing condition: input, validation, boundaries</a></li><li><a href="/en/chapters/chapter-09/09-22-otladka-logiki.html">Debugging logical errors</a></li><li><a href="/en/chapters/chapter-09/09-05-mini-proekt-ugadaj-chislo.html">Mini-project: "Guess the number"</a></li><li><a href="/en/chapters/chapter-09/09-23-mini-proekt-klub-i-pogoda.html">Mini-projects: club and weather</a></li><li><a href="/en/chapters/chapter-09/09-24-mini-proekt-ocenki-i-komandy.html">Mini-projects: grades and teams</a></li><li><a href="/en/chapters/chapter-09/09-06-nakoplenie-uslovij-itogi.html">Conditions accumulate and results</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/09-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-07: Practice</a></li><li><a href="/en/practice/09-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-08: Practice</a></li><li><a href="/en/practice/09-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-01: Practice</a></li><li><a href="/en/practice/09-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-02: Practice</a></li><li><a href="/en/practice/09-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-09: Practice</a></li><li><a href="/en/practice/09-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-10: Practice</a></li><li><a href="/en/practice/09-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-11: Practice</a></li><li><a href="/en/practice/09-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-03: Practice</a></li><li><a href="/en/practice/09-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-12: Practice</a></li><li><a href="/en/practice/09-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-13: Practice</a></li><li><a href="/en/practice/09-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-14: Practice</a></li><li><a href="/en/practice/09-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-15: Practice</a></li><li><a href="/en/practice/09-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-16: Practice</a></li><li><a href="/en/practice/09-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-04: Practice</a></li><li><a href="/en/practice/09-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-17: Practice</a></li><li><a href="/en/practice/09-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-18: Practice</a></li><li><a href="/en/practice/09-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-19: Practice</a></li><li><a href="/en/practice/09-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-20: Practice</a></li><li><a href="/en/practice/09-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-21: Practice</a></li><li><a href="/en/practice/09-22/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-22: Practice</a></li><li><a href="/en/practice/09-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-05: Practice</a></li><li><a href="/en/practice/09-23/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-23: Practice</a></li><li><a href="/en/practice/09-24/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-24: Practice</a></li><li><a href="/en/practice/09-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 09-06: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-09/09-11-truthiness-i-none.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-09/09-11-truthiness-i-none.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-09/index.html">Chapter 9</a> / Truthiness and None</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 9 · Execute my command!</div>
+<h1>Truthiness and None</h1>
+<p class="lede">A condition does not always need an explicit comparison — Python can ask about any value, whether it is true or false.</p>
+<h2>The condition does not always need an explicit comparison</h2>
+<p>We already saw in chapter 8: an empty string behaves like <code class="inline">False</code>,
+    a non-empty one — as <code class="inline">True</code>. This works not only for strings —
+    Python can ask about ANY value: "are you truthy or falsy?" This
+    is called <strong>truthiness</strong> ("truth") of the value.</p>
+<h2>Falsy — values that behave like False</h2>
+<div style="overflow-x:auto;margin:20px 0">
+<table class="compare-table">
+<thead><tr><th>Value</th><th>bool(...)</th><th>Why</th></tr></thead>
+<tbody><tr><td><code class="inline">False</code></td><td>False</td><td>already false</td></tr><tr><td><code class="inline">None</code></td><td>False</td><td>"no value here"</td></tr><tr><td><code class="inline">0</code>, <code class="inline">0.0</code></td><td>False</td><td>zero is considered false</td></tr><tr><td><code class="inline">""</code></td><td>False</td><td>empty string</td></tr><tr><td><code class="inline">[]</code>, <code class="inline">{}</code></td><td>False</td><td>empty collections — we will look at them in detail later</td></tr></tbody>
+</table>
+</div>
+<h2>Truthy — almost everything else</h2>
+<div style="overflow-x:auto;margin:20px 0">
+<table class="compare-table">
+<thead><tr><th>Value</th><th>bool(...)</th><th>Why</th></tr></thead>
+<tbody><tr><td><code class="inline">True</code></td><td>True</td><td>already true</td></tr><tr><td><code class="inline">-10</code>, <code class="inline">1</code>, <code class="inline">42</code></td><td>True</td><td>any non-zero number</td></tr><tr><td><code class="inline">"нет"</code>, <code class="inline">"0"</code>, <code class="inline">"False"</code></td><td>True</td><td>any non-empty string — even this one!</td></tr></tbody>
+</table>
+</div>
+<div class="code-block">
+<div class="code-label"><span>truthiness.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(<span class="tok-fn">bool</span>(<span class="tok-num">0</span>))        <span class="tok-com"># False</span>
+<span class="tok-fn">print</span>(<span class="tok-fn">bool</span>(<span class="tok-num">1</span>))        <span class="tok-com"># True</span>
+<span class="tok-fn">print</span>(<span class="tok-fn">bool</span>(-<span class="tok-num">10</span>))      <span class="tok-com"># True — negative is also not zero!</span>
+<span class="tok-fn">print</span>(<span class="tok-fn">bool</span>(<span class="tok-str">""</span>))       <span class="tok-com"># False</span>
+<span class="tok-fn">print</span>(<span class="tok-fn">bool</span>(<span class="tok-str">"False"</span>))  <span class="tok-com"># True is a non-empty STRING, not the value False</span>
+<span class="tok-fn">print</span>(<span class="tok-fn">bool</span>(<span class="tok-str">"0"</span>))      <span class="tok-com"># True — also a non-empty string</span></code></pre>
+</div>
+<div class="callout callout-warning">
+<div>
+<div class="callout-title">The text "False" is not a False value!</div>
+<div class="callout-body"><code class="inline">bool("False")</code> equals <code class="inline">True</code>, because string <code class="inline">"False"</code> consists of five characters — it is not empty, which means truthy. The same with <code class="inline">"0"</code>: this is a single character of text, not the number zero.</div>
+</div>
+</div>
+<h2>None — "there is no value here"</h2>
+<p><code class="inline">None</code> — a special meaning, meaning approximately "there is no value here" (not 0, not False, and not empty string):</p>
+<div class="code-block">
+<div class="code-label"><span>none.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>value = <span class="tok-kw">None</span>
+
+<span class="tok-fn">print</span>(value <span class="tok-kw">is</span> <span class="tok-kw">None</span>)       <span class="tok-com"># True</span>
+<span class="tok-fn">print</span>(<span class="tok-fn">bool</span>(value))          <span class="tok-com"># False — None also falsy</span>
+<span class="tok-fn">print</span>(value == <span class="tok-num">0</span>)           <span class="tok-com"># False — None is not 0</span>
+<span class="tok-fn">print</span>(value == <span class="tok-str">""</span>)          <span class="tok-com"># False — None is not an empty string</span></code></pre>
+</div>
+<p>Note the operator <code class="inline">is</code> instead
+    <code class="inline">==</code> — we will return to the difference between them in section 9.17.</p>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: truthiness and None</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="09-11"></div>
+</div>
+<a class="nc-btn" href="/en/practice/09-11/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["09-11"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="09-11"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-09/09-10-cepochki-sravnenij.html"><div class="dir">← Back</div><div class="lbl">Comparison chains</div></a><a class="next" href="/en/chapters/chapter-09/09-03-if-inache.html"><div class="dir">Next →</div><div class="lbl">If this happens — follow the command!</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

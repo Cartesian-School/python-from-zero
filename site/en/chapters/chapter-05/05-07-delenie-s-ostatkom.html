@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Division with remainder — Python from Scratch — Cartesian School</title>
+<meta content="Integer division //, remainder %, and divmod() in Python — with a visual grouping model." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-05/05-07-delenie-s-ostatkom.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-05/05-07-delenie-s-ostatkom.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-05/05-07-delenie-s-ostatkom.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-05/05-07-delenie-s-ostatkom.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-05/05-07-delenie-s-ostatkom.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="Division with remainder — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Integer division //, remainder %, and divmod() in Python — with a visual grouping model." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-05/05-07-delenie-s-ostatkom.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="Division with remainder — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Integer division //, remainder %, and divmod() in Python — with a visual grouping model." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"Division with remainder — Python from Scratch — Cartesian School","description":"Integer division //, remainder %, and divmod() in Python — with a visual grouping model.","url":"https://www.cartesianschool.org/en/chapters/chapter-05/05-07-delenie-s-ostatkom.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-05/05-07-delenie-s-ostatkom.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-05/05-07-delenie-s-ostatkom.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 5 · Numbers play</div><ul class="toc-list"><li><a href="/en/chapters/chapter-05/index.html">Let's get started</a></li><li><a href="/en/chapters/chapter-05/05-01-osnovnye-operacii.html">Expressions and basic operations</a></li><li><a class="active" href="/en/chapters/chapter-05/05-07-delenie-s-ostatkom.html">Division with remainder</a></li><li><a href="/en/chapters/chapter-05/05-08-otricatelnoe-delenie.html">Negative floor division</a></li><li><a href="/en/chapters/chapter-05/05-02-specialnye-operacii.html">Powers and Roots</a></li><li><a href="/en/chapters/chapter-05/05-09-unarnye-operatory.html">Unary operators</a></li><li><a href="/en/chapters/chapter-05/05-03-prisvaivanie-poryadok.html">Assignment and order of computations</a></li><li><a href="/en/chapters/chapter-05/05-10-associativnost.html">Associativity of operators</a></li><li><a href="/en/chapters/chapter-05/05-11-skobki-i-formuly.html">Brackets and formulas from variables</a></li><li><a href="/en/chapters/chapter-05/05-12-perevod-formul.html">Translation of formulas: mathematics → Python</a></li><li><a href="/en/chapters/chapter-05/05-04-matematicheskie-funkcii.html">The math module — a map of what it can do</a></li><li><a href="/en/chapters/chapter-05/05-13-korni-rasstoyaniya.html">Roots and distances</a></li><li><a href="/en/chapters/chapter-05/05-14-gcd-lcm-faktorial.html">gcd, lcm, factorial, comb, perm</a></li><li><a href="/en/chapters/chapter-05/05-15-geometriya-s-math.html">Geometry with math</a></li><li><a href="/en/chapters/chapter-05/05-16-trigonometriya.html">Trigonometry without fear</a></li><li><a href="/en/chapters/chapter-05/05-17-logarifmy.html">Logarithms and exponents</a></li><li><a href="/en/chapters/chapter-05/05-05-sluchaynye-chisla.html">The random module: pseudorandomness</a></li><li><a href="/en/chapters/chapter-05/05-18-randint-randrange-uniform.html">randint, randrange, uniform</a></li><li><a href="/en/chapters/chapter-05/05-19-choice-sample-shuffle.html">choice, choices, sample, shuffle</a></li><li><a href="/en/chapters/chapter-05/05-20-seed.html">seed and reproducibility</a></li><li><a href="/en/chapters/chapter-05/05-21-otladka-vychislenij.html">Debugging calculations</a></li><li><a href="/en/chapters/chapter-05/05-06-mini-proekt-itogi.html">Mini-projects and results</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/05-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-01: Practice</a></li><li><a href="/en/practice/05-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-07: Practice</a></li><li><a href="/en/practice/05-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-08: Practice</a></li><li><a href="/en/practice/05-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-02: Practice</a></li><li><a href="/en/practice/05-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-09: Practice</a></li><li><a href="/en/practice/05-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-10: Practice</a></li><li><a href="/en/practice/05-11/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-11: Practice</a></li><li><a href="/en/practice/05-12/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-12: Practice</a></li><li><a href="/en/practice/05-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-04: Practice</a></li><li><a href="/en/practice/05-13/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-13: Practice</a></li><li><a href="/en/practice/05-14/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-14: Practice</a></li><li><a href="/en/practice/05-15/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-15: Practice</a></li><li><a href="/en/practice/05-16/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-16: Practice</a></li><li><a href="/en/practice/05-17/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-17: Practice</a></li><li><a href="/en/practice/05-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-05: Practice</a></li><li><a href="/en/practice/05-18/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-18: Practice</a></li><li><a href="/en/practice/05-19/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-19: Practice</a></li><li><a href="/en/practice/05-20/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-20: Practice</a></li><li><a href="/en/practice/05-21/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-21: Practice</a></li><li><a href="/en/practice/05-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 05-06: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-05/05-07-delenie-s-ostatkom.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-05/05-07-delenie-s-ostatkom.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-05/index.html">Chapter 5</a> / Division with remainder</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 5 · Let's play with numbers!</div>
+<h1>Division with remainder</h1>
+<p class="lede">We group numbers — and get acquainted with two operators that are not on an ordinary calculator.</p>
+<p>Besides regular division <code class="inline">/</code>, in Python there are two operators which
+are not on a school calculator, but almost no program works without them.</p>
+<h2>Integer division <code class="inline">//</code></h2>
+<p>Returns only the integer part of the result — "how many times one number fits into another
+    completely." Imagine 17 candies that we distribute into bags of 5:</p>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><div style="display:flex;flex-wrap:wrap;gap:10px;justify-content:center"><div style="display:inline-flex;flex-wrap:wrap;max-width:120px;padding:8px;border:1.5px solid #5B24F9;border-radius:10px;background:var(--color-bg-canvas,#fff)"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#5B24F9;margin:2px"></span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#5B24F9;margin:2px"></span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#5B24F9;margin:2px"></span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#5B24F9;margin:2px"></span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#5B24F9;margin:2px"></span></div><div style="display:inline-flex;flex-wrap:wrap;max-width:120px;padding:8px;border:1.5px solid #5B24F9;border-radius:10px;background:var(--color-bg-canvas,#fff)"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#5B24F9;margin:2px"></span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#5B24F9;margin:2px"></span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#5B24F9;margin:2px"></span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#5B24F9;margin:2px"></span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#5B24F9;margin:2px"></span></div><div style="display:inline-flex;flex-wrap:wrap;max-width:120px;padding:8px;border:1.5px solid #5B24F9;border-radius:10px;background:var(--color-bg-canvas,#fff)"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#5B24F9;margin:2px"></span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#5B24F9;margin:2px"></span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#5B24F9;margin:2px"></span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#5B24F9;margin:2px"></span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#5B24F9;margin:2px"></span></div><div style="display:inline-flex;flex-wrap:wrap;max-width:120px;padding:8px;border:1.5px solid #5B24F9;border-radius:10px;background:var(--color-bg-canvas,#fff)"><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#5B24F9;margin:2px"></span><span style="display:inline-block;width:14px;height:14px;border-radius:50%;background:#5B24F9;margin:2px"></span></div></div><div style="text-align:center;font-family:'JetBrains Mono',monospace;font-size:13px;color:#0D0230;margin-top:12px">17 // 5 = 3, 17 % 5 = 2</div><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:12px">17 candies in packs of 5 — 3 full packs and 2 candies remain</figcaption></figure>
+<div class="code-block">
+<div class="code-label"><span>celochislennoe.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(<span class="tok-num">17</span> // <span class="tok-num">5</span>)   <span class="tok-com"># 3 — three full packets</span>
+<span class="tok-fn">print</span>(<span class="tok-num">17</span> / <span class="tok-num">5</span>)    <span class="tok-com"># 3.4 — ordinary division, for comparison</span></code></pre>
+</div>
+<h2>Remainder of division <code class="inline">%</code></h2>
+<p>Returns what <strong>remaining</strong> after unpacking into packets — in the diagram
+    above these are 2 candies. One of the most useful operators in programming: for example, for
+    checking the parity of a number.</p>
+<div class="code-block">
+<div class="code-label"><span>rest.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(<span class="tok-num">17</span> % <span class="tok-num">5</span>)    <span class="tok-com"># 2 — that's exactly how many are left</span>
+<span class="tok-fn">print</span>(<span class="tok-num">10</span> % <span class="tok-num">2</span>)    <span class="tok-com"># 0 — if the remainder is 0, the number is even</span>
+<span class="tok-fn">print</span>(<span class="tok-num">11</span> % <span class="tok-num">2</span>)    <span class="tok-com"># 1 — what if 1 is odd</span></code></pre>
+</div>
+<div class="callout callout-tip">
+<div>
+<div class="callout-title">Checking parity — a classic technique</div>
+<div class="callout-body"><code class="inline">число % 2 == 0</code> — the most common way to check if a number is even. This trick will appear many more times in the course.</div>
+</div>
+</div>
+<h2><code class="inline">divmod()</code> — both results at once</h2>
+<p>If you need both the whole part and the remainder at the same time, you do not need to write
+    <code class="inline">//</code> and <code class="inline">%</code> separately — there is a built-in
+    function <code class="inline">divmod()</code>:</p>
+<div class="code-block">
+<div class="code-label"><span>divmod_primer.py</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code><span class="tok-fn">print</span>(divmod(<span class="tok-num">17</span>, <span class="tok-num">5</span>))   <span class="tok-com"># (3, 2) — tuple: integer part and remainder</span>
+hello, rest = divmod(<span class="tok-num">17</span>, <span class="tok-num">5</span>)
+<span class="tok-fn">print</span>(hello, rest)  <span class="tok-com"># 3 2</span></code></pre>
+</div>
+<h2>Real examples</h2>
+<div style="overflow-x:auto;margin:20px 0">
+<table class="compare-table">
+<thead><tr><th>Task</th><th>Expression</th><th>Result</th></tr></thead>
+<tbody><tr><td>How many full teams of 4 people can be made from 22</td><td><code class="inline">22 // 4</code></td><td>5</td></tr><tr><td>How many people will be left without a team</td><td><code class="inline">22 % 4</code></td><td>2</td></tr><tr><td>How many hours and minutes are in 137 minutes</td><td><code class="inline">divmod(137, 60)</code></td><td>(2, 17)</td></tr></tbody>
+</table>
+</div>
+<div class="notebook-card">
+<div>
+<div class="nc-title">Practice: //, % and divmod()</div>
+<div class="nc-sub">Interactive notebook directly in the browser — Python 3.14 via Pyodide, no installation</div>
+<div class="practice-inline-status" data-lesson-id="05-07"></div>
+</div>
+<a class="nc-btn" href="/en/practice/05-07/index.html">Open a → practice</a>
+</div>
+<script>
+    (function () {
+      try {
+        var all = JSON.parse(localStorage.getItem("cartesian.python.progress.v1") || "{}");
+        var entry = all["05-07"];
+        var el = document.querySelector('.practice-inline-status[data-lesson-id="05-07"]');
+        if (entry && entry.passed && el) {
+          el.innerHTML = "\u003cstrong style=\"color:#15803d\">✓ Practice completed\u003c/strong> — Result: " + entry.score + '%';
+        }
+      } catch (e) {}
+    })();
+    </script>
+<div class="section-nav"><a href="/en/chapters/chapter-05/05-01-osnovnye-operacii.html"><div class="dir">← Back</div><div class="lbl">Expressions and basic operations</div></a><a class="next" href="/en/chapters/chapter-05/05-08-otricatelnoe-delenie.html"><div class="dir">Next →</div><div class="lbl">Negative floor division</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>

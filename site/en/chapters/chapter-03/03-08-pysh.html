@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>PySH: Python-first shell — Python from Scratch — Cartesian School</title>
+<meta content="Getting to know PySH — Python-native an alternative to traditional shell — using a real locally installed environment as an example." name="description"/>
+<link href="/assets/img/favicon.svg" rel="icon" type="image/svg+xml"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&amp;family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/assets/css/theory.css" rel="stylesheet"/>
+<link href="/assets/css/localization.css" rel="stylesheet"/>
+<!-- cartesian:seo-meta:start -->
+<link rel="canonical" href="https://www.cartesianschool.org/en/chapters/chapter-03/03-08-pysh.html" />
+<link rel="alternate" hreflang="ru" href="https://www.cartesianschool.org/chapters/glava-03/03-08-pysh.html" />
+<link rel="alternate" hreflang="en" href="https://www.cartesianschool.org/en/chapters/chapter-03/03-08-pysh.html" />
+<link rel="alternate" hreflang="pl" href="https://www.cartesianschool.org/pl/chapters/rozdzial-03/03-08-pysh.html" />
+<link rel="alternate" hreflang="x-default" href="https://www.cartesianschool.org/chapters/glava-03/03-08-pysh.html" />
+<link rel="license" href="https://creativecommons.org/licenses/by-nc-sa/4.0/" />
+<meta property="og:type" content="article" />
+<meta property="og:site_name" content="Cartesian School" />
+<meta property="og:title" content="PySH: Python-first shell — Python from Scratch — Cartesian School" />
+<meta property="og:description" content="Getting to know PySH — Python-native an alternative to traditional shell — using a real locally installed environment as an example." />
+<meta property="og:url" content="https://www.cartesianschool.org/en/chapters/chapter-03/03-08-pysh.html" />
+<meta property="og:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<meta property="og:locale" content="en_US" />
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content="PySH: Python-first shell — Python from Scratch — Cartesian School" />
+<meta name="twitter:description" content="Getting to know PySH — Python-native an alternative to traditional shell — using a real locally installed environment as an example." />
+<meta name="twitter:image" content="https://www.cartesianschool.org/assets/img/logo.png" />
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"LearningResource","name":"PySH: Python-first shell — Python from Scratch — Cartesian School","description":"Getting to know PySH — Python-native an alternative to traditional shell — using a real locally installed environment as an example.","url":"https://www.cartesianschool.org/en/chapters/chapter-03/03-08-pysh.html","inLanguage":"en","isPartOf":{"@type":"WebSite","name":"Cartesian School","url":"https://www.cartesianschool.org/index.html","inLanguage":"en"},"learningResourceType":"lesson","isAccessibleForFree":true}</script>
+<!-- cartesian:seo-meta:end -->
+</head>
+<body>
+<header class="site-header">
+<a class="brand" href="/en/index.html">
+<img alt="Cartesian School" src="/assets/img/logo.png"/>
+<span class="brand-word">Cartesian<span class="school">School</span></span>
+</a>
+<ul class="top-nav"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul>
+<button aria-controls="mobile-nav-panel" aria-expanded="false" aria-label="Menu" class="nav-toggle" type="button"><span aria-hidden="true" class="nav-toggle__bars"><span></span><span></span><span></span></span></button>
+<div class="language-switcher-desktop"><nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-03/03-08-pysh.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-03/03-08-pysh.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav></div>
+</header>
+<div class="layout">
+<nav class="sidebar" id="mobile-nav-panel">
+<div class="mobile-nav-links"><div aria-hidden="true" class="mobile-nav-hero"><img alt="" class="mobile-nav-hero__mark" src="/assets/img/logo.png"/><span class="brand-word mobile-nav-hero__word">Cartesian<span class="school">School</span></span><span class="mobile-nav-hero__tag">Python 3.14 · Interactive course</span></div><ul class="toc-list"><li><a href="/en/index.html#o-kurse">About the course</a></li><li><a class="active" href="/en/index.html#glavy">Chapters</a></li><li><a href="/en/index.html#praktika">Practice</a></li><li><a href="/en/index.html#proekty">Projects</a></li><li><a href="/en/index.html#spravochnik">Reference</a></li></ul></div>
+<div class="sidebar-title">Chapter 3 · First program</div><ul class="toc-list"><li><a href="/en/chapters/chapter-03/index.html">Let's get started</a></li><li><a href="/en/chapters/chapter-03/03-01-sozdanie-i-zapusk-programm.html">Creating and running programs</a></li><li><a href="/en/chapters/chapter-03/03-06-terminal-shell-i-python-repl.html">Terminal, shell and Python REPL</a></li><li><a href="/en/chapters/chapter-03/03-07-semejstvo-obolochek.html">Family of command shells</a></li><li><a class="active" href="/en/chapters/chapter-03/03-08-pysh.html">PySH: Python-first shell</a></li><li><a href="/en/chapters/chapter-03/03-02-interaktivny-rezhim.html">Interactive mode (Python REPL)</a></li><li><a href="/en/chapters/chapter-03/03-09-repl-kak-instrument.html">REPL as a research tool</a></li><li><a href="/en/chapters/chapter-03/03-03-vyvod-dannyh.html">Displaying data using Python</a></li><li><a href="/en/chapters/chapter-03/03-10-input-i-dialog.html">input(): first dialogue</a></li><li><a href="/en/chapters/chapter-03/03-11-imena-i-znacheniya.html">Names and values</a></li><li><a href="/en/chapters/chapter-03/03-12-kommentarii-i-stil.html">Comments and readable code</a></li><li><a href="/en/chapters/chapter-03/03-04-idle.html">IDLE Script mode</a></li><li><a href="/en/chapters/chapter-03/03-05-praktika-itogi.html">Practice: output your name</a></li><li><a href="/en/chapters/chapter-03/03-13-oshibki-i-traceback.html">Errors, traceback and how to read them</a></li><li><a href="/en/chapters/chapter-03/03-14-debug-laboratorii.html">Debugging labs</a></li><li><a href="/en/chapters/chapter-03/03-15-otladchik-v-ide.html">First debugger in IDE</a></li><li><a href="/en/chapters/chapter-03/03-16-notebook-i-kernel.html">Notebook and kernel</a></li><li><a href="/en/chapters/chapter-03/03-17-mini-proekt-i-itogi.html">Mini-project and chapter summary</a></li></ul><div class="sidebar-title">Practice</div><ul class="toc-list"><li><a href="/en/practice/03-01/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-01: Practice</a></li><li><a href="/en/practice/03-02/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-02: Practice</a></li><li><a href="/en/practice/03-03/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-03: Practice</a></li><li><a href="/en/practice/03-04/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-04: Practice</a></li><li><a href="/en/practice/03-05/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-05: Practice</a></li><li><a href="/en/practice/03-06/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-06: Practice</a></li><li><a href="/en/practice/03-07/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-07: Practice</a></li><li><a href="/en/practice/03-08/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-08: Practice</a></li><li><a href="/en/practice/03-09/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-09: Practice</a></li><li><a href="/en/practice/03-10/index.html"><svg aria-hidden="true" class="cs-icon cs-icon--practice"><use href="/assets/icons/cartesian/icons.svg#icon-practice"></use></svg> 03-10: Practice</a></li></ul>
+<nav class="language-switcher" aria-label="Language"><a lang="ru" hreflang="ru" href="/chapters/glava-03/03-08-pysh.html">RU</a><span aria-hidden="true"> | </span><a lang="pl" hreflang="pl" href="/pl/chapters/rozdzial-03/03-08-pysh.html">PL</a><span aria-hidden="true"> | </span><span lang="en" aria-current="true">EN</span></nav>
+</nav>
+<article>
+<div class="breadcrumb"><a href="/en/index.html">Python from Scratch</a> / <a href="/en/chapters/chapter-03/index.html">Chapter 3</a> / PySH</div>
+<div class="section-kicker"><img alt="" aria-hidden="true" src="/assets/img/brand/python-logo-mark.svg"/>Chapter 3 · Your first program on Python</div>
+<h1>PySH: Python-first shell</h1>
+<p class="lede">Another look at the command line — what if, instead of a mini-language of commands, you use a real Python?</p>
+<div style="display:flex;align-items:center;gap:16px;margin-bottom:20px">
+<img alt="PySH logo" height="56" src="/assets/img/brand/pysh-logo.png" style="display:block;flex-shrink:0" width="56"/>
+<div style="font-family:'JetBrains Mono',monospace;font-size:13px;color:var(--color-text-muted,#6B6B7D)">
+        Official project logo PySH (pysh-shell.com) — used for identifying the technology discussed in this course, without any statement of partnership or sponsorship.
+      </div>
+</div>
+<p>PySH is a real program installed on this computer, and all examples on this page are the real, verified output of this installation, not fictional text.</p>
+<figure style="margin:24px 0">
+<img alt="The main page of the official website pysh-shell.com" src="/assets/img/screenshots/pysh-shell-com-homepage.jpg" style="width:100%;height:auto;border-radius:var(--radius-lg,20px);border:1px solid var(--color-border-default,#ddd);display:block"/>
+<figcaption style="text-align:center;font-size:13px;color:var(--color-text-muted,#6B6B7D);margin-top:8px">pysh-shell.com — the official website of the PySH project ("The Python-Native Automation Platform"). The version on the site (0.8.2) matches the version installed on this computer.</figcaption>
+</figure>
+<div class="callout callout-warning">
+<div class="cs-icon-emblem cs-icon-emblem--warning"><svg aria-hidden="true" class="cs-icon cs-icon--warning"><use href="/assets/icons/cartesian/icons.svg#icon-warning"></use></svg></div>
+<div>
+<div class="callout-title">Only this project</div>
+<div class="callout-body">There are several packages in the world with a similar name "pysh". This section is specifically about the pysh-shell.com project (the package on PyPI is called <code class="inline">pysh-shell</code>, the team — <code class="inline">pysh</code>), and not about other tools with the same name.</div>
+</div>
+</div>
+<h2 id="chto-eto">What is PySH</h2>
+<p>PySH — is an interactive command shell (shell — section 3.3), written in pure
+Python and positioning itself as <strong>Python-first alternative</strong> a traditional
+    shell like Bash. The official description on the site: "The Python-Native Automation Platform for
+    Developers, System Administrators, and DevOps Engineers”.</p>
+<h2 id="dva-podhoda">Two approaches to the command line</h2>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto"><svg aria-label="Traditional approach: terminal → shell language → shell-script" data-diagram="process-flow" role="img" style="width:100%;height:auto;max-width:664px;" viewbox="0 0 664 120" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-12-arrow" markerheight="7" markerwidth="7" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#5B24F9"></path></marker></defs><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="92.0" y="32">Terminal</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="92.0" y="60">window</tspan></text><line marker-end="url(#en-svg-12-arrow)" stroke="#5B24F9" stroke-width="2" x1="190" x2="234" y1="50.0" y2="50.0"></line><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="240" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="332.0" y="32">Bash / Zsh</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="332.0" y="60">the shell command language</tspan></text><line marker-end="url(#en-svg-12-arrow)" stroke="#5B24F9" stroke-width="2" x1="430" x2="474" y1="50.0" y2="50.0"></line><rect fill="#EDE9FE" height="80" rx="4" stroke="#5B24F9" stroke-width="2" width="184" x="480" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="15" font-weight="700" text-anchor="middle"><tspan x="572.0" y="32">Script</tspan></text><text fill="#6B6B7D" font-family="Inter, sans-serif" font-size="12" text-anchor="middle"><tspan x="572.0" y="60">pipes, special characters</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">Traditional approach: terminal → shell language → shell-script</figcaption></figure>
+<figure style="margin:24px 0;padding:20px;background:var(--color-bg-surface,#FAFAFC);border-radius:var(--radius-lg,20px);overflow-x:auto;display:flex;flex-direction:column;align-items:center"><svg aria-label="Python-first PySH: approach ordinary Python tools directly in the command line" data-diagram="block-diagram" role="img" style="width:100%;height:auto;max-width:876px" viewbox="0 0 876 240" xmlns="http://www.w3.org/2000/svg"><defs><marker id="en-svg-13-arrowc" markerheight="6" markerwidth="6" orient="auto-start-reverse" refx="9" refy="5" viewbox="0 0 10 10"><path d="M0,0 L10,5 L0,10 z" fill="#B9A0FC"></path></marker></defs><rect fill="#DBEAFE" height="60" rx="4" stroke="#2563EB" stroke-width="2" width="156" x="0.0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="13" font-weight="700" text-anchor="middle"><tspan x="78.0" y="44.0">pathlib</tspan></text><line stroke="#B9A0FC" stroke-width="2.5" x1="78.0" x2="78.0" y1="70" y2="120"></line><rect fill="#DBEAFE" height="60" rx="4" stroke="#2563EB" stroke-width="2" width="156" x="180.0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="13" font-weight="700" text-anchor="middle"><tspan x="258.0" y="44.0">exceptions</tspan></text><line stroke="#B9A0FC" stroke-width="2.5" x1="258.0" x2="258.0" y1="70" y2="120"></line><rect fill="#DBEAFE" height="60" rx="4" stroke="#2563EB" stroke-width="2" width="156" x="360.0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="13" font-weight="700" text-anchor="middle"><tspan x="438.0" y="44.0">logging</tspan></text><line stroke="#B9A0FC" stroke-width="2.5" x1="438.0" x2="438.0" y1="70" y2="120"></line><rect fill="#DBEAFE" height="60" rx="4" stroke="#2563EB" stroke-width="2" width="156" x="540.0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="13" font-weight="700" text-anchor="middle"><tspan x="618.0" y="44.0">pytest</tspan></text><line stroke="#B9A0FC" stroke-width="2.5" x1="618.0" x2="618.0" y1="70" y2="120"></line><rect fill="#DBEAFE" height="60" rx="4" stroke="#2563EB" stroke-width="2" width="156" x="720.0" y="10"></rect><text fill="#0D0230" font-family="Sora, sans-serif" font-size="13" font-weight="700" text-anchor="middle"><tspan x="798.0" y="44.0">PyPI</tspan></text><line stroke="#B9A0FC" stroke-width="2.5" x1="798.0" x2="798.0" y1="70" y2="120"></line><line stroke="#B9A0FC" stroke-width="2.5" x1="78.0" x2="798.0" y1="120" y2="120"></line><path d="M438.0,120 V170" fill="none" marker-end="url(#en-svg-13-arrowc)" stroke="#5B24F9" stroke-width="2.5"></path><rect fill="#5B24F9" height="60" rx="4" stroke="#3B0FBF" stroke-width="2" width="240" x="318.0" y="170"></rect><text fill="#fff" font-family="JetBrains Mono, monospace" font-size="16" font-weight="700" text-anchor="middle"><tspan x="438.0" y="205.0">PySH</tspan></text></svg><figcaption style="text-align:center;font-size:13px;color:var(--ink-soft,#6B6B7D);margin-top:8px">Python-first PySH: approach ordinary Python tools directly in the command line</figcaption></figure>
+<p>The traditional shell is excellent for short interactive commands — but the more complex the script becomes, the more you feel the lack of a real programming language: structured exceptions, tests, readable modules. PySH offers a different direction: write automation directly in Python without switching between two different languages.</p>
+<div class="callout callout-info">
+<div class="cs-icon-emblem cs-icon-emblem--idea"><svg aria-hidden="true" class="cs-icon cs-icon--idea"><use href="/assets/icons/cartesian/icons.svg#icon-idea"></use></svg></div>
+<div>
+<div class="callout-title">Do not confuse with a complete replacement of Bash</div>
+<div class="callout-body">PySH itself frankly notes in its official documentation: this is <strong>does not</strong> full POSIX--compatible replacement <code class="inline">/bin/sh</code>, not a Zsh clone and not guaranteed to be compatible with any existing Bash script. It is a standalone direction with its own Python-oriented approach — not pretending that a real Bash is hidden inside</div>
+</div>
+</div>
+<h2 id="zapusk">Running PySH — real output</h2>
+<p>On this computer PySH is already installed. We will check it with the same commands you
+    would use to check any other program:</p>
+<div class="code-block">
+<div class="code-label"><span>Terminal</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>command -v pysh
+pysh --version</code></pre>
+</div>
+<div class="code-block">
+<div class="code-label"><span>Actual output</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>/usr/bin/pysh
+pysh 0.8.2</code></pre>
+</div>
+<p>Let's run PySH and look at the real banner and prompt:</p>
+<div class="code-block">
+<div class="code-label"><span>Terminal — real PySH session</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>🐍 PySH 0.8.2 | Python 3.13.5 | GPL-2.0-only
+System: Debian GNU/Linux 13 | Kernel 6.12.101 | 11th Gen Intel Core i3-1115G4 | RAM 19 GiB
+Type 'exit' or press Ctrl+D to quit.
+┌─🐍 astra@soi ─ [~/Projects/Python_001] ─ git:feat/curriculum-v2-chapter-03
+│  py3.13 · uv0.11.24 · ruff0.15.20 · rust1.85.0 · node26.3.1 · npm11.16.0
+└─❯ </code></pre>
+</div>
+<div class="callout callout-info">
+<div class="cs-icon-emblem cs-icon-emblem--code"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg></div>
+<div>
+<div class="callout-title">About screenshots on this page</div>
+<div class="callout-body">This page shows the actual output of a real PySH installation, copied verbatim — terminal output reproduced as text, not as a screenshot, because the environment in which this course was compiled technically cannot take screenshots of graphical windows. Every command on this page was executed for real.</div>
+</div>
+</div>
+<p>The PySH prompt is two-line and informative: username, host, current folder, git branch — and a second line with the project tool versions (Python, uv, ruff, and others, if found). It is the same spirit as the “advanced” themes for Bash/Zsh, only built in by default.</p>
+<h2 id="obychnye-komandy">PySH understands ordinary commands</h2>
+<p>Despite Python-first philosophy, familiar commands also work — PySH can run
+    external programs, pipes, and basic operators, like a regular shell:</p>
+<div class="code-block">
+<div class="code-label"><span>Real session</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>└─❯ pwd
+/home/astra/Projects/Python_001
+└─❯ ls scripts | head -3
+build_book.py
+build_chapter_01.py
+build_chapter_02.py</code></pre>
+</div>
+<h2 id="python-native">Python directly in the command line</h2>
+<p>And this already distinguishes PySH from a regular shell: command <code class="inline">py</code>
+    executes a real Python right in place, in a persistent (saved between calls) context:</p>
+<div class="code-block">
+<div class="code-label"><span>Real session</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>└─❯ py print("hello from python")
+hello from python
+└─❯ py x = 10
+└─❯ py print(x)
+10</code></pre>
+</div>
+<p>Variables and imports are maintained between separate calls <code class="inline">py</code>
+    — <code class="inline">x</code> from the first command is available in the second. For longer code
+    there is also a multiline block:</p>
+<div class="code-block">
+<div class="code-label"><span>Real session</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>└─❯ py {
+import os
+targets = [p for p in os.environ.get("PATH", "").split(":") if p]
+print(f"PATH entries: {len(targets)}")
+}
+PATH entries: 43</code></pre>
+</div>
+<p>There is a third, more "heavy" mode — fully nested Python REPL with its own
+    <code class="inline">&gt;&gt;&gt;</code> a prompt that is turned on with the command
+    <code class="inline">#py</code> directly from the usual PySH: prompt</p>
+<div class="code-block">
+<div class="code-label"><span>Real session</span><button class="copy-btn" onclick="navigator.clipboard.writeText(this.closest('.code-block').querySelector('code').innerText)">Copy</button></div>
+<pre><code>└─❯ #py
+PySH Python Command Execution Layer | GPL-2.0-only
+Python 3.13.5
+Type #help for commands, Ctrl+D or #exit to return to PySH.
+
+&gt;&gt;&gt; 2 + 2
+4
+&gt;&gt;&gt; print("Привет, PySH!")
+Привет, PySH!
+&gt;&gt;&gt; #exit</code></pre>
+</div>
+<h2 id="sravnenie">Bash-script and PySH-approach: one example</h2>
+<p>A small illustration of style differences — not to declare one way "bad," but to
+    show where Python-first idea comes from.</p>
+<div class="cvm">
+<div class="cvm-header">Task: count files in the current folder</div>
+<div class="cvm-grid">
+<div class="cvm-col classic">
+<div class="cvm-label">Bash</div>
+<pre><code>count=$(ls | wc -l)
+echo <span class="tok-str">"Files: $count"</span></code></pre>
+</div>
+<div class="cvm-col modern">
+<div class="cvm-label">PySH (py-block)</div>
+<pre><code>py {
+    <span class="tok-kw">import</span> os
+    count = <span class="tok-fn">len</span>(os.listdir(<span class="tok-str">'.'</span>))
+    <span class="tok-fn">print</span>(<span class="tok-str">f'</span><span class="tok-str">Files: </span>{count}<span class="tok-str">'</span>)
+}</code></pre>
+</div>
+</div>
+<div class="cvm-verdict"><strong>What to use today:</strong> For a short one-off Bash command, typing it is still faster. But as soon as the automation grows conditions, error handling, and tests, readable Python starts to win. PySH gives you that path without forcing you to switch to a separate .py file.</div>
+</div>
+<h2 id="lokalnaya-lab"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> Local lab: try PySH (optional)</h2>
+<p>This is an optional exercise for your own computer. It is not checked automatically and is not a mandatory requirement to complete the Python course — PySH is worth
+    <strong>to know</strong>, and whether to use it further or not — up to you.</p>
+<div class="exercise">
+<div class="exercise-stars"><svg aria-hidden="true" class="cs-icon cs-icon--code"><use href="/assets/icons/cartesian/icons.svg#icon-code"></use></svg> Optional · locally on your computer</div>
+<div class="exercise-title">Checklist: launching PySH for the first time</div>
+<ul style="list-style:none;padding-left:0;margin-top:16px">
+<li style="margin-bottom:10px"><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input style="margin-top:4px;flex-shrink:0" type="checkbox"/><span>Set PySH: <code class="inline">pip install pysh-shell</code> (or find a ready-made setup through <code class="inline">command -v pysh</code>)</span></label></li>
+<li style="margin-bottom:10px"><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input style="margin-top:4px;flex-shrink:0" type="checkbox"/><span>Launch <code class="inline">pysh</code> and look at the real banner and prompt</span></label></li>
+<li style="margin-bottom:10px"><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input style="margin-top:4px;flex-shrink:0" type="checkbox"/><span>Execute one simple command, for example <code class="inline">pwd</code> or <code class="inline">ls</code></span></label></li>
+<li style="margin-bottom:10px"><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input style="margin-top:4px;flex-shrink:0" type="checkbox"/><span>Try the command <code class="inline">py print("hello")</code> — Python directly from the prompt PySH</span></label></li>
+<li style="margin-bottom:10px"><label style="display:flex;gap:10px;align-items:flex-start;cursor:pointer"><input style="margin-top:4px;flex-shrink:0" type="checkbox"/><span>Exit with the command <code class="inline">exit</code> or Ctrl+D</span></label></li>
+</ul>
+</div>
+<div class="callout callout-info">
+<div class="cs-icon-emblem cs-icon-emblem--note"><svg aria-hidden="true" class="cs-icon cs-icon--note"><use href="/assets/icons/cartesian/icons.svg#icon-note"></use></svg></div>
+<div>
+<div class="callout-title">Official sources</div>
+<div class="callout-body">pysh-shell.com — project website; pypi.org/project/pysh-shell — package page (<code class="inline">pip install pysh-shell</code>); full documentation is in the project repository, the link is given on the PyPI page.</div>
+</div>
+</div>
+<div class="section-nav"><a href="/en/chapters/chapter-03/03-07-semejstvo-obolochek.html"><div class="dir">← Back</div><div class="lbl">Family of command shells</div></a><a class="next" href="/en/chapters/chapter-03/03-02-interaktivny-rezhim.html"><div class="dir">Next →</div><div class="lbl">Interactive mode (Python REPL)</div></a></div>
+</article>
+</div>
+<script defer="" src="/assets/js/nav.js"></script>
+</body>
+</html>
