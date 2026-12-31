@@ -4689,10 +4689,12 @@ def site_footer(locale: str = DEFAULT_LOCALE, routes: Routes | None = None) -> s
     else:
         unavailable = html.escape(UI_STRINGS[locale]["unavailable"])
         legal = f'<span aria-disabled="true" title="{unavailable}">{license_label}</span>'
+    copyright_line = html.escape(UI_STRINGS[locale]["copyright"])
     return (
         '<div class="home-footer">\n'
         f'  <div class="home-footer__brand">Cartesian School · {brand_title} · {ap.NAME} — {html.escape(ap.ROLE)}</div>\n'
         f'  <div class="home-footer__legal">{legal}</div>\n'
+        f'  <div class="home-footer__copyright">{copyright_line}</div>\n'
         "</div>"
     )
 
