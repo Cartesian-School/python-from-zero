@@ -635,6 +635,7 @@ def build(*, collect: bool) -> None:
     # Legacy RU course-home URLs in committed RU pages map to the course home.
     route_map['/index.html'] = '/en/python-from-scratch/index.html'
     route_map['/'] = '/en/python-from-scratch/index.html'
+    route_map['/ru/'] = '/en/'  # logo -> school index in displayed language
     _reset_en_root(collect=collect)
     tm = TranslationMemory(collect=collect)
     for index, pair in enumerate(pairs, 1):

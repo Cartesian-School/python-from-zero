@@ -4628,7 +4628,9 @@ def site_header(active_section: str | None = "glavy", *, page_id: str | None = N
     element referenced this way, regardless of which template renders it).
     """
     nav_items = _top_nav_items_html(active_section, locale=locale, routes=routes)
-    home = _locale_home(locale, routes)
+    # Logo click goes to the school index in the displayed language
+    # (Siergej, 2027-01-01), not to the course homepage.
+    home = {"ru": "/ru/", "pl": "/pl/", "en": "/en/"}[locale]
     switch = (routes or Routes()).switcher(page_id, locale) if page_id else ""
     switch_html = f'<div class="language-switcher-desktop">{switch}</div>' if switch else ""
     return (

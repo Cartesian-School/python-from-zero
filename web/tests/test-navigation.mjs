@@ -152,7 +152,7 @@ const TOP_NAV = [
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
       await page.goto(`${base}/practice/03-01/index.html`, { waitUntil: 'networkidle' });
       const href = await page.locator('.brand').getAttribute('href');
-      ok('practice page .brand is a link to /ru/python-s-nulya/index.html', href === '/ru/python-s-nulya/index.html');
+      ok('practice page .brand is a link to /ru/ (school index)', href === '/ru/');
       await page.close();
     }
 

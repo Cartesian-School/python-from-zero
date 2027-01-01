@@ -89,7 +89,7 @@ def build_page(lesson_id: str, entry: dict) -> str:
 <body>
 
 <header class="practice-header">
-  <a class="brand" href="/ru/python-s-nulya/index.html">
+  <a class="brand" href="/ru/">
     <img src="/assets/img/logo.png" alt="Cartesian School" />
     <span class="brand-word">Cartesian<span class="school">School</span></span>
   </a>
