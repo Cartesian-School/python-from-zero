@@ -22,7 +22,7 @@ def test_complete_corpus_contract():
 
 
 def test_en_homepage_catalogs_are_fully_enabled():
-    soup = BeautifulSoup((SITE / "en/index.html").read_text(encoding="utf-8"), "html.parser")
+    soup = BeautifulSoup((SITE / "en/python-from-scratch/index.html").read_text(encoding="utf-8"), "html.parser")
     assert soup.html["lang"] == "en"
     assert len(soup.select("a.jn-card")) == 24
     assert len(soup.select(".practice-chapter-group")) == 24

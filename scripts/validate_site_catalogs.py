@@ -115,7 +115,7 @@ def _section_heading(html_text: str, anchor: str) -> str | None:
 
 
 def validate_homepage_anchors(base_dir: Path, errors: list[str]) -> None:
-    index_text = _read(base_dir / "index.html")
+    index_text = _read(base_dir / "ru" / "python-s-nulya" / "index.html")
     if index_text is None:
         errors.append("index.html: file not found — cannot validate homepage anchors")
         return
@@ -133,7 +133,7 @@ def validate_homepage_anchors(base_dir: Path, errors: list[str]) -> None:
 
 def validate_chapter_roadmap(base_dir: Path, errors: list[str]) -> None:
     canonical_chapters = chapters()
-    index_text = _read(base_dir / "index.html")
+    index_text = _read(base_dir / "ru" / "python-s-nulya" / "index.html")
     if index_text is None:
         return  # already reported above
 
@@ -173,7 +173,7 @@ def validate_chapter_roadmap(base_dir: Path, errors: list[str]) -> None:
 
 def validate_practice_catalog(base_dir: Path, errors: list[str]) -> None:
     manifest = json.loads((ROOT / "manifest" / "practice_manifest.json").read_text(encoding="utf-8"))
-    index_text = _read(base_dir / "index.html")
+    index_text = _read(base_dir / "ru" / "python-s-nulya" / "index.html")
     if index_text is None:
         return
 
@@ -213,7 +213,7 @@ def validate_practice_catalog(base_dir: Path, errors: list[str]) -> None:
 
 def validate_projects_catalog(base_dir: Path, errors: list[str]) -> None:
     manifest, presentation = validate_project_manifests(errors)
-    index_text = _read(base_dir / "index.html")
+    index_text = _read(base_dir / "ru" / "python-s-nulya" / "index.html")
     if index_text is None:
         return
 
@@ -257,7 +257,7 @@ def validate_projects_catalog(base_dir: Path, errors: list[str]) -> None:
         if f'project-art--{p["id"]}' not in detail:
             errors.append(f"projects/{slug}/: project-specific decorative visual is missing")
             wrong += 1
-        if 'href="/index.html#proekty"' not in detail:
+        if 'href="/ru/python-s-nulya/index.html#proekty"' not in detail:
             errors.append(f"projects/{slug}/: back-to-projects link is missing")
             wrong += 1
         chapter = p.get("chapter")
@@ -283,7 +283,7 @@ def validate_projects_catalog(base_dir: Path, errors: list[str]) -> None:
 def validate_redesign_contract(base_dir: Path, errors: list[str]) -> None:
     """Check stable structural contracts without snapshotting generated markup."""
 
-    index_text = _read(base_dir / "index.html")
+    index_text = _read(base_dir / "ru" / "python-s-nulya" / "index.html")
     if index_text is None:
         return
     if len(re.findall(r'class="reference-hero"', index_text)) != 1:

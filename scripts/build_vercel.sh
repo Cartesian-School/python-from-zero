@@ -22,6 +22,7 @@ echo "==> Generating complete Polish and English courses and shared practice cli
 "${PYTHON}" "${ROOT_DIR}/scripts/build_english_course.py"
 "${PYTHON}" "${ROOT_DIR}/scripts/build_front_matter_en.py"
 "${PYTHON}" "${ROOT_DIR}/scripts/build_license_page_en.py"
+"${PYTHON}" "${ROOT_DIR}/scripts/build_school_home.py"
 (cd "${ROOT_DIR}/web" && npm run build)
 "${PYTHON}" "${ROOT_DIR}/scripts/inject_language_switchers.py"
 

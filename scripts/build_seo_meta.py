@@ -68,7 +68,7 @@ def _json_ld_for(page: PageRecord, all_pages: list[PageRecord]) -> str | None:
     website_node = {
         "@type": "WebSite",
         "name": SITE_NAME,
-        "url": SITE_ORIGIN + "/index.html",
+        "url": SITE_ORIGIN + "/",
         "inLanguage": page.lang,
     }
 
@@ -81,7 +81,7 @@ def _json_ld_for(page: PageRecord, all_pages: list[PageRecord]) -> str | None:
                     {
                         "@type": "EducationalOrganization",
                         "name": SITE_NAME,
-                        "url": SITE_ORIGIN + "/index.html",
+                        "url": SITE_ORIGIN + "/",
                         "logo": LOGO_URL,
                         "description": page.description or "",
                     },
@@ -128,7 +128,9 @@ def _seo_block(page: PageRecord, all_pages: list[PageRecord], routes: Routes | N
     og_type = "website" if page.kind in ("home", "chapter-opener", "reference", "practice") else "article"
 
     parts = [MARKER_START]
-    parts.append(f'<link rel="canonical" href="{html.escape(page.canonical_url)}" />')
+    # Root '/' serves the RU school index; its canonical is /ru/index.html.
+    canonical = SITE_ORIGIN + "/ru/index.html" if page.url_path == "/index.html" else page.canonical_url
+    parts.append(f'<link rel="canonical" href="{html.escape(canonical)}" />')
     parts.extend(alternate_links(page.url_path, SITE_ORIGIN, routes or Routes()))
     if page.kind in CONTENT_LICENSE_KINDS:
         parts.append(f'<link rel="license" href="{CONTENT_LICENSE_URL}" />')
@@ -138,7 +140,7 @@ def _seo_block(page: PageRecord, all_pages: list[PageRecord], routes: Routes | N
     parts.append(f'<meta property="og:site_name" content="{html.escape(SITE_NAME)}" />')
     parts.append(f'<meta property="og:title" content="{html.escape(title)}" />')
     parts.append(f'<meta property="og:description" content="{html.escape(description)}" />')
-    parts.append(f'<meta property="og:url" content="{html.escape(page.canonical_url)}" />')
+    parts.append(f'<meta property="og:url" content="{html.escape(canonical)}" />')
     parts.append(f'<meta property="og:image" content="{html.escape(LOGO_URL)}" />')
     parts.append(f'<meta property="og:locale" content="{html.escape(locale)}" />')
     parts.append('<meta name="twitter:card" content="summary_large_image" />')

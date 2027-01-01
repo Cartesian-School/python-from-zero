@@ -1,5 +1,18 @@
 # M02-I01/I02: binding RU/PL localization architecture
 
+## Update 2027-01-01: school homepage
+
+The school index now lives at `/` (RU, canonical `/ru/index.html`), `/ru/`,
+`/pl/` and `/en/`, rendered by `scripts/build_school_home.py` from
+`manifest/i18n/home/{ru,pl,en}.json` (one JSON file per language, identical
+keys). The Python course homepages moved to `/ru/python-s-nulya/`,
+`/pl/python-od-zera/` and `/en/python-from-scratch/` (the `home` route
+variants); lesson URLs are unchanged. Legacy course-home file URLs
+(`/index.html`, `/pl/index.html`, `/en/index.html`) 301-redirect to the
+course subpages via `vercel.json`. `build_school_home.py` also runs at the
+end of `build_site_index.py` (RU), `build_polish_course.py` (PL) and
+`build_english_course.py` (EN), and explicitly in `build_vercel.sh`.
+
 ## Delivery and baseline
 
 Russian remains the default at the existing root URLs, including `/` and

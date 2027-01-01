@@ -41,7 +41,7 @@ def validate() -> list[str]:
             "practice_manifest.json must not duplicate canonical chapter titles"
         )
 
-    homepage = BeautifulSoup((SITE / "index.html").read_text(encoding="utf-8"), "lxml")
+    homepage = BeautifulSoup((SITE / "ru" / "python-s-nulya" / "index.html").read_text(encoding="utf-8"), "lxml")
     journey = {
         int(node["data-chapter"]): node
         for node in homepage.select(".journey-node[data-chapter]")
@@ -160,7 +160,7 @@ def validate() -> list[str]:
     active_sources = [
         ROOT / "data" / "chapters.json",
         ROOT / "scripts" / "build_site_index.py",
-        SITE / "index.html",
+        SITE / "ru" / "python-s-nulya" / "index.html",
         SITE / "chapters" / "glava-23" / "index.html",
     ]
     for path in active_sources:
@@ -184,7 +184,7 @@ def validate_portable() -> list[str]:
     canonical_by_number = {item.number: item for item in canonical}
     page_data = pagination()
     practice = json.loads(PRACTICE_PATH.read_text(encoding="utf-8"))
-    homepage = (SITE / "index.html").read_text(encoding="utf-8")
+    homepage = (SITE / "ru" / "python-s-nulya" / "index.html").read_text(encoding="utf-8")
 
     if any("chapter_title" in entry for entry in practice.values()):
         errors.append(
@@ -332,7 +332,7 @@ def validate_portable() -> list[str]:
     active_sources = [
         ROOT / "data" / "chapters.json",
         ROOT / "scripts" / "build_site_index.py",
-        SITE / "index.html",
+        SITE / "ru" / "python-s-nulya" / "index.html",
         SITE / "chapters" / "glava-23" / "index.html",
     ]
     for path in active_sources:

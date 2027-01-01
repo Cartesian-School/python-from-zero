@@ -776,6 +776,11 @@ HTML = _render_icon_markers(f"""<!DOCTYPE html>
 </html>
 """)
 
-OUT = ROOT / "site" / "index.html"
+OUT = ROOT / "site" / "ru" / "python-s-nulya" / "index.html"
+OUT.parent.mkdir(parents=True, exist_ok=True)
 OUT.write_text(HTML, encoding="utf-8")
 print(f"Записано: {OUT.relative_to(ROOT)}")
+
+# School homepage (RU + root) is rendered from manifest/i18n/home/ru.json.
+import build_school_home
+build_school_home.build(("ru",))

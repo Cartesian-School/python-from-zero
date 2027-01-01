@@ -54,13 +54,13 @@ function observePage(page, base) {
   const server = spawn('python3', [path.join(ROOT, 'scripts', 'dev_server.py'), String(port), path.join(ROOT, 'dist')], { stdio: 'ignore' });
 
   try {
-    await waitForServer(`${base}/index.html`);
+    await waitForServer(`${base}/ru/python-s-nulya/index.html`);
     const browser = await chromium.launch();
 
     for (const [width, height] of VIEWPORTS) {
       const page = await browser.newPage({ viewport: { width, height } });
       const faults = observePage(page, base);
-      await page.goto(`${base}/index.html#proekty`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#proekty`, { waitUntil: 'networkidle' });
       const result = await page.evaluate(() => {
         const cards = [...document.querySelectorAll('.project-card')];
         const uniqueColumns = new Set(cards.slice(0, 6).map((card) => Math.round(card.getBoundingClientRect().left)));
@@ -121,7 +121,7 @@ function observePage(page, base) {
         `/${project.source_path}`,
         `/chapters/glava-${String(project.chapter).padStart(2, '0')}/index.html`,
         `/practice/${project.lesson_id}/index.html`,
-        '/index.html#proekty',
+        '/ru/python-s-nulya/index.html#proekty',
       ];
       const relatedStatuses = await Promise.all(relatedUrls.map(async (url) => (await page.request.get(`${base}${url}`)).status()));
       ok(`${project.slug}: route and shared template are valid`, response.ok() && result.h1Count === 1 && result.artFound);
@@ -137,7 +137,7 @@ function observePage(page, base) {
     for (const [width, height] of PRACTICE_HERO_VIEWPORTS) {
       const page = await browser.newPage({ viewport: { width, height } });
       const faults = observePage(page, base);
-      await page.goto(`${base}/index.html#praktika`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#praktika`, { waitUntil: 'networkidle' });
       const result = await page.evaluate((viewportWidth) => {
         const hero = document.querySelector('.practice-hero');
         const copy = document.querySelector('.practice-hero__copy');
@@ -750,7 +750,7 @@ function observePage(page, base) {
 
     for (const [width, height] of TIC_TAC_TOE_VIEWPORTS) {
       for (const [surface, url, containerSelector] of [
-        ['homepage card', '/index.html#proekty', '.project-card[data-project="tic-tac-toe"]'],
+        ['homepage card', '/ru/python-s-nulya/index.html#proekty', '.project-card[data-project="tic-tac-toe"]'],
         ['detail hero', '/projects/tic-tac-toe/', '.project-detail-hero__visual'],
       ]) {
         const page = await browser.newPage({ viewport: { width, height } });
@@ -823,7 +823,7 @@ function observePage(page, base) {
 
     const reduced = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await reduced.emulateMedia({ reducedMotion: 'reduce' });
-    await reduced.goto(`${base}/index.html#proekty`, { waitUntil: 'networkidle' });
+    await reduced.goto(`${base}/ru/python-s-nulya/index.html#proekty`, { waitUntil: 'networkidle' });
     const animations = await reduced.evaluate(() => [
       '.project-art__route', '.project-art__nodes circle', '.project-art__subject > *',
       '.reference-art__search', '.reference-art__nodes circle',

@@ -149,7 +149,7 @@ def validate() -> dict[str, int]:
             if parsed.path in ru_to_pl:
                 errors.append(f"{path}: RU fallback link {anchor['href']}")
 
-    home = BeautifulSoup((SITE / "pl/index.html").read_text(encoding="utf-8"), "html.parser")
+    home = BeautifulSoup((SITE / "pl/python-od-zera/index.html").read_text(encoding="utf-8"), "html.parser")
     errors.extend(homepage_navigation_errors(home, pages, chapter_openers, manifest_practice))
 
     for practice_id in practices:

@@ -48,7 +48,7 @@ def _check_forbidden_synonyms(page_path: str, text: str) -> list[str]:
 
 
 def _check_home_headings(site_dir: Path) -> list[str]:
-    home_file = site_dir / "pl" / "index.html"
+    home_file = site_dir / "pl" / "python-od-zera" / "index.html"
     if not home_file.is_file():
         return []
     soup = BeautifulSoup(home_file.read_text(encoding="utf-8"), "html.parser")
@@ -56,12 +56,12 @@ def _check_home_headings(site_dir: Path) -> list[str]:
     for anchor, expected in PL_HOME_REQUIRED_HEADINGS:
         section = soup.find(id=anchor)
         if section is None:
-            errors.append(f"/pl/index.html: missing #{anchor} section")
+            errors.append(f"/pl/python-od-zera/index.html: missing #{anchor} section")
             continue
         heading = section.find("h2") if section.name != "h2" else section
         if heading is None or heading.get_text(strip=True) != expected:
             actual = heading.get_text(strip=True) if heading else None
-            errors.append(f"/pl/index.html: #{anchor} heading is {actual!r}, expected {expected!r}")
+            errors.append(f"/pl/python-od-zera/index.html: #{anchor} heading is {actual!r}, expected {expected!r}")
     return errors
 
 

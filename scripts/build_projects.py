@@ -58,7 +58,7 @@ def build_publication_fragment(entry: dict, topics_html: str) -> str:
 <div class="project-hero">{project_publication_illustration(entry["id"])}</div>
 
 <div class="project-detail-body">
-  <div class="breadcrumb"><a href="/index.html#proekty">← Все проекты</a></div>
+  <div class="breadcrumb"><a href="/ru/python-s-nulya/index.html#proekty">← Все проекты</a></div>
   <h1>{html.escape(entry["title"])}</h1>
   <p class="lede">{html.escape(entry["description"])}</p>
   <div class="project-meta-row">{topics_html}</div>
@@ -71,7 +71,7 @@ def build_publication_fragment(entry: dict, topics_html: str) -> str:
   <p class="sub">Запустите локально: <code class="inline">python {html.escape(download_name)}</code></p>
 
   <p class="section-nav" style="border-top:1px solid var(--color-border-default);padding-top:24px;margin-top:40px">
-    <a href="/index.html#proekty">← Вернуться к проектам</a>
+    <a href="/ru/python-s-nulya/index.html#proekty">← Вернуться к проектам</a>
   </p>
 </div>
 </template>"""
@@ -148,7 +148,7 @@ def build_page(entry: dict) -> str:
   <section class="project-detail-hero" aria-labelledby="project-title">
     <div class="project-detail-hero__inner">
       <div class="project-detail-hero__copy">
-        <div class="breadcrumb"><a href="/index.html#proekty">← Все проекты</a></div>
+        <div class="breadcrumb"><a href="/ru/python-s-nulya/index.html#proekty">← Все проекты</a></div>
         <p class="project-detail-hero__eyebrow">Учебный проект · Глава {chapter}</p>
         <h1 id="project-title">{html.escape(title)}</h1>
         <p class="lede">{html.escape(description)}</p>
@@ -207,7 +207,7 @@ def build_page(entry: dict) -> str:
   </div>
 
   <nav class="project-detail-back" aria-label="Назад к каталогу">
-    <a href="/index.html#proekty">← Вернуться ко всем проектам</a>
+    <a href="/ru/python-s-nulya/index.html#proekty">← Вернуться ко всем проектам</a>
   </nav>
 </main>
 

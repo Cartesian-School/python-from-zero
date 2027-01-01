@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Validate localization contracts and the frozen M02 RU delivery baseline."""
-from localization import (ROOT, MANIFEST_DIR, DEFAULT_LOCALE, LOCALES,
+from localization import (ROOT, MANIFEST_DIR, DEFAULT_LOCALE, LOCALES, SCHOOL_HOME_PATHS,
                           UI_STRINGS, TERMINOLOGY, TERMINOLOGY_EN, Routes, read_json, sha256)
 
 
@@ -42,6 +42,8 @@ def validate() -> None:
     for locale in ('pl', 'en'):
         for path in (ROOT / 'site').glob(f'{locale}/**/*.html'):
             url = '/' + path.relative_to(ROOT / 'site').as_posix()
+            if url in SCHOOL_HOME_PATHS.values():
+                continue  # school index, rendered from manifest/i18n/home/*.json
             page_id = routes.by_path.get(url)
             assert page_id and routes.available(page_id).get(locale) == url, f'Unapproved {locale.upper()} output: {url}'
     print(f'PASS: localization; RU paths={len(current)}; M01/PDF/EPUB unchanged')

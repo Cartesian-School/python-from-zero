@@ -53,14 +53,14 @@ function observePage(page, base) {
   const server = spawn('python3', [path.join(ROOT, 'scripts', 'dev_server.py'), String(port), path.join(ROOT, 'dist')], { stdio: 'ignore' });
 
   try {
-    await waitForServer(`${base}/index.html`);
+    await waitForServer(`${base}/ru/python-s-nulya/index.html`);
     const browser = await chromium.launch();
 
     // ---- Homepage author profile: typography, portrait, no overflow ----
     for (const [width, height] of VIEWPORTS) {
       const page = await browser.newPage({ viewport: { width, height } });
       const faults = observePage(page, base);
-      await page.goto(`${base}/index.html#avtor`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#avtor`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(900); // let the one-shot entrance animation settle
       const result = await page.evaluate(() => {
         const name = document.querySelector('.author-profile__name');
@@ -140,7 +140,7 @@ function observePage(page, base) {
     // ---- Reduced motion: both surfaces stay fully readable, nothing frozen mid-transition ----
     const reduced = await browser.newPage({ viewport: { width: 1440, height: 900 } });
     await reduced.emulateMedia({ reducedMotion: 'reduce' });
-    await reduced.goto(`${base}/index.html#avtor`, { waitUntil: 'networkidle' });
+    await reduced.goto(`${base}/ru/python-s-nulya/index.html#avtor`, { waitUntil: 'networkidle' });
     const homepageReduced = await reduced.evaluate(() => {
       const opacityOf = (sel) => { const n = document.querySelector(sel); return n ? parseFloat(getComputedStyle(n).opacity) : -1; };
       return {

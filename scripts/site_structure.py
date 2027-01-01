@@ -54,7 +54,10 @@ def _classify(url_path: str) -> str:
         if prefix and url_path.startswith(prefix + "/"):
             url_path = url_path[len(prefix):]
             break
-    if url_path == "/index.html":
+    if url_path in ("/index.html", "/ru/index.html",
+                    "/ru/python-s-nulya/index.html",
+                    "/python-od-zera/index.html",
+                    "/python-from-scratch/index.html"):
         return "home"
     if url_path in ("/predmetnyj-ukazatel.html", "/indeks-rzeczowy.html", "/subject-index.html"):
         return "reference"
