@@ -121,7 +121,7 @@ def render(locale: str, data: dict) -> str:
   <nav class="school-nav">
     <a href="#kursy">{e(data['nav']['courses'])}</a>
     <a href="#o-szkole">{e(data['nav']['about'])}</a>
-    <a href="#autor">{e(data['nav']['author'])}</a>
+    <a href="{AUTHOR_PATHS[locale]}">{e(data['nav']['author'])}</a>
   </nav>
   {_langs(locale)}
 </header>
@@ -158,6 +158,14 @@ def render(locale: str, data: dict) -> str:
   <section class="school-section" id="o-szkole">
     <h2>{e(data['about']['title'])}</h2>
     <p>{e(data['about']['text'])}</p>
+    <div class="school-contact">
+      <h3>{e(data['footer']['contact_title'])}</h3>
+      <p>{e(data['footer']['company'])}<br />
+      {e(data['footer']['address'])}<br />
+      {e(data['footer']['nip'])} · {e(data['footer']['regon'])}<br />
+      <a href="mailto:{e(data['footer']['email'])}">{e(data['footer']['email'])}</a><br />
+      <a href="tel:+48696200390">{e(data['footer']['phone'])}</a></p>
+    </div>
   </section>
   <section class="school-section" id="autor">
     <h2>{e(data['author']['title'])}</h2>
@@ -166,14 +174,6 @@ def render(locale: str, data: dict) -> str:
   </section>
 </main>
 <footer class="school-footer">
-  <div class="school-contact">
-    <h2>{e(data['footer']['contact_title'])}</h2>
-    <p>{e(data['footer']['company'])}<br />
-    {e(data['footer']['address'])}<br />
-    {e(data['footer']['nip'])} · {e(data['footer']['regon'])}<br />
-    <a href="mailto:{e(data['footer']['email'])}">{e(data['footer']['email'])}</a><br />
-    <a href="tel:+48696200390">{e(data['footer']['phone'])}</a></p>
-  </div>
   <p>{e(data['footer']['copyright'])}</p>
 </footer>
 </body>
