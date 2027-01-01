@@ -25,7 +25,7 @@ try {
   for (const [width, height] of [[1920,1080],[1440,900],[1280,800],[1024,900],[768,1024],[430,932],[390,844],[360,800]]) {
     const page = await browser.newPage({viewport:{width,height}});
     const errors = []; page.on('pageerror', e => errors.push(e.message));
-    await page.goto(`${base}/index.html`, {waitUntil:'networkidle'});
+    await page.goto(`${base}/ru/python-s-nulya/index.html`, {waitUntil:'networkidle'});
     await page.locator('.pcb-board').waitFor();
     const geometry = await page.evaluate(() => {
       const board = document.querySelector('.pcb-board').getBoundingClientRect();
@@ -52,7 +52,7 @@ try {
     await page.close();
   }
   const page = await browser.newPage({viewport:{width:1440,height:900}});
-  await page.goto(`${base}/index.html`, {waitUntil:'networkidle'});
+  await page.goto(`${base}/ru/python-s-nulya/index.html`, {waitUntil:'networkidle'});
   const seed = Object.fromEntries(Object.keys(manifest).filter(id=>id.startsWith('01-')).map(id=>[id,{status:'completed'}]));
   seed[Object.keys(manifest).find(id=>id.startsWith('03-'))]={status:'completed-local'};
   await page.evaluate(data=>localStorage.setItem('cartesian.python.progress.v1',JSON.stringify(data)),seed);
@@ -80,7 +80,7 @@ try {
   check('fully completed course has no fake current chapter or moving packet', await page.locator('.state-current').count()===0 && await page.locator('.jp-pct').textContent()==='100%');
   await page.close();
   const offline = await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
-  await offline.goto(`${base}/index.html`);
+  await offline.goto(`${base}/ru/python-s-nulya/index.html`);
   check('without JavaScript all 24 semantic links and board remain visible', await offline.locator('.jn-card').count()===24 && await offline.locator('.pcb-board').isVisible());
   await offline.close();
   console.log(`PCB contract: ${checks} passed`);

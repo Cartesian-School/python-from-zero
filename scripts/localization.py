@@ -46,6 +46,11 @@ REGISTRY = read_json(MANIFEST_DIR / 'locales.json')
 LOCALES = REGISTRY['locales']
 DEFAULT_LOCALE = REGISTRY['default_locale']
 UI_STRINGS = read_json(MANIFEST_DIR / 'ui_strings.json')
+# School homepage (index) per locale; the Python course homepages are the
+# 'home' route variants on their own subpages. Root '/' serves the RU school
+# index with canonical /ru/index.html.
+SCHOOL_HOME_PATHS = {'ru': '/ru/index.html', 'pl': '/pl/index.html', 'en': '/en/index.html'}
+
 TERMINOLOGY = read_json(MANIFEST_DIR / 'pl_terminology.json')
 TERMINOLOGY_EN = read_json(MANIFEST_DIR / 'en_terminology.json')
 
@@ -116,8 +121,9 @@ def validate_routes(data: dict, root: Path = ROOT) -> None:
             if (not re.fullmatch(r'/[a-zA-Z0-9/_-]+\.html', path)
                     or '//' in path or path in seen
                     or (prefix and not path.startswith(prefix + '/'))
-                    or (not prefix and any(path.startswith(x['prefix'] + '/') for x in LOCALES.values() if x['prefix']))
-                    or path.startswith('/ru/')):
+                    or (not prefix and path != '/ru/python-s-nulya/index.html'
+                        and any(path.startswith(x['prefix'] + '/') for x in LOCALES.values() if x['prefix']))
+                    or (path.startswith('/ru/') and path != '/ru/python-s-nulya/index.html')):
                 raise ValueError(f'Invalid or colliding route: {path}')
             seen.add(path)
             if variant['status'] not in STATES:
@@ -167,13 +173,21 @@ class Routes:
 
     def publishable_path(self, path: str) -> bool:
         """Preserve existing default routes; gate every added locale route."""
+        page_id = self.by_path.get(path)
+        if page_id is not None:
+            return path in self.available(page_id).values()
+        if path == '/index.html':
+            return False  # root duplicate of /ru/index.html (canonical there)
+        if path in SCHOOL_HOME_PATHS.values():
+            return True
         if not any(meta['prefix'] and path.startswith(meta['prefix'] + '/')
                    for meta in LOCALES.values()):
             return not path.startswith('/ru/')
-        page_id = self.by_path.get(path)
-        return page_id is not None and path in self.available(page_id).values()
+        return False
 
     def alternates(self, path: str) -> dict[str, str]:
+        if path in SCHOOL_HOME_PATHS.values() or path == '/index.html':
+            return {**SCHOOL_HOME_PATHS, 'x-default': '/index.html'}
         page_id = self.by_path.get(path)
         if page_id is None:
             return {}

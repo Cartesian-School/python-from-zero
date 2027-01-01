@@ -97,7 +97,7 @@ def page_pairs() -> list[PagePair]:
     project_by_slug = {item["slug"]: item for item in projects}
     pairs: list[PagePair] = [
         PagePair(
-            "home", SITE / "index.html", EN_ROOT / "index.html",
+            "home", SITE / "ru" / "python-s-nulya" / "index.html", EN_ROOT / "python-from-scratch" / "index.html",
             "scripts/build_site_index.py",
             ("scripts/author_profile.py", "data/chapters.json", "data/book-pagination.json",
              "manifest/practice_manifest.json", "manifest/projects_manifest.json",
@@ -632,6 +632,9 @@ def _reset_en_root(*, collect: bool) -> None:
 def build(*, collect: bool) -> None:
     pairs = page_pairs()
     route_map = {pair.ru_url: pair.en_url for pair in pairs}
+    # Legacy RU course-home URLs in committed RU pages map to the course home.
+    route_map['/index.html'] = '/en/python-from-scratch/index.html'
+    route_map['/'] = '/en/python-from-scratch/index.html'
     _reset_en_root(collect=collect)
     tm = TranslationMemory(collect=collect)
     for index, pair in enumerate(pairs, 1):
@@ -648,6 +651,8 @@ def build(*, collect: bool) -> None:
         print(f"Collected {len(tm.missing)} missing source strings in {TM_PATH.relative_to(ROOT)}")
         return
     _write_routes(pairs)
+    import build_school_home
+    build_school_home.build(("en",))
     print(f"Built {len(pairs)} English pages and 493 localized notebooks")
 
 

@@ -76,7 +76,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
   const base = `http://localhost:${port}`;
 
   try {
-    await waitForServer(`${base}/index.html`);
+    await waitForServer(`${base}/ru/python-s-nulya/index.html`);
     const browser = await chromium.launch();
 
     // =========================================================================
@@ -88,7 +88,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
       const consoleErrors = [];
       page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()); });
       page.on('pageerror', (error) => consoleErrors.push(error.message));
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(1100);
 
       const result = await page.evaluate(() => {
@@ -137,7 +137,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       const reduced = await page.evaluate(() => {
         const selectors = ['.hero-system__grid', '.hero-system__prompt', '.hero-signal', '.hero-core__orbit', '.hero-code-cursor', '.hero-game__sprite'];
         return {
@@ -168,7 +168,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
       const consoleErrors = [];
       page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()); });
       page.on('pageerror', (error) => consoleErrors.push(error.message));
-      await page.goto(`${base}/index.html#o-kurse`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#o-kurse`, { waitUntil: 'networkidle' });
       await page.locator('.about-stats').scrollIntoViewIfNeeded();
       await page.waitForTimeout(1000);
 
@@ -299,7 +299,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     log('Course experience: metric cards enter in order and release transform ownership');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       await page.evaluate(() => {
         window.__metricMotionEvents = [];
         document.querySelectorAll('.about-stat').forEach((card) => {
@@ -348,7 +348,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     log('Course experience: metric hover is restrained and returns to a stable position');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await page.goto(`${base}/index.html#o-kurse`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#o-kurse`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(1000);
       const card = page.locator('.about-stat--chapters');
       const before = await card.evaluate((node) => ({
@@ -379,7 +379,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     log('Course experience: stage hover activates its route segment');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await page.goto(`${base}/index.html#o-kurse`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#o-kurse`, { waitUntil: 'networkidle' });
       const segment = page.locator('.course-path__segment--2');
       const before = await segment.evaluate((node) => getComputedStyle(node).stroke);
       await page.locator('.course-stage--practice').hover();
@@ -392,7 +392,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     log('Course experience: prefers-reduced-motion disables continuous and entrance motion');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-      await page.goto(`${base}/index.html#o-kurse`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#o-kurse`, { waitUntil: 'networkidle' });
       const reduced = await page.evaluate(() => {
         const selectors = ['.about-stat', '.about-stats__signal', '.course-path__signal', '.course-stage__node i', '.stage-icon__cursor'];
         const cards = [...document.querySelectorAll('.about-stat')];
@@ -425,7 +425,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
       const consoleErrors = [];
       page.on('console', (message) => { if (message.type() === 'error') consoleErrors.push(message.text()); });
       page.on('pageerror', (error) => consoleErrors.push(error.message));
-      await page.goto(`${base}/index.html#avtor`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#avtor`, { waitUntil: 'networkidle' });
       await page.locator('.author-profile__name').scrollIntoViewIfNeeded();
       await page.waitForTimeout(1500);
 
@@ -517,7 +517,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     log('Author profile: entrance timing is staged once and releases portrait/text transforms');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       await page.locator('.author-profile').evaluate((section) => {
         window.__authorMotionEvents = [];
         section.addEventListener('animationstart', (event) => {
@@ -583,7 +583,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     log('Author profile: fine-pointer hover is restrained and does not translate the portrait');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await page.goto(`${base}/index.html#avtor`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#avtor`, { waitUntil: 'networkidle' });
       await page.waitForTimeout(1500);
       const portrait = page.locator('.author-portrait');
       const before = await portrait.evaluate((node) => ({
@@ -622,7 +622,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     log('Author profile: prefers-reduced-motion renders the complete static system immediately');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-      await page.goto(`${base}/index.html#avtor`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#avtor`, { waitUntil: 'networkidle' });
       const reduced = await page.evaluate(() => {
         const section = document.querySelector('.author-profile');
         const animationSelectors = ['.author-profile__name', '.author-portrait', '.author-portrait__outline', '.author-portrait__signal', '.author-profile__ambient-node'];
@@ -655,7 +655,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     log('Practice catalog: renders, count derives from manifest, grouping, sample links');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await page.goto(`${base}/index.html#praktika`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#praktika`, { waitUntil: 'networkidle' });
 
       const rowCount = await page.locator('.practice-lesson-row').count();
       ok(`Practice catalog renders exactly ${TOTAL_LESSONS} lesson rows (manifest count, not hardcoded)`, rowCount === TOTAL_LESSONS);
@@ -691,7 +691,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     log('Practice catalog: Все/В браузере/Локально filter');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await page.goto(`${base}/index.html#praktika`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#praktika`, { waitUntil: 'networkidle' });
       // Open one details group so its rows are actually laid out for visibility checks.
       await page.locator('.practice-chapter-group').first().locator('.pcg-summary').click();
 
@@ -723,7 +723,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     log('Practice catalog: progress aggregation reflects seeded localStorage state');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       await page.evaluate(() => {
         localStorage.setItem('cartesian.python.progress.v1', JSON.stringify({
           '01-01': { status: 'completed', score: 100 },
@@ -745,7 +745,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     log(`Projects catalog: ${PROJECTS_MANIFEST.length} real project cards, each visible/correct/leads to its own page`);
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await page.goto(`${base}/index.html#proekty`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#proekty`, { waitUntil: 'networkidle' });
       const cardCount = await page.locator('.project-card').count();
       ok(`Projects catalog renders exactly ${PROJECTS_MANIFEST.length} cards (manifest count)`, cardCount === PROJECTS_MANIFEST.length);
 
@@ -767,14 +767,14 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     log('Projects catalog: click-through identity check (sample)');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await page.goto(`${base}/index.html#proekty`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#proekty`, { waitUntil: 'networkidle' });
       const sample = PROJECTS_MANIFEST[0];
       await page.click(`.project-card[href="/projects/${sample.slug}/"]`);
       await page.waitForLoadState('networkidle');
       const h1 = await page.locator('h1').textContent();
       ok(`clicking "${sample.title}" card lands on a page identifying as "${sample.title}"`, h1.trim() === sample.title);
       const backLink = await page.locator('.breadcrumb a').getAttribute('href');
-      ok('detail page has a working "Все проекты" back link', backLink === '/index.html#proekty');
+      ok('detail page has a working "Все проекты" back link', backLink === '/ru/python-s-nulya/index.html#proekty');
       await page.close();
     }
 
@@ -785,7 +785,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     log(`Course roadmap: ${chapters.length} chapter milestones, no fake locking, responsive`);
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await page.goto(`${base}/index.html#glavy`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#glavy`, { waitUntil: 'networkidle' });
 
       const nodeCount = await page.locator('.journey-node').count();
       ok(`roadmap renders exactly ${chapters.length} milestones`, nodeCount === chapters.length);
@@ -810,7 +810,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     log('Course roadmap: seeded progress drives completed/in-progress/current state honestly');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       const ch1Ids = Object.keys(PRACTICE_MANIFEST).filter((id) => id.startsWith('01-'));
       const seeded = {};
       ch1Ids.forEach((id) => { seeded[id] = { status: 'completed', score: 100 }; });
@@ -837,7 +837,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     log('Course roadmap: mobile rail (390x844) does not overflow, desktop zig-zag (1440x900) does not overlap');
     {
       const mobile = await browser.newPage({ viewport: { width: 390, height: 844 } });
-      await mobile.goto(`${base}/index.html#glavy`, { waitUntil: 'networkidle' });
+      await mobile.goto(`${base}/ru/python-s-nulya/index.html#glavy`, { waitUntil: 'networkidle' });
       const mobileOverflow = await mobile.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
       ok('mobile roadmap: no horizontal overflow', !mobileOverflow);
       const railLeft = await mobile.evaluate(() => {
@@ -848,7 +848,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
       await mobile.close();
 
       const desktop = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await desktop.goto(`${base}/index.html#glavy`, { waitUntil: 'networkidle' });
+      await desktop.goto(`${base}/ru/python-s-nulya/index.html#glavy`, { waitUntil: 'networkidle' });
       const overlap = await desktop.evaluate(() => {
         const cards = Array.from(document.querySelectorAll('.jn-card'));
         for (let i = 1; i < cards.length; i++) {
@@ -867,7 +867,7 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     log('Course roadmap: prefers-reduced-motion still renders a usable roadmap');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: 'reduce' });
-      await page.goto(`${base}/index.html#glavy`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#glavy`, { waitUntil: 'networkidle' });
       const nodeCount = await page.locator('.journey-node').count();
       ok('roadmap still renders all milestones with prefers-reduced-motion', nodeCount === chapters.length);
       const firstCardVisible = await page.locator('.journey-node').first().locator('.jn-card').isVisible();
@@ -879,10 +879,10 @@ const COURSE_STAGE_TITLES = ['Теория на сайте', 'Практика �
     log('Tablet (768x1024): practice catalog and projects catalog both usable, no overflow');
     {
       const page = await browser.newPage({ viewport: { width: 768, height: 1024 } });
-      await page.goto(`${base}/index.html#praktika`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#praktika`, { waitUntil: 'networkidle' });
       let overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
       ok('tablet: practice catalog no horizontal overflow', !overflow);
-      await page.goto(`${base}/index.html#proekty`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html#proekty`, { waitUntil: 'networkidle' });
       overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
       ok('tablet: projects catalog no horizontal overflow', !overflow);
       const cardCount = await page.locator('.project-card').count();

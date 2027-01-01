@@ -37,7 +37,7 @@ def test_every_route_is_an_exact_publishable_triple():
 
 
 def test_pl_homepage_catalogs_are_fully_enabled():
-    soup = BeautifulSoup((SITE / "pl/index.html").read_text(encoding="utf-8"), "html.parser")
+    soup = BeautifulSoup((SITE / "pl/python-od-zera/index.html").read_text(encoding="utf-8"), "html.parser")
     assert len(soup.select("a.jn-card")) == 24
     assert len(soup.select(".practice-chapter-group")) == 24
     assert len(soup.select(".practice-lesson-row[href]")) == 493

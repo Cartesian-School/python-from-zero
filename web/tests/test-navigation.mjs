@@ -81,7 +81,7 @@ const TOP_NAV = [
   const base = `http://localhost:${port}`;
 
   try {
-    await waitForServer(`${base}/index.html`);
+    await waitForServer(`${base}/ru/python-s-nulya/index.html`);
     const browser = await chromium.launch();
 
     // --- Desktop: chapter page top-nav, every item ---
@@ -99,7 +99,7 @@ const TOP_NAV = [
         await page.click(`.top-nav a:has-text("${label}")`);
         await page.waitForLoadState('networkidle');
         const url = new URL(page.url());
-        ok(`desktop "${label}" -> ${fragment}`, url.pathname === '/index.html' && url.hash === fragment);
+        ok(`desktop "${label}" -> ${fragment}`, url.pathname === '/ru/python-s-nulya/index.html' && url.hash === fragment);
         const check = await page.evaluate((frag) => {
           const el = document.getElementById(frag.slice(1));
           if (!el) return { visible: false, heading: null };
@@ -129,7 +129,7 @@ const TOP_NAV = [
         await page.click(`#mobile-nav-panel a:has-text("${label}")`);
         await page.waitForTimeout(200);
         const url = new URL(page.url());
-        ok(`tablet "${label}" -> ${fragment}`, url.pathname === '/index.html' && url.hash === fragment);
+        ok(`tablet "${label}" -> ${fragment}`, url.pathname === '/ru/python-s-nulya/index.html' && url.hash === fragment);
         const check = await page.evaluate((frag) => {
           const el = document.getElementById(frag.slice(1));
           if (!el) return { visible: false, heading: null };
@@ -152,7 +152,7 @@ const TOP_NAV = [
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
       await page.goto(`${base}/practice/03-01/index.html`, { waitUntil: 'networkidle' });
       const href = await page.locator('.brand').getAttribute('href');
-      ok('practice page .brand is a link to /index.html', href === '/index.html');
+      ok('practice page .brand is a link to /ru/python-s-nulya/index.html', href === '/ru/python-s-nulya/index.html');
       await page.close();
     }
 
@@ -160,13 +160,13 @@ const TOP_NAV = [
     log('Desktop (1440x900): active menu state on scroll (site/assets/js/progress.js)');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
-      await page.click('a[href="/index.html#proekty"]');
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
+      await page.click('a[href="/ru/python-s-nulya/index.html#proekty"]');
       await page.waitForTimeout(400); // IntersectionObserver fires async after scroll settles
       const activeAfterProekty = await page.locator('.top-nav a.active').textContent();
       ok('scrolling to #proekty makes "Проекты" the active menu item', activeAfterProekty.trim() === 'Проекты');
 
-      await page.click('a[href="/index.html#spravochnik"]');
+      await page.click('a[href="/ru/python-s-nulya/index.html#spravochnik"]');
       await page.waitForTimeout(400);
       const activeAfterSpravochnik = await page.locator('.top-nav a.active').textContent();
       ok('scrolling to #spravochnik makes "Справочник" the active menu item', activeAfterSpravochnik.trim() === 'Справочник');
@@ -177,7 +177,7 @@ const TOP_NAV = [
     log('Mobile (390x844): homepage hamburger menu');
     {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
 
       ok('hamburger button visible on mobile', await page.locator('.nav-toggle').isVisible());
       ok('top-nav hidden on mobile (menu lives in the drawer instead)', !(await page.locator('.top-nav').isVisible()));
@@ -192,12 +192,12 @@ const TOP_NAV = [
       ok('drawer contains all 5 top-nav links', linkCount === 5);
 
       for (const [label, fragment, expectedHeading] of TOP_NAV) {
-        await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+        await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
         await page.click('.nav-toggle');
         await page.click(`#mobile-nav-panel a:has-text("${label}")`);
         await page.waitForTimeout(200);
         const url = new URL(page.url());
-        ok(`mobile "${label}" -> ${fragment}`, url.pathname === '/index.html' && url.hash === fragment);
+        ok(`mobile "${label}" -> ${fragment}`, url.pathname === '/ru/python-s-nulya/index.html' && url.hash === fragment);
         const closed = await page.evaluate(() => !document.getElementById('mobile-nav-panel').classList.contains('open'));
         ok(`mobile drawer closes after selecting "${label}"`, closed);
         const heading = await page.evaluate((frag) => {
@@ -283,7 +283,7 @@ const TOP_NAV = [
     log('Regression: #praktika deep scroll on homepage (390x844)');
     {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-      await deepScrollMenuCheck(page, `${base}/index.html`, '#praktika', '.site-header', 'homepage/#praktika');
+      await deepScrollMenuCheck(page, `${base}/ru/python-s-nulya/index.html`, '#praktika', '.site-header', 'homepage/#praktika');
 
       // Pointer hit-test: the visible link must actually receive the click,
       // not just exist in the DOM under an invisible/mispositioned ancestor.
@@ -350,7 +350,7 @@ const TOP_NAV = [
     log('Regression: click outside the open drawer closes it');
     {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       await page.click('.nav-toggle');
       ok('click-outside: drawer opens', await page.evaluate(() => document.getElementById('mobile-nav-panel').classList.contains('open')));
       await page.mouse.click(300, 700); // homepage content below the drawer
@@ -365,7 +365,7 @@ const TOP_NAV = [
     log('Regression: resize across the mobile/desktop breakpoint resets stale state');
     {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       await page.click('.nav-toggle');
       ok('resize: drawer open before resize', await page.evaluate(() => document.getElementById('mobile-nav-panel').classList.contains('open')));
 
@@ -389,7 +389,7 @@ const TOP_NAV = [
       const scrollTargets = ['TOP', '#praktika', '#proekty', '#spravochnik'];
       for (const [w, h] of viewports) {
         const page = await browser.newPage({ viewport: { width: w, height: h } });
-        await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+        await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
         for (const target of scrollTargets) {
           if (target === 'TOP') {
             await page.evaluate(() => window.scrollTo(0, 0));
@@ -436,7 +436,7 @@ const TOP_NAV = [
     {
       for (const w of [1024, 1280, 1440, 1920]) {
         const page = await browser.newPage({ viewport: { width: w, height: 900 } });
-        await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+        await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
         ok(`desktop ${w}: top-nav visible`, await page.locator('.top-nav').isVisible());
         ok(`desktop ${w}: hamburger hidden`, !(await page.locator('.nav-toggle').isVisible()));
         const panelDisplay = await page.evaluate(() => getComputedStyle(document.getElementById('mobile-nav-panel')).display);
@@ -486,7 +486,7 @@ const TOP_NAV = [
     {
       for (const w of [1024, 1280, 1440, 1920]) {
         const page = await browser.newPage({ viewport: { width: w, height: 900 } });
-        await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+        await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
         for (const [label, fragment] of TOP_NAV) {
           await page.click(`.top-nav a:has-text("${label}")`);
           await page.waitForTimeout(150);
@@ -505,7 +505,7 @@ const TOP_NAV = [
       for (const [w, h] of [[360, 800], [390, 844], [430, 932], [768, 1024]]) {
         const page = await browser.newPage({ viewport: { width: w, height: h } });
         for (const [label, fragment] of TOP_NAV) {
-          await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+          await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
           // Deep-scroll first (task's exact click-order requirement): open
           // from a scrolled position, click, menu closes, THEN it navigates.
           await page.evaluate(() => window.scrollTo(0, document.body.scrollHeight / 2));
@@ -529,7 +529,7 @@ const TOP_NAV = [
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
       for (const [, fragment] of TOP_NAV) {
         const anchorId = fragment.slice(1);
-        await page.goto(`${base}/index.html${fragment}`, { waitUntil: 'networkidle' });
+        await page.goto(`${base}/ru/python-s-nulya/index.html${fragment}`, { waitUntil: 'networkidle' });
         await page.waitForTimeout(150);
         let { gap, belongsToTarget } = await measureAnchorGeometry(page, anchorId, '.site-header');
         ok(`direct load #${anchorId}: gap within range (${gap.toFixed(1)}px)`, gap >= ANCHOR_MIN_GAP && gap <= ANCHOR_MAX_GAP);
@@ -547,7 +547,7 @@ const TOP_NAV = [
     log('Regression: browser back/forward preserve precise anchor alignment');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       await page.click('.top-nav a:has-text("Практика")');
       await page.waitForTimeout(150);
       await page.click('.top-nav a:has-text("Проекты")');
@@ -574,7 +574,7 @@ const TOP_NAV = [
     log('Regression: keyboard activation (Tab + Enter) lands as precisely as a click');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       const link = page.locator('.top-nav a:has-text("Практика")');
       await link.focus();
       ok('keyboard: "Практика" link is focused', await link.evaluate((el) => el === document.activeElement));
@@ -607,7 +607,7 @@ const TOP_NAV = [
     log('Regression: focusing header controls never scrolls the page (sticky + scroll-padding interaction)');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       for (const sel of ['.brand', '.top-nav li:first-child a']) {
         await page.locator('#praktika').scrollIntoViewIfNeeded();
         await page.waitForTimeout(50);
@@ -620,7 +620,7 @@ const TOP_NAV = [
       await page.close();
 
       const mobilePage = await browser.newPage({ viewport: { width: 390, height: 844 } });
-      await mobilePage.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await mobilePage.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       await mobilePage.locator('#praktika').scrollIntoViewIfNeeded();
       await mobilePage.waitForTimeout(50);
       const before = await mobilePage.evaluate(() => window.scrollY);
@@ -634,7 +634,7 @@ const TOP_NAV = [
     log('Regression: active nav-item highlight still follows scroll after the anchor fix');
     {
       const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       await page.click('.top-nav a:has-text("Справочник")');
       await page.waitForTimeout(400); // IntersectionObserver settles async
       const active = await page.locator('.top-nav a.active').textContent();
@@ -653,7 +653,7 @@ const TOP_NAV = [
     log('Redesign: brand hero block renders with the real logo asset');
     {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       await page.click('.nav-toggle');
       const hero = page.locator('#mobile-nav-panel .mobile-nav-hero');
       const heroCount = await hero.count();
@@ -672,7 +672,7 @@ const TOP_NAV = [
     log('Redesign: backdrop appears behind the open drawer and disappears on close');
     {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       const backdropPresent = () => page.evaluate(() => {
         const before = getComputedStyle(document.body, '::before');
         return before.content === '""' && before.position === 'fixed';
@@ -690,7 +690,7 @@ const TOP_NAV = [
     log('Redesign: backdrop click closes the menu (outside-click path)');
     {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       await page.click('.nav-toggle');
       await page.waitForTimeout(50);
       // Click a point that is neither the panel nor the toggle — the backdrop
@@ -705,7 +705,7 @@ const TOP_NAV = [
     log('Redesign: each of the 5 rows carries its own accent (not one flat color)');
     {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       await page.click('.nav-toggle');
       const accents = await page.evaluate(() => {
         const anchors = ['o-kurse', 'glavy', 'praktika', 'proekty', 'spravochnik'];
@@ -723,7 +723,7 @@ const TOP_NAV = [
     log('Redesign: drawer identifies the current section as active (no pale-blue rectangle)');
     {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       await page.locator('#praktika').scrollIntoViewIfNeeded();
       await page.waitForTimeout(400); // IntersectionObserver settles async
       await page.click('.nav-toggle');
@@ -754,7 +754,7 @@ const TOP_NAV = [
     {
       for (const w of [1024, 1440, 1920]) {
         const page = await browser.newPage({ viewport: { width: w, height: 900 } });
-        await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+        await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
         const hasBackdrop = await page.evaluate(() => {
           const before = getComputedStyle(document.body, '::before');
           return before.content === '""' && before.position === 'fixed';
@@ -773,7 +773,7 @@ const TOP_NAV = [
     {
       for (const [w, h] of [[390, 844], [1440, 900]]) {
         const page = await browser.newPage({ viewport: { width: w, height: h } });
-        await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+        await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
         const btn = page.locator('.back-to-top');
         ok(`${w}x${h}: back-to-top exists`, await btn.count() === 1);
         ok(`${w}x${h}: hidden near top`, !(await btn.evaluate((el) => el.classList.contains('visible'))));
@@ -797,7 +797,7 @@ const TOP_NAV = [
     {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
       await page.emulateMedia({ reducedMotion: 'reduce' });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       await page.evaluate(() => window.scrollTo(0, 2000));
       await page.waitForTimeout(150);
       await page.click('.back-to-top');
@@ -810,7 +810,7 @@ const TOP_NAV = [
     log('Back to top: hidden while the mobile menu is open');
     {
       const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-      await page.goto(`${base}/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/ru/python-s-nulya/index.html`, { waitUntil: 'networkidle' });
       await page.evaluate(() => window.scrollTo(0, 2000));
       await page.waitForTimeout(150);
       ok('back-to-top visible before opening the menu', await page.locator('.back-to-top').evaluate((el) => getComputedStyle(el).display !== 'none'));

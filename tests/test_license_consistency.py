@@ -57,7 +57,7 @@ def _build_epub_module() -> ModuleType:
 def test_a_website_states_educational_content_is_cc() -> None:
     text = LICENSE_PAGE.read_text(encoding="utf-8")
     assert CC_IDENTIFIER in text
-    index_text = (SITE / "index.html").read_text(encoding="utf-8")
+    index_text = (SITE / "ru" / "python-s-nulya" / "index.html").read_text(encoding="utf-8")
     assert CC_IDENTIFIER in index_text
 
 

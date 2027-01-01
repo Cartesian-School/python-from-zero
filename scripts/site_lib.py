@@ -4591,13 +4591,17 @@ TOP_NAV_ITEMS = [(anchor, UI_STRINGS[DEFAULT_LOCALE][key]) for anchor, key in NA
 
 
 def _locale_home(locale: str, routes: Routes | None = None) -> str:
-    """A locale's own home path is a fixed structural fact (its prefix plus
-    index.html), never approval-gated — that gating applies only to
+    """A locale's course-home path is a fixed structural fact (the course
+    subpage under its locale prefix; the school index lives at the prefix root), never approval-gated — that gating applies only to
     cross-locale navigation (Routes.switcher()). Gating this too would make
     a locale's own homepage unable to render its own header before its
     route is approved, which is circular: the approval decision itself
     depends on the rendered page existing."""
-    return LOCALES[locale]["prefix"] + "/index.html"
+    return {
+        "ru": "/ru/python-s-nulya/index.html",
+        "pl": "/pl/python-od-zera/index.html",
+        "en": "/en/python-from-scratch/index.html",
+    }[locale]
 
 
 def _top_nav_items_html(active_section: str | None, li_class: str = "", *,
@@ -4863,7 +4867,7 @@ def render_page(
 
     # Only loaded when a switcher can actually render (page_id set) — every
     # existing RU caller omits page_id, so this never changes their output.
-    locale_css = f'<link rel="stylesheet" href="{root}assets/css/localization.css" />\n' if page_id else ""
+    locale_css = f'<link href="{root}assets/css/localization.css" rel="stylesheet" />\n' if page_id else ""
 
     return _render_icon_markers(f"""<!DOCTYPE html>
 <html lang="{LOCALES[locale]['html_lang']}">

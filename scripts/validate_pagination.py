@@ -17,7 +17,7 @@ from chapter_metadata import chapters
 ROOT = Path(__file__).resolve().parent.parent
 PDF_PATH = ROOT / "book" / "pdf" / "python-s-nulya-ru.pdf"
 PAGINATION_PATH = ROOT / "data" / "book-pagination.json"
-HOMEPAGE_PATH = ROOT / "site" / "index.html"
+HOMEPAGE_PATH = ROOT / "site" / "ru" / "python-s-nulya" / "index.html"
 
 
 def compact(value: str) -> str:

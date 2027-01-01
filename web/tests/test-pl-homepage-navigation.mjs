@@ -1,7 +1,7 @@
-// Regression coverage for the Polish homepage (/pl/index.html) navigation.
+// Regression coverage for the Polish homepage (/pl/python-od-zera/index.html) navigation.
 //
 // M02-I04 post-merge bug report: after the complete Polish translation
-// shipped, /pl/index.html was reported to still behave like the earlier
+// shipped, /pl/python-od-zera/index.html was reported to still behave like the earlier
 // M02-I03 partial-translation shell -- chapter/project/reference cards
 // blocked or showing "Tłumaczenie niedostępne" even though the
 // corresponding PL pages already existed. scripts/validate_pl_complete.py's
@@ -68,13 +68,13 @@ const VIEWPORTS = [[1920, 1080], [1440, 900], [1280, 800], [1024, 900], [768, 10
   const base = `http://localhost:${port}`;
 
   try {
-    await waitForServer(`${base}/pl/index.html`);
+    await waitForServer(`${base}/pl/python-od-zera/index.html`);
     const browser = await chromium.launch();
 
     log(`Structural + visual check across ${VIEWPORTS.length} viewports`);
     for (const [width, height] of VIEWPORTS) {
       const page = await browser.newPage({ viewport: { width, height } });
-      await page.goto(`${base}/pl/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/pl/python-od-zera/index.html`, { waitUntil: 'networkidle' });
       const viewport = `${width}x${height}`;
       const overflow = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
       ok(`${viewport}: no horizontal overflow`, !overflow);
@@ -84,7 +84,7 @@ const VIEWPORTS = [[1920, 1080], [1440, 900], [1280, 800], [1024, 900], [768, 10
       ok(`${viewport}: no disabled localization cards`, disabledCount === 0);
       if (width > 860) {
         const switcher = page.locator('.language-switcher-desktop .language-switcher a[lang="ru"]');
-        ok(`${viewport}: RU|PL|EN switcher present and points at RU homepage`, await switcher.getAttribute('href') === '/index.html');
+        ok(`${viewport}: RU|PL|EN switcher present and points at RU homepage`, await switcher.getAttribute('href') === '/ru/python-s-nulya/index.html');
       }
       await page.close();
     }
@@ -92,7 +92,7 @@ const VIEWPORTS = [[1920, 1080], [1440, 900], [1280, 800], [1024, 900], [768, 10
     log('Structural check: every chapter and project card links to its exact PL route');
     {
       const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-      await page.goto(`${base}/pl/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/pl/python-od-zera/index.html`, { waitUntil: 'networkidle' });
 
       const chapterHrefs = (await page.locator('a.jn-card').evaluateAll((els) => els.map((el) => el.getAttribute('href')))).sort();
       const expectedChapterHrefs = CHAPTER_OPENERS.map(([, p]) => p.variants.pl.path).sort();
@@ -110,7 +110,7 @@ const VIEWPORTS = [[1920, 1080], [1440, 900], [1280, 800], [1024, 900], [768, 10
     log('Click-through navigation for representative pages');
     {
       const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-      await page.goto(`${base}/pl/index.html`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/pl/python-od-zera/index.html`, { waitUntil: 'networkidle' });
 
       const clickAndVerify = async (label, locator, expectedPath) => {
         await locator.scrollIntoViewIfNeeded();
@@ -154,7 +154,7 @@ const VIEWPORTS = [[1920, 1080], [1440, 900], [1280, 800], [1024, 900], [768, 10
     log('Practice: expand a chapter group and open a real lesson');
     {
       const page = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-      await page.goto(`${base}/pl/index.html#praktika`, { waitUntil: 'networkidle' });
+      await page.goto(`${base}/pl/python-od-zera/index.html#praktika`, { waitUntil: 'networkidle' });
       const group = page.locator('.practice-chapter-group[data-chapter="1"]');
       await group.locator('summary').click();
       const lessonLink = group.locator('.practice-lesson-row[href]').first();

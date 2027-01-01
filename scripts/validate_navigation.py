@@ -56,9 +56,24 @@ def _ids_in(path: Path) -> set[str]:
     return {str(tag["id"]) for tag in soup.find_all(id=True)}
 
 
-def _resolve_internal(href_path: str, current_file: Path, base_dir: Path) -> Path:
-    if href_path in ("", "/"):
+# Legacy course-home file URLs are 301-redirected in vercel.json to the
+# course subpages (the school index now lives at /, /ru/, /pl/, /en/).
+# Resolve them the way production does so fragment checks hit the course home.
+LEGACY_REDIRECTS = {
+    "/index.html": "/ru/python-s-nulya/index.html",
+    "/pl/index.html": "/pl/python-od-zera/index.html",
+    "/en/index.html": "/en/python-from-scratch/index.html",
+}
+
+
+def _resolve_internal(href_path: str, current_file: Path, base_dir: Path, fragment: str = "") -> Path:
+    if href_path == "":
+        return current_file.resolve()  # fragment-only link targets this page
+    if href_path == "/":
         href_path = "/index.html"
+    # Only fragment links use the legacy redirect; a bare legacy URL is the
+    # school index file itself, which exists in the tree.
+    href_path = LEGACY_REDIRECTS.get(href_path, href_path) if fragment else href_path
     if href_path.startswith("/"):
         target = (base_dir / href_path.lstrip("/")).resolve()
     else:
@@ -129,7 +144,7 @@ def validate(base_dir: Path) -> list[str]:
             # Percent-encoded paths (e.g. non-ASCII filenames like "готовая
             # книга.pdf") must be decoded before filesystem lookup — the URL
             # component is encoded, the file on disk is not.
-            target = _resolve_internal(unquote(href_path), file, base_dir)
+            target = _resolve_internal(unquote(href_path), file, base_dir, fragment)
             if not target.exists():
                 shown = target.relative_to(base_dir) if base_dir in target.parents else target
                 errors.append(f'{rel}: href="{href}" -> missing file {shown}')

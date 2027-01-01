@@ -41,10 +41,10 @@ def main() -> None:
 
 ## Site
 
-- Home: https://www.cartesianschool.org/en/index.html
-- Chapters: https://www.cartesianschool.org/en/index.html#glavy
-- Practice: https://www.cartesianschool.org/en/index.html#praktika
-- Projects: https://www.cartesianschool.org/en/index.html#proekty
+- Home: https://www.cartesianschool.org/en/python-from-scratch/index.html
+- Chapters: https://www.cartesianschool.org/en/python-from-scratch/index.html#glavy
+- Practice: https://www.cartesianschool.org/en/python-from-scratch/index.html#praktika
+- Projects: https://www.cartesianschool.org/en/python-from-scratch/index.html#proekty
 - Subject index: https://www.cartesianschool.org/en/subject-index.html
 - Full course map: https://www.cartesianschool.org/en/llms-full.txt
 - Sitemap: https://www.cartesianschool.org/sitemap.xml
