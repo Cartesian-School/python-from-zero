@@ -163,7 +163,16 @@ def render(locale: str, data: dict) -> str:
     <p><a href="{AUTHOR_PATHS[locale]}">{e(data['author']['link_label'])} →</a></p>
   </section>
 </main>
-<footer class="school-footer">{e(data['footer']['copyright'])}</footer>
+<footer class="school-footer">
+  <div class="school-contact">
+    <h2>{e(data['footer']['contact_title'])}</h2>
+    <p>{e(data['footer']['company'])}<br />
+    {e(data['footer']['address'])}<br />
+    {e(data['footer']['nip'])} · {e(data['footer']['regon'])}<br />
+    <a href="mailto:{e(data['footer']['email'])}">{e(data['footer']['email'])}</a></p>
+  </div>
+  <p>{e(data['footer']['copyright'])}</p>
+</footer>
 </body>
 </html>
 """
