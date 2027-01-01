@@ -5,7 +5,7 @@ Texts live in manifest/i18n/home/{ru,pl,en}.json — one file per language,
 identical key structure; this script only renders them.
 
 Outputs:
-  site/index.html          (RU, canonical -> /ru/index.html)
+  site/index.html          (PL, canonical -> /pl/index.html)
   site/ru/index.html       (RU)
   site/pl/index.html       (PL)
   site/en/index.html       (EN)
@@ -178,7 +178,7 @@ def build(locales: tuple[str, ...] = ("ru", "pl", "en")) -> list[Path]:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page, encoding="utf-8")
         written.append(target)
-        if locale == "ru":
+        if locale == "pl":
             root = SITE / "index.html"
             root.write_text(page, encoding="utf-8")
             written.append(root)

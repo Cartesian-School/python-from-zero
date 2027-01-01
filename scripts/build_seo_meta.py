@@ -128,8 +128,8 @@ def _seo_block(page: PageRecord, all_pages: list[PageRecord], routes: Routes | N
     og_type = "website" if page.kind in ("home", "chapter-opener", "reference", "practice") else "article"
 
     parts = [MARKER_START]
-    # Root '/' serves the RU school index; its canonical is /ru/index.html.
-    canonical = SITE_ORIGIN + "/ru/index.html" if page.url_path == "/index.html" else page.canonical_url
+    # Root '/' serves the PL school index; its canonical is /pl/index.html.
+    canonical = SITE_ORIGIN + "/pl/index.html" if page.url_path == "/index.html" else page.canonical_url
     parts.append(f'<link rel="canonical" href="{html.escape(canonical)}" />')
     parts.extend(alternate_links(page.url_path, SITE_ORIGIN, routes or Routes()))
     if page.kind in CONTENT_LICENSE_KINDS:
