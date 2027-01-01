@@ -11,7 +11,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 
 from localization import LOCALES, ROOT, Routes
 
-CSS = '<link rel="stylesheet" href="/assets/css/localization.css" />'
+CSS = '<link href="/assets/css/localization.css" rel="stylesheet" />'
 SWITCHER_RE = re.compile(
     r'<nav(?=[^>]*\bclass="language-switcher")[^>]*>.*?</nav>', re.S
 )

@@ -4867,7 +4867,7 @@ def render_page(
 
     # Only loaded when a switcher can actually render (page_id set) — every
     # existing RU caller omits page_id, so this never changes their output.
-    locale_css = f'<link rel="stylesheet" href="{root}assets/css/localization.css" />\n' if page_id else ""
+    locale_css = f'<link href="{root}assets/css/localization.css" rel="stylesheet" />\n' if page_id else ""
 
     return _render_icon_markers(f"""<!DOCTYPE html>
 <html lang="{LOCALES[locale]['html_lang']}">
