@@ -199,7 +199,7 @@
   // 6. Active main-menu state driven by which homepage section is in view —
   //    lightweight IntersectionObserver, no scroll-event polling.
   if ("IntersectionObserver" in window) {
-    var navLinks = document.querySelectorAll('.top-nav a[href^="/index.html#"], .mobile-nav-links a[href^="/index.html#"]');
+    var navLinks = document.querySelectorAll('.top-nav a[href*="index.html#"], .mobile-nav-links a[href*="index.html#"]');
     var sectionIds = Array.prototype.map.call(navLinks, function (a) { return a.getAttribute("href").split("#")[1]; });
     var uniqueIds = sectionIds.filter(function (id, i) { return sectionIds.indexOf(id) === i; });
     var sections = uniqueIds.map(function (id) { return document.getElementById(id); }).filter(Boolean);
