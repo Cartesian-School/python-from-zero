@@ -64,7 +64,7 @@ def _icon(name: str) -> str:
 
 def _langs(locale: str) -> str:
     parts = []
-    for code in ("ru", "pl", "en"):
+    for code in ("pl", "en", "ru"):
         if code == locale:
             parts.append(f'<span lang="{code}" aria-current="true">{LABELS[code]}</span>')
         else:
