@@ -169,7 +169,8 @@ def render(locale: str, data: dict) -> str:
     <p>{e(data['footer']['company'])}<br />
     {e(data['footer']['address'])}<br />
     {e(data['footer']['nip'])} · {e(data['footer']['regon'])}<br />
-    <a href="mailto:{e(data['footer']['email'])}">{e(data['footer']['email'])}</a></p>
+    <a href="mailto:{e(data['footer']['email'])}">{e(data['footer']['email'])}</a><br />
+    <a href="tel:+48696200390">{e(data['footer']['phone'])}</a></p>
   </div>
   <p>{e(data['footer']['copyright'])}</p>
 </footer>
