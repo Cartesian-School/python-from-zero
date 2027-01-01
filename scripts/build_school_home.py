@@ -5,15 +5,16 @@ Texts live in manifest/i18n/home/{ru,pl,en}.json — one file per language,
 identical key structure; this script only renders them.
 
 Outputs:
-  site/index.html          (PL, canonical -> /pl/index.html)
+  site/index.html          (PL, canonical -> /pl/)
   site/ru/index.html       (RU)
   site/pl/index.html       (PL)
   site/en/index.html       (EN)
 
 The Python course homepages live on their own subpages
 (/ru/python-s-nulya/, /pl/python-od-zera/, /en/python-from-scratch/);
-lesson URLs are unchanged. Old course-home URLs (/index.html,
-/pl/index.html, /en/index.html as files) are 301-redirected in vercel.json.
+lesson URLs are unchanged. The school index files themselves live at
+/index.html, /pl/index.html, /en/index.html, /ru/index.html and are
+served at /, /pl/, /en/, /ru/ (no redirects shadowing them).
 """
 
 from __future__ import annotations
@@ -27,7 +28,8 @@ ROOT = Path(__file__).resolve().parent.parent
 SITE = ROOT / "site"
 HOME_JSON = ROOT / "manifest" / "i18n" / "home"
 
-SCHOOL_PATHS = {"ru": "/ru/index.html", "pl": "/pl/index.html", "en": "/en/index.html"}
+SCHOOL_PATHS = {"ru": "/ru/", "pl": "/pl/", "en": "/en/"}
+SCHOOL_FILES = {"ru": "ru/index.html", "pl": "pl/index.html", "en": "en/index.html"}
 COURSE_PATHS = {
     "ru": "/ru/python-s-nulya/index.html",
     "pl": "/pl/python-od-zera/index.html",
@@ -184,7 +186,7 @@ def build(locales: tuple[str, ...] = ("ru", "pl", "en")) -> list[Path]:
     for locale in locales:
         data = json.loads((HOME_JSON / f"{locale}.json").read_text(encoding="utf-8"))
         page = render(locale, data)
-        target = SITE / SCHOOL_PATHS[locale].lstrip("/")
+        target = SITE / SCHOOL_FILES[locale]
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page, encoding="utf-8")
         written.append(target)

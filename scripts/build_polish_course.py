@@ -975,6 +975,7 @@ def build(*, collect: bool) -> None:
     # Legacy RU course-home URLs in committed RU pages map to the course home.
     route_map['/index.html'] = '/pl/python-od-zera/index.html'
     route_map['/'] = '/pl/python-od-zera/index.html'
+    route_map['/ru/'] = '/pl/'  # logo -> school index in displayed language
     _reset_pl_root(collect=collect)
     tm = TranslationMemory(collect=collect)
     for index, pair in enumerate(pairs, 1):
