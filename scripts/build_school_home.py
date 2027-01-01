@@ -5,7 +5,7 @@ Texts live in manifest/i18n/home/{ru,pl,en}.json — one file per language,
 identical key structure; this script only renders them.
 
 Outputs:
-  site/index.html          (RU, canonical -> /ru/index.html)
+  site/index.html          (PL, canonical -> /pl/index.html)
   site/ru/index.html       (RU)
   site/pl/index.html       (PL)
   site/en/index.html       (EN)
@@ -163,7 +163,17 @@ def render(locale: str, data: dict) -> str:
     <p><a href="{AUTHOR_PATHS[locale]}">{e(data['author']['link_label'])} →</a></p>
   </section>
 </main>
-<footer class="school-footer">{e(data['footer']['copyright'])}</footer>
+<footer class="school-footer">
+  <div class="school-contact">
+    <h2>{e(data['footer']['contact_title'])}</h2>
+    <p>{e(data['footer']['company'])}<br />
+    {e(data['footer']['address'])}<br />
+    {e(data['footer']['nip'])} · {e(data['footer']['regon'])}<br />
+    <a href="mailto:{e(data['footer']['email'])}">{e(data['footer']['email'])}</a><br />
+    <a href="tel:+48696200390">{e(data['footer']['phone'])}</a></p>
+  </div>
+  <p>{e(data['footer']['copyright'])}</p>
+</footer>
 </body>
 </html>
 """
@@ -178,7 +188,7 @@ def build(locales: tuple[str, ...] = ("ru", "pl", "en")) -> list[Path]:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page, encoding="utf-8")
         written.append(target)
-        if locale == "ru":
+        if locale == "pl":
             root = SITE / "index.html"
             root.write_text(page, encoding="utf-8")
             written.append(root)

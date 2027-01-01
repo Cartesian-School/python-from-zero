@@ -47,8 +47,8 @@ LOCALES = REGISTRY['locales']
 DEFAULT_LOCALE = REGISTRY['default_locale']
 UI_STRINGS = read_json(MANIFEST_DIR / 'ui_strings.json')
 # School homepage (index) per locale; the Python course homepages are the
-# 'home' route variants on their own subpages. Root '/' serves the RU school
-# index with canonical /ru/index.html.
+# 'home' route variants on their own subpages. Root '/' serves the PL school
+# index with canonical /pl/index.html.
 SCHOOL_HOME_PATHS = {'ru': '/ru/index.html', 'pl': '/pl/index.html', 'en': '/en/index.html'}
 
 TERMINOLOGY = read_json(MANIFEST_DIR / 'pl_terminology.json')
@@ -177,7 +177,7 @@ class Routes:
         if page_id is not None:
             return path in self.available(page_id).values()
         if path == '/index.html':
-            return False  # root duplicate of /ru/index.html (canonical there)
+            return False  # root duplicate of /pl/index.html (canonical there)
         if path in SCHOOL_HOME_PATHS.values():
             return True
         if not any(meta['prefix'] and path.startswith(meta['prefix'] + '/')
