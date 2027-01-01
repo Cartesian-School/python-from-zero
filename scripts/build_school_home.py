@@ -167,11 +167,6 @@ def render(locale: str, data: dict) -> str:
       <a href="tel:+48696200390">{e(data['footer']['phone'])}</a></p>
     </div>
   </section>
-  <section class="school-section" id="autor">
-    <h2>{e(data['author']['title'])}</h2>
-    <p>{e(data['author']['text'])}</p>
-    <p><a href="{AUTHOR_PATHS[locale]}">{e(data['author']['link_label'])} →</a></p>
-  </section>
 </main>
 <footer class="school-footer">
   <p>{e(data['footer']['copyright'])}</p>
