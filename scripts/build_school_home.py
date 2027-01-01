@@ -108,13 +108,13 @@ def render(locale: str, data: dict) -> str:
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>{e(data['meta']['title'])}</title>
 <meta name="description" content="{e(data['meta']['description'])}" />
-<link rel="icon" href="/assets/img/logo-sphere.jpg" />
+<link rel="icon" href="/assets/img/logo-sphere.png" />
 <link rel="stylesheet" href="/assets/css/school-home.css" />
 </head>
 <body>
 <header class="school-header">
   <a class="school-brand" href="{SCHOOL_PATHS[locale]}">
-    <img src="/assets/img/logo-sphere.jpg" alt="Cartesian School" />
+    <img src="/assets/img/logo-sphere.png" alt="Cartesian School" />
     <span><span class="school-brand-name">Cartesian <span class="school-word">School</span></span>
     <span class="school-brand-sub">{e(data['brand_subtitle'])}</span></span>
   </a>
@@ -166,11 +166,6 @@ def render(locale: str, data: dict) -> str:
       <a href="mailto:{e(data['footer']['email'])}">{e(data['footer']['email'])}</a><br />
       <a href="tel:+48696200390">{e(data['footer']['phone'])}</a></p>
     </div>
-  </section>
-  <section class="school-section" id="autor">
-    <h2>{e(data['author']['title'])}</h2>
-    <p>{e(data['author']['text'])}</p>
-    <p><a href="{AUTHOR_PATHS[locale]}">{e(data['author']['link_label'])} →</a></p>
   </section>
 </main>
 <footer class="school-footer">

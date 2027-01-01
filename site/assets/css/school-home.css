@@ -64,6 +64,9 @@ body::after {
   body::before, body::after { animation: none; }
 }
 .school-main, .school-footer { position: relative; z-index: 1; }
+/* Anchor targets (menu: Kursy / O szkole) must clear the sticky header,
+   otherwise the section heading lands hidden underneath it. */
+.school-main section[id] { scroll-margin-top: 7.5rem; }
 .school-header {
   position: sticky; top: 0; z-index: 10;
   display: flex; align-items: center; gap: 2rem;
@@ -197,6 +200,8 @@ body::after {
 .school-contact a { color: var(--yellow); font-weight: 700; }
 img { max-width: 100%; }
 @media (max-width: 900px) {
+  /* Two-row header is taller: give anchored sections more clearance. */
+  .school-main section[id] { scroll-margin-top: 10rem; }
   .school-hero { grid-template-columns: 1fr; }
   .school-grid { grid-template-columns: repeat(2, 1fr); }
   .school-featured { grid-template-columns: auto 1fr; }
