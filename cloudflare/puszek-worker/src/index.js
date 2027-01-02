@@ -4,6 +4,8 @@
 // trzymana w pamięci Workera (cache 6 h) — zawsze aktualna, nic do wgrywania.
 // Ten plik jest samowystarczalny: można go wkleić w panelu Cloudflare
 // (Workers → Edit code) albo wdrożyć przez `wrangler deploy`.
+// Opcjonalnie: sekret TURNSTILE_SECRET włącza sprawdzanie człowiek/bot
+// (Cloudflare Turnstile) — instrukcja: puszek-czat/TURNSTILE.md.
 
 export const ALLOWED_ORIGINS = new Set([
   "https://cartesianschool.org",
@@ -121,6 +123,29 @@ function rateLimit(ip, now = Date.now()) {
   arr.push(now); buckets.set(key, arr); return true;
 }
 
+// Cloudflare Turnstile (człowiek/bot): aktywny tylko, gdy ustawiony jest
+// sekret TURNSTILE_SECRET (Worker → Settings → Variables and secrets).
+// Bez sekretu zachowanie jak dotychczas — czat nie blokuje się przed
+// konfiguracją. Token z widżetu jest jednorazowy, weryfikuje go Cloudflare.
+export async function verifyTurnstile(secret, token, ip, fetchImpl = fetch) {
+  if (!secret) return true;
+  if (!token || typeof token !== "string") return false;
+  try {
+    const form = new URLSearchParams();
+    form.set("secret", secret);
+    form.set("response", token);
+    if (ip && ip !== "unknown") form.set("remoteip", ip);
+    const r = await fetchImpl(
+      "https://challenges.cloudflare.com/turnstile/v0/siteverify",
+      { method: "POST", body: form }
+    );
+    const data = await r.json().catch(() => ({}));
+    return data?.success === true;
+  } catch (e) {
+    return false; // fail closed: widżet zresetuje token i poprosi jeszcze raz
+  }
+}
+
 function cleanHistory(h) {
   if (!Array.isArray(h)) return [];
   return h.slice(-8)
@@ -166,6 +191,10 @@ export async function handleRequest(request, env = {}, fetchImpl = fetch) {
   if (message.length > 1200) return json(413, { error: "too_long" }, origin);
   const ip = request.headers.get("CF-Connecting-IP") || "unknown";
   if (!rateLimit(ip)) return json(429, { error: "rate_limited" }, origin);
+  const turnstileToken = body.turnstileToken || body["cf-turnstile-response"] || "";
+  if (!(await verifyTurnstile(env.TURNSTILE_SECRET, turnstileToken, ip, fetchImpl))) {
+    return json(403, { code: "turnstile", error: "turnstile_failed" }, origin);
+  }
   if (!env.AI || typeof env.AI.run !== "function") {
     return json(503, { code: "sleeping" }, origin);
   }

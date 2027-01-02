@@ -33,6 +33,20 @@ function cleanHistory(h){
  return h.slice(-8).filter(m=>m&&["user","assistant"].includes(m.role)&&typeof m.content==="string")
   .map(m=>({role:m.role,content:m.content.slice(0,1200)}));
 }
+// Cloudflare Turnstile: aktywny tylko z sekretem TURNSTILE_SECRET w env;
+// bez sekretu zachowanie jak dotychczas (czat nie blokuje się przed konfiguracją).
+async function verifyTurnstile(secret,token,ip,fetchImpl){
+ if(!secret)return true;
+ if(!token||typeof token!=="string")return false;
+ try{
+  const form=new URLSearchParams();
+  form.set("secret",secret);form.set("response",token);
+  if(ip&&ip!=="unknown")form.set("remoteip",ip);
+  const r=await (fetchImpl||fetch)("https://challenges.cloudflare.com/turnstile/v0/siteverify",{method:"POST",body:form});
+  const data=await r.json().catch(()=>({}));
+  return data?.success===true;
+ }catch(e){return false}
+}
 async function callModel({provider,apiKey,model,system,messages,fetchImpl}){
  const f=fetchImpl||fetch;
  if(provider==="gemini"){
@@ -69,6 +83,9 @@ async function handle(body,opts={}){
  if(!message)return{status:400,json:{error:"empty"}};
  if(message.length>1200)return{status:413,json:{error:"too_long"}};
  if(!rateLimit(opts.ip))return{status:429,json:{error:"rate_limited"}};
+ const turnstileToken=body.turnstileToken||body["cf-turnstile-response"]||"";
+ if(!(await verifyTurnstile(env.TURNSTILE_SECRET,turnstileToken,opts.ip,opts.fetchImpl)))
+  return{status:403,json:{code:"turnstile",error:"turnstile_failed"}};
  const provider=(env.PUSZEK_PROVIDER||"anthropic").toLowerCase();
  const apiKey=provider==="gemini"?(env.GEMINI_API_KEY||env.GOOGLE_API_KEY)
   :provider==="openai"?env.OPENAI_API_KEY
@@ -88,4 +105,4 @@ async function handle(body,opts={}){
   return{status:200,json:{reply:reply.trim()}};
  }catch(e){return{status:502,json:{error:"provider_error"}}}
 }
-module.exports={handle,search,rateLimit,cleanHistory,SYSTEM,_buckets:buckets};
+module.exports={handle,search,rateLimit,cleanHistory,verifyTurnstile,SYSTEM,_buckets:buckets};
