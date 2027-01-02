@@ -75,6 +75,7 @@ echo "==> Generating SEO metadata, sitemap.xml, llms-full.txt"
 "${PYTHON}" "${ROOT_DIR}/scripts/build_llms_full.py"
 "${PYTHON}" "${ROOT_DIR}/scripts/build_llms_pl.py"
 "${PYTHON}" "${ROOT_DIR}/scripts/build_llms_en.py"
+"${PYTHON}" "${ROOT_DIR}/scripts/build_puszek_knowledge.py"
 
 echo "==> Validating canonical chapter titles"
 if [[ "${CHAPTER23_VALIDATION_MODE:-full}" == "portable" ]]; then

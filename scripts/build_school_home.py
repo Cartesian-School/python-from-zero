@@ -218,6 +218,7 @@ def render(locale: str, data: dict) -> str:
   </section>
 </main>
 {_footer(data)}
+<script src="/assets/js/puszek-chat.js" defer></script>
 </body>
 </html>
 """
@@ -278,6 +279,7 @@ def render_about(locale: str, data: dict) -> str:
   </section>
 </main>
 {_footer(data)}
+<script src="/assets/js/puszek-chat.js" defer></script>
 </body>
 </html>
 """
