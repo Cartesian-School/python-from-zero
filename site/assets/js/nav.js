@@ -251,3 +251,12 @@ if (document.fonts && document.fonts.ready) {
     window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
   });
 })();
+
+// Puszek chat widget on every course page (home/about pages load it directly).
+(function () {
+  if (window.__puszekChat || document.querySelector('script[src="/assets/js/puszek-chat.js"]')) return;
+  var s = document.createElement("script");
+  s.src = "/assets/js/puszek-chat.js";
+  s.defer = true;
+  document.body.appendChild(s);
+})();

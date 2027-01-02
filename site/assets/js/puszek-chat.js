@@ -2,7 +2,7 @@
 "use strict";
 if(window.__puszekChat)return;window.__puszekChat=true;
 var script=document.currentScript;
-var endpoint=window.PUSZEK_ENDPOINT||(script&&script.dataset&&script.dataset.endpoint)||"/api/puszek";
+var endpoint=window.PUSZEK_ENDPOINT||(script&&script.dataset&&script.dataset.endpoint)||"https://puszek.glaeron.workers.dev";
 var lang=(document.documentElement.lang||"pl").slice(0,2);
 if(!["pl","en","ru"].includes(lang))lang="pl";
 var T={
@@ -18,7 +18,7 @@ root.querySelector(".puszek-head small").textContent=T.sub;
 root.querySelector(".puszek-launcher span").textContent=T.open;
 input.placeholder=T.placeholder;send.textContent=T.send;
 function esc(s){return s.replace(/[&<>"']/g,function(c){return{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
-function rich(s){return esc(s).replace(/\[([^\]]+)\]\((https:\/\/cartesianschool\.org\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/(^|\s)(https:\/\/cartesianschool\.org\/[^\s<]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>')}
+function rich(s){return esc(s).replace(/\[([^\]]+)\]\((https:\/\/(?:www\.)?cartesianschool\.org\/[^)\s]+)\)/g,'<a href="$2" target="_blank" rel="noopener">$1</a>').replace(/(^|\s)(https:\/\/(?:www\.)?cartesianschool\.org\/[^\s<]+)/g,'$1<a href="$2" target="_blank" rel="noopener">$2</a>')}
 function add(text,who){var d=document.createElement("div");d.className="puszek-msg "+who;d.innerHTML=rich(text);msgs.appendChild(d);msgs.scrollTop=msgs.scrollHeight;return d}
 add(T.hello,"bot");
 var sug=root.querySelector(".puszek-suggestions");

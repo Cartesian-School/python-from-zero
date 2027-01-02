@@ -12,7 +12,6 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 from localization import LOCALES, ROOT, Routes
 
 CSS = '<link href="/assets/css/localization.css" rel="stylesheet" />'
-PUSZEK = '<script src="/assets/js/puszek-chat.js" defer></script>'
 SWITCHER_RE = re.compile(
     r'<nav(?=[^>]*\bclass="language-switcher")[^>]*>.*?</nav>', re.S
 )

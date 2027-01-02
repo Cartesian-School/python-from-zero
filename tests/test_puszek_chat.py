@@ -3,8 +3,10 @@ from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 def test_widget_and_api_files_exist():
     js=(ROOT/"site/assets/js/puszek-chat.js").read_text(encoding="utf-8")
-    assert "Zapytaj Puszka" in js and "/api/puszek" in js and "logo-sphere.png" in js
+    assert "Zapytaj Puszka" in js and "https://puszek.glaeron.workers.dev" in js and "logo-sphere.png" in js
     assert (ROOT/"site/assets/css/puszek-chat.css").exists()
+    # strony kursu/lekcji ładują widżet przez wspólny nav.js
+    assert "puszek-chat.js" in (ROOT/"site/assets/js/nav.js").read_text(encoding="utf-8")
     assert (ROOT/"api/puszek.js").exists()
 def test_system_prompt_rules():
     core=(ROOT/"api/_puszek-core.js").read_text(encoding="utf-8")
