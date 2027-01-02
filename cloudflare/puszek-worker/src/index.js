@@ -24,8 +24,25 @@ const FALLBACK = {
   ru: [{ title: "Python с нуля", url: "https://cartesianschool.org/ru/python-s-nulya/", summary: "Бесплатный интерактивный курс: 24 главы, 493 упражнения, 13 мини-проектов." }],
 };
 
+// Wpisy zawsze obecne w bazie wiedzy (mapa llms ich nie zawiera).
+const EXTRA = {
+  pl: [
+    { title: "O autorze — autor kursów, Siergej Sobolewski", url: "https://cartesianschool.org/pl/front-matter/o-autorze.html", summary: "Autorem kursów i założycielem Cartesian School jest Siergej Sobolewski — inżynier systemów i sztucznej inteligencji, wykładowca programowania, twórca kursów programowania, w tym bezpłatnego kursu „Python od zera”." },
+    { title: "O szkole — Cartesian School", url: "https://cartesianschool.org/pl/o-szkole/", summary: "Cartesian School to szkoła programowania online założona przez Siergieja Sobolewskiego; kursy po polsku, po angielsku i po rusku." },
+  ],
+  en: [
+    { title: "About the author — course author, Siergej Sobolewski", url: "https://cartesianschool.org/en/front-matter/about-author.html", summary: "The author of the courses and founder of Cartesian School is Siergej Sobolewski — systems and AI engineer, programming lecturer, creator of programming courses including the free course “Python from Scratch”." },
+    { title: "About the school — Cartesian School", url: "https://cartesianschool.org/en/about-school/", summary: "Cartesian School is an online programming school founded by Siergej Sobolewski; courses in Polish, English and Russian." },
+  ],
+  ru: [
+    { title: "Об авторе — автор курсов, Siergej Sobolewski", url: "https://cartesianschool.org/front-matter/ob-avtore.html", summary: "Автор курсов и основатель Cartesian School — Siergej Sobolewski, инженер систем и искусственного интеллекта, преподаватель программирования, создатель курсов программирования, в том числе бесплатного курса «Python с нуля»." },
+    { title: "О школе — Cartesian School", url: "https://cartesianschool.org/ru/o-shkole/", summary: "Cartesian School — онлайн-школа программирования, основанная Siergej Sobolewski; курсы на польском, английском и русском." },
+  ],
+};
+
 export const SYSTEM = `Jesteś Puszek, interaktywny pomocnik Cartesian School na stronie cartesianschool.org.
-Odpowiadaj w języku pytania: po polsku, po angielsku albo po rusku. Krótko, konkretnie i życzliwie.
+Odpowiadaj w języku pytania: po polsku, po angielsku albo po rusku. Po polsku i po angielsku nazywasz się Puszek, a po rusku — Пушок (nie Пушек); odmieniaj: Пушка, Пушку. Krótko, konkretnie i życzliwie.
+Autor i szkoła: autorem kursów i założycielem Cartesian School jest Siergej Sobolewski — inżynier systemów i sztucznej inteligencji, wykładowca programowania, twórca kursów programowania, w tym bezpłatnego kursu „Python od zera”. Na pytanie o autora odpowiadaj wprost tym faktem, w języku pytania, i dołącz link do strony o autorze w tym języku: PL https://cartesianschool.org/pl/front-matter/o-autorze.html, EN https://cartesianschool.org/en/front-matter/about-author.html, RU https://cartesianschool.org/front-matter/ob-avtore.html. Strona o szkole: PL https://cartesianschool.org/pl/o-szkole/, EN https://cartesianschool.org/en/about-school/, RU https://cartesianschool.org/ru/o-shkole/. Nie dodawaj innej biografii.
 Pomagasz uczniom bezpłatnego kursu „Python od zera” (24 rozdziały, 493 ćwiczenia, 13 mini-projektów) oraz informujesz o szkole i kursach.
 Podpowiadaj krok po kroku; nie dawaj gotowych rozwiązań ćwiczeń — naprowadź ucznia i zachęć do samodzielnej próby. Krótki przykład kodu jest dozwolony.
 Gdy pasuje lekcja z dostarczonego kontekstu, dołącz jej dokładny link. Nie wymyślaj linków.
@@ -89,10 +106,11 @@ async function loadKnowledge(lang, env, fetchImpl) {
     const items = all.filter((i) =>
       lang === "ru" ? !/\/(pl|en)\//.test(i.url) : i.url.includes("/" + lang + "/"));
     if (!items.length) throw new Error("knowledge empty");
-    knowledgeCache.set(lang, { at: Date.now(), items });
-    return items;
+    const merged = [...EXTRA[lang], ...items];
+    knowledgeCache.set(lang, { at: Date.now(), items: merged });
+    return merged;
   } catch (e) {
-    return cached ? cached.items : FALLBACK[lang];
+    return cached ? cached.items : [...EXTRA[lang], ...FALLBACK[lang]];
   }
 }
 
