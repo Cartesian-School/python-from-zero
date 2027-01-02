@@ -4,13 +4,15 @@ ROOT=Path(__file__).resolve().parents[1]
 def test_widget_and_api_files_exist():
     js=(ROOT/"site/assets/js/puszek-chat.js").read_text(encoding="utf-8")
     assert "Zapytaj Puszka" in js and "https://puszek.glaeron.workers.dev" in js and "logo-sphere.png" in js
+    # po rusku Пушок (nie Пушек), także w nagłówku; launcher w dopełniaczu zostaje
+    assert 'name:"Пушок"' in js and "Я Пушок" in js and "Спросить Пушка" in js and "Пушек" not in js
     assert (ROOT/"site/assets/css/puszek-chat.css").exists()
     # strony kursu/lekcji ładują widżet przez wspólny nav.js
     assert "puszek-chat.js" in (ROOT/"site/assets/js/nav.js").read_text(encoding="utf-8")
     assert (ROOT/"api/puszek.js").exists()
 def test_system_prompt_rules():
     core=(ROOT/"api/_puszek-core.js").read_text(encoding="utf-8")
-    for phrase in ["Puszek","bezpłatny kurs","„Python od zera”","po rusku","krok po kroku"]:
+    for phrase in ["Puszek","Пушок (nie Пушек)","Siergej Sobolewski","o-autorze.html","about-author.html","ob-avtore.html","bezpłatny kurs","„Python od zera”","po rusku","krok po kroku"]:
         assert phrase in core
 def test_mock_and_sleeping_and_limits():
     script="""
@@ -89,7 +91,7 @@ def test_cloudflare_worker_mock():
     js=(ROOT/"site/assets/js/puszek-chat.js").read_text(encoding="utf-8")
     assert "window.PUSZEK_ENDPOINT" in js and "data" in js  # endpoint konfigurowalny
     worker=(ROOT/"cloudflare/puszek-worker/src/index.js").read_text(encoding="utf-8")
-    for phrase in ["bezpłatny kurs","„Python od zera”","po rusku","krok po kroku",
+    for phrase in ["Пушок (nie Пушек)","Siergej Sobolewski","o-autorze.html","about-author.html","ob-avtore.html","bezpłatny kurs","„Python od zera”","po rusku","krok po kroku",
                    "https://cartesianschool.org","https://www.cartesianschool.org"]:
         assert phrase in worker
     assert 'binding = "AI"' in (ROOT/"cloudflare/puszek-worker/wrangler.toml").read_text(encoding="utf-8")
@@ -121,6 +123,10 @@ console.log(JSON.stringify({tooLong:r.status}));
 r=await handleRequest(post('https://cartesianschool.org',{message:'Cześć'},'4.4.4.4'),{},fetchImpl);
 console.log(JSON.stringify({sleeping:r.status,body:await r.json()}));
 console.log(JSON.stringify({parsed:parseKnowledge(knowledge).length}));
+r=await handleRequest(post('https://cartesianschool.org',{message:'Kim jest autor kursów?',lang:'pl'},'5.5.5.5'),env,fetchImpl);
+console.log(JSON.stringify({authorStatus:r.status,
+ authorInSystem:seen.opts.messages[0].content.includes('Siergej Sobolewski'),
+ authorLink:seen.opts.messages[0].content.includes('o-autorze.html')}));
 """
     out=subprocess.check_output(["node","--input-type=module","-e",script],cwd=ROOT,text=True)
     rows=[json.loads(x) for x in out.strip().splitlines()]
@@ -132,3 +138,4 @@ console.log(JSON.stringify({parsed:parseKnowledge(knowledge).length}));
     assert rows[3]["evil"]==403 and rows[4]["tooLong"]==413
     assert rows[5]["sleeping"]==503 and rows[5]["body"]["code"]=="sleeping"
     assert rows[6]["parsed"]==1
+    assert rows[7]["authorStatus"]==200 and rows[7]["authorInSystem"] and rows[7]["authorLink"]
