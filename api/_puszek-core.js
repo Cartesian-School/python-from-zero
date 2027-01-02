@@ -33,6 +33,16 @@ function cleanHistory(h){
 }
 async function callModel({provider,apiKey,model,system,messages,fetchImpl}){
  const f=fetchImpl||fetch;
+ if(provider==="gemini"){
+  const m=model||"gemini-2.5-flash";
+  const r=await f(`https://generativelanguage.googleapis.com/v1beta/models/${m}:generateContent`,{method:"POST",headers:{"Content-Type":"application/json","x-goog-api-key":apiKey},
+   body:JSON.stringify({systemInstruction:{parts:[{text:system}]},
+    contents:messages.map(x=>({role:x.role==="assistant"?"model":"user",parts:[{text:x.content}]})),
+    generationConfig:{maxOutputTokens:700,temperature:0.4}})});
+  if(!r.ok)throw new Error("provider "+r.status);
+  const d=await r.json();
+  return (d.candidates?.[0]?.content?.parts||[]).map(x=>x.text||"").join("\n");
+ }
  if(provider==="openai"){
   const r=await f("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${apiKey}`},
    body:JSON.stringify({model:model||"gpt-4o-mini",max_tokens:700,temperature:0.4,messages:[{role:"system",content:system},...messages]})});
@@ -51,7 +61,7 @@ async function handle(body,opts={}){
  if(message.length>1200)return{status:413,json:{error:"too_long"}};
  if(!rateLimit(opts.ip))return{status:429,json:{error:"rate_limited"}};
  const provider=(env.PUSZEK_PROVIDER||"anthropic").toLowerCase();
- const apiKey=provider==="openai"?env.OPENAI_API_KEY:env.ANTHROPIC_API_KEY;
+ const apiKey=provider==="gemini"?(env.GEMINI_API_KEY||env.GOOGLE_API_KEY):provider==="openai"?env.OPENAI_API_KEY:env.ANTHROPIC_API_KEY;
  const lang=["pl","en","ru"].includes(body.lang)?body.lang:"pl";
  if(!apiKey&&env.PUSZEK_MOCK!=="1")return{status:503,json:{code:"sleeping"}};
  const hits=search(message,lang);
