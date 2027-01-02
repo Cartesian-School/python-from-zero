@@ -1,6 +1,8 @@
 (function(){
 "use strict";
 if(window.__puszekChat)return;window.__puszekChat=true;
+var script=document.currentScript;
+var endpoint=window.PUSZEK_ENDPOINT||(script&&script.dataset&&script.dataset.endpoint)||"/api/puszek";
 var lang=(document.documentElement.lang||"pl").slice(0,2);
 if(!["pl","en","ru"].includes(lang))lang="pl";
 var T={
@@ -25,7 +27,7 @@ root.querySelector(".puszek-launcher").onclick=function(){panel.hidden=!panel.hi
 root.querySelector(".puszek-close").onclick=function(){panel.hidden=true};
 input.addEventListener("keydown",function(e){if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit()}});
 form.onsubmit=async function(e){e.preventDefault();var q=input.value.trim();if(!q||send.disabled)return;input.value="";sug.hidden=true;add(q,"user");send.disabled=true;var wait=add("…","bot");
-try{var r=await fetch("/api/puszek",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,history:history.slice(-8),lang:lang,page:location.pathname})});
+try{var r=await fetch(endpoint,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({message:q,history:history.slice(-8),lang:lang,page:location.pathname})});
 var data=await r.json().catch(function(){return{}});
 wait.innerHTML=rich(data.reply||(data.code==="sleeping"?T.sleep:T.error));
 if(data.reply){history.push({role:"user",content:q},{role:"assistant",content:data.reply})}

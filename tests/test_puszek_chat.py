@@ -82,3 +82,51 @@ const {handle}=require('./api/_puszek-core');
     assert orr["auth"]=="Bearer test-or" and orr["model"].endswith(":free")
     assert orr["roles"]==["system","assistant","user"]
     assert or_sleep["sleep"]["status"]==503
+
+def test_cloudflare_worker_mock():
+    js=(ROOT/"site/assets/js/puszek-chat.js").read_text(encoding="utf-8")
+    assert "window.PUSZEK_ENDPOINT" in js and "data" in js  # endpoint konfigurowalny
+    worker=(ROOT/"cloudflare/puszek-worker/src/index.js").read_text(encoding="utf-8")
+    for phrase in ["bezpłatny kurs","„Python od zera”","po rusku","krok po kroku",
+                   "https://cartesianschool.org","https://www.cartesianschool.org"]:
+        assert phrase in worker
+    assert 'binding = "AI"' in (ROOT/"cloudflare/puszek-worker/wrangler.toml").read_text(encoding="utf-8")
+    script="""
+import {handleRequest, parseKnowledge} from './cloudflare/puszek-worker/src/index.js';
+const knowledge=`- Dzielenie floor — https://cartesianschool.org/pl/chapters/rozdzial-05/05-08.html
+  Dzielenie floor dla liczb ujemnych, operator // i reszta %.`;
+const fetchImpl=async()=>({ok:true,text:async()=>knowledge});
+let seen=null;
+const env={AI:{run:async(model,opts)=>{seen={model,opts};return {response:'Cześć, tu Puszek!'};}}};
+const post=(origin,body,ip)=>new Request('https://puszek.example.workers.dev/',{method:'POST',
+ headers:{'Content-Type':'application/json',Origin:origin,'CF-Connecting-IP':ip},body:JSON.stringify(body)});
+// preflight: dozwolony i obcy origin
+let r=await handleRequest(new Request('https://x/',{method:'OPTIONS',headers:{Origin:'https://cartesianschool.org'}}),env,fetchImpl);
+console.log(JSON.stringify({preflight:r.status,acao:r.headers.get('Access-Control-Allow-Origin')}));
+r=await handleRequest(new Request('https://x/',{method:'OPTIONS',headers:{Origin:'https://evil.example'}}),env,fetchImpl);
+console.log(JSON.stringify({preflightEvil:r.status}));
+// normalna odpowiedź z kontekstem lekcji
+r=await handleRequest(post('https://www.cartesianschool.org',{message:'dzielenie floor ujemne',lang:'pl'},'1.1.1.1'),env,fetchImpl);
+console.log(JSON.stringify({status:r.status,body:await r.json(),model:seen.model,
+ roles:seen.opts.messages.map(m=>m.role),
+ systemHasLink:seen.opts.messages[0].content.includes('05-08.html'),
+ systemRules:seen.opts.messages[0].content.includes('bezpłatny kurs')}));
+// obcy origin, za długie pytanie, brak bindingu AI
+r=await handleRequest(post('https://evil.example',{message:'Cześć'},'2.2.2.2'),env,fetchImpl);
+console.log(JSON.stringify({evil:r.status}));
+r=await handleRequest(post('https://cartesianschool.org',{message:'x'.repeat(1201)},'3.3.3.3'),env,fetchImpl);
+console.log(JSON.stringify({tooLong:r.status}));
+r=await handleRequest(post('https://cartesianschool.org',{message:'Cześć'},'4.4.4.4'),{},fetchImpl);
+console.log(JSON.stringify({sleeping:r.status,body:await r.json()}));
+console.log(JSON.stringify({parsed:parseKnowledge(knowledge).length}));
+"""
+    out=subprocess.check_output(["node","--input-type=module","-e",script],cwd=ROOT,text=True)
+    rows=[json.loads(x) for x in out.strip().splitlines()]
+    assert rows[0]=={"preflight":204,"acao":"https://cartesianschool.org"}
+    assert rows[1]["preflightEvil"]==403
+    assert rows[2]["status"]==200 and "Puszek" in rows[2]["body"]["reply"]
+    assert rows[2]["model"].startswith("@cf/") and rows[2]["roles"]==["system","user"]
+    assert rows[2]["systemHasLink"] and rows[2]["systemRules"]
+    assert rows[3]["evil"]==403 and rows[4]["tooLong"]==413
+    assert rows[5]["sleeping"]==503 and rows[5]["body"]["code"]=="sleeping"
+    assert rows[6]["parsed"]==1
