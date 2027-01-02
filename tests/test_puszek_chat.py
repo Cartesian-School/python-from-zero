@@ -46,3 +46,39 @@ const {handle}=require('./api/_puszek-core');
     assert "generativelanguage.googleapis.com" in rows[0]["url"] and "gemini-2.5-flash:generateContent" in rows[0]["url"]
     assert rows[0]["hasKey"] and rows[0]["hasSystem"] and rows[0]["roles"]==["model","user"]
     assert rows[1]["status"]==503
+
+def test_groq_and_openrouter_providers_mock():
+    script="""
+const {handle}=require('./api/_puszek-core');
+(async()=>{
+ for(const cfg of [
+  {provider:'groq',env:{PUSZEK_PROVIDER:'groq',GROQ_API_KEY:'test-groq'}},
+  {provider:'openrouter',env:{PUSZEK_PROVIDER:'openrouter',OPENROUTER_API_KEY:'test-or'}},
+ ]){
+  let seen=null;
+  const fetchImpl=async(url,opts)=>{seen={url,headers:opts.headers,body:JSON.parse(opts.body)};
+   return {ok:true,json:async()=>({choices:[{message:{content:'Cześć, tu Puszek!'}}]})};}
+  const r=await handle({message:'Cześć',lang:'pl',history:[{role:'assistant',content:'Hej'}]},
+   {ip:cfg.provider+'-test',env:cfg.env,fetchImpl});
+  console.log(JSON.stringify({provider:cfg.provider,r,url:seen.url,
+   auth:seen.headers.Authorization,model:seen.body.model,
+   roles:seen.body.messages.map(m=>m.role)}));
+  // bez klucza Puszek śpi (503), nie woła API
+  console.log(JSON.stringify({provider:cfg.provider,
+   sleep:await handle({message:'Cześć',lang:'pl'},{ip:cfg.provider+'-sleep',env:{PUSZEK_PROVIDER:cfg.provider}})}));
+ }
+})();
+"""
+    out=subprocess.check_output(["node","-e",script],cwd=ROOT,text=True)
+    rows=[json.loads(x) for x in out.strip().splitlines()]
+    groq, groq_sleep, orr, or_sleep = rows
+    assert groq["r"]["status"]==200 and "Puszek" in groq["r"]["json"]["reply"]
+    assert groq["url"]=="https://api.groq.com/openai/v1/chat/completions"
+    assert groq["auth"]=="Bearer test-groq" and groq["model"]=="llama-3.3-70b-versatile"
+    assert groq["roles"]==["system","assistant","user"]
+    assert groq_sleep["sleep"]["status"]==503
+    assert orr["r"]["status"]==200 and "Puszek" in orr["r"]["json"]["reply"]
+    assert orr["url"]=="https://openrouter.ai/api/v1/chat/completions"
+    assert orr["auth"]=="Bearer test-or" and orr["model"].endswith(":free")
+    assert orr["roles"]==["system","assistant","user"]
+    assert or_sleep["sleep"]["status"]==503

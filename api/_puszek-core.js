@@ -43,9 +43,16 @@ async function callModel({provider,apiKey,model,system,messages,fetchImpl}){
   const d=await r.json();
   return (d.candidates?.[0]?.content?.parts||[]).map(x=>x.text||"").join("\n");
  }
- if(provider==="openai"){
-  const r=await f("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json",Authorization:`Bearer ${apiKey}`},
-   body:JSON.stringify({model:model||"gpt-4o-mini",max_tokens:700,temperature:0.4,messages:[{role:"system",content:system},...messages]})});
+ const openAiCompatible={
+  openai:{url:"https://api.openai.com/v1/chat/completions",model:"gpt-4o-mini"},
+  groq:{url:"https://api.groq.com/openai/v1/chat/completions",model:"llama-3.3-70b-versatile"},
+  openrouter:{url:"https://openrouter.ai/api/v1/chat/completions",model:"meta-llama/llama-3.3-70b-instruct:free",
+   headers:{"HTTP-Referer":"https://cartesianschool.org","X-Title":"Cartesian School — Puszek"}}
+ }[provider];
+ if(openAiCompatible){
+  const r=await f(openAiCompatible.url,{method:"POST",
+   headers:{"Content-Type":"application/json",Authorization:`Bearer ${apiKey}`,...(openAiCompatible.headers||{})},
+   body:JSON.stringify({model:model||openAiCompatible.model,max_tokens:700,temperature:0.4,messages:[{role:"system",content:system},...messages]})});
   if(!r.ok)throw new Error("provider "+r.status);
   const d=await r.json(); return d.choices?.[0]?.message?.content||"";
  }
@@ -61,7 +68,11 @@ async function handle(body,opts={}){
  if(message.length>1200)return{status:413,json:{error:"too_long"}};
  if(!rateLimit(opts.ip))return{status:429,json:{error:"rate_limited"}};
  const provider=(env.PUSZEK_PROVIDER||"anthropic").toLowerCase();
- const apiKey=provider==="gemini"?(env.GEMINI_API_KEY||env.GOOGLE_API_KEY):provider==="openai"?env.OPENAI_API_KEY:env.ANTHROPIC_API_KEY;
+ const apiKey=provider==="gemini"?(env.GEMINI_API_KEY||env.GOOGLE_API_KEY)
+  :provider==="openai"?env.OPENAI_API_KEY
+  :provider==="groq"?env.GROQ_API_KEY
+  :provider==="openrouter"?env.OPENROUTER_API_KEY
+  :env.ANTHROPIC_API_KEY;
  const lang=["pl","en","ru"].includes(body.lang)?body.lang:"pl";
  if(!apiKey&&env.PUSZEK_MOCK!=="1")return{status:503,json:{code:"sleeping"}};
  const hits=search(message,lang);
