@@ -125,14 +125,24 @@ def render(locale: str, data: dict) -> str:
         + "</div>"
         for s in data["stats"]
     )
-    cards = "".join(
-        f'<article class="school-card" style="--accent:{e(c["accent"])}">'
-        f'<div class="school-card-top"><div class="school-icon">{_icon(c["icon"])}</div>'
-        f'<span class="school-soon">{e(data["soon"])}</span></div>'
-        f"<h3>{e(c['title'])}</h3><p>{e(c['description'])}</p>"
-        f'<span class="soon-link">{e(data["soon"])} →</span></article>'
-        for c in data["courses"]
-    )
+    def card(c: dict) -> str:
+        # Siergej's artwork (2027-01-02) as a card header where it fits the
+        # topic; cards without an image keep their stroke icon.
+        image = (
+            f'<img class="school-card-img" src="/assets/img/courses/{e(c["image"])}" '
+            f'alt="{e(c["image_alt"])}" loading="lazy" />'
+            if c.get("image") else ""
+        )
+        return (
+            f'<article class="school-card{" has-img" if image else ""}" style="--accent:{e(c["accent"])}">'
+            + image
+            + f'<div class="school-card-top"><div class="school-icon">{_icon(c["icon"])}</div>'
+            f'<span class="school-soon">{e(data["soon"])}</span></div>'
+            f"<h3>{e(c['title'])}</h3><p>{e(c['description'])}</p>"
+            f'<span class="soon-link">{e(data["soon"])} →</span></article>'
+        )
+
+    cards = "".join(card(c) for c in data["courses"])
     points = "".join(f"<span>{e(p)}</span>" for p in hero["points"])
     meta = "".join(f"<span>{e(m)}</span>" for m in featured["meta"])
     return f"""<!DOCTYPE html>
@@ -193,6 +203,14 @@ def render_about(locale: str, data: dict) -> str:
         e(words[0]) + f' <span class="school-word">{e(words[1])}</span>'
         if len(words) > 1 else e(about["title"])
     )
+    # Gallery of the school directions using Siergej's artwork (2027-01-02),
+    # captioned with the matching course titles.
+    gallery = "".join(
+        f'<figure class="about-gallery-item">'
+        f'<img src="/assets/img/courses/{e(c["image"])}" alt="{e(c["image_alt"])}" loading="lazy" />'
+        f"<figcaption>{e(c['title'])}</figcaption></figure>"
+        for c in data["courses"] if c.get("image")
+    )
     return f"""<!DOCTYPE html>
 <html lang="{locale}">
 <head>
@@ -214,6 +232,10 @@ def render_about(locale: str, data: dict) -> str:
       <a class="school-cta" href="{SCHOOL_PATHS[locale]}#kursy">{e(data['hero']['cta'])} →</a>
     </div>
     <img class="about-logo" src="/assets/img/logo-sphere.png" alt="Cartesian School" />
+  </section>
+  <section class="about-gallery">
+    <h2>{e(about['gallery_title'])}</h2>
+    <div class="about-gallery-grid">{gallery}</div>
   </section>
   <section class="about-contact-card">
     <h2>{e(footer['contact_title'])}</h2>
