@@ -10,6 +10,9 @@
   --text: #f4f7ff;
   --muted: #b9c6ee;
   --yellow: #ffd21f;
+  /* Violet → blue gradient (Siergej, 2027-01-02, from his screenshots):
+     header word "School" and the main CTA buttons. */
+  --grad-violet-blue: linear-gradient(90deg, #a855f7 0%, #7c3aed 28%, #3b82f6 68%, #38bdf8 100%);
 }
 * { box-sizing: border-box; }
 body {
@@ -80,7 +83,11 @@ body::after {
   height: 64px; width: auto; object-fit: contain; border-radius: 12px;
 }
 .school-brand-name { font-size: 1.35rem; font-weight: 800; letter-spacing: 0.01em; line-height: 1.1; }
-.school-brand-name .school-word { color: var(--yellow); }
+.school-brand-name .school-word {
+  background: var(--grad-violet-blue);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
 .school-brand-sub {
   display: block; font-size: 0.62rem; font-weight: 600;
   letter-spacing: 0.32em; color: #8fd0ff; margin-top: 0.15rem;
@@ -114,11 +121,14 @@ body::after {
 .school-hero-sub { font-size: 1.25rem; color: var(--muted); max-width: 30rem; }
 .school-cta {
   display: inline-block; margin-top: 1.4rem;
-  background: var(--yellow); color: #141b4d; font-weight: 800;
+  background: var(--grad-violet-blue); color: #fff; font-weight: 800;
   text-decoration: none; padding: 0.85rem 1.9rem; border-radius: 999px;
-  box-shadow: 0 10px 28px rgba(255, 210, 31, 0.35);
+  box-shadow: 0 10px 28px rgba(99, 102, 241, 0.45);
 }
-.school-cta:hover { filter: brightness(1.06); }
+.school-cta:hover { filter: brightness(1.1); }
+.school-cta:focus-visible, .school-start:focus-visible {
+  outline: 3px solid #38bdf8; outline-offset: 3px;
+}
 .school-points { display: flex; flex-wrap: wrap; gap: 1.4rem; margin-top: 1.6rem; color: var(--muted); font-size: 0.95rem; }
 .school-points span::before { content: "✓ "; color: #4ade80; font-weight: 800; }
 .school-hero-img {
@@ -160,7 +170,13 @@ body::after {
   border: 1px solid var(--line); border-radius: 999px;
   padding: 0.25rem 0.8rem; font-size: 0.85rem; color: #dbe6ff;
 }
-.school-start { color: var(--yellow); font-weight: 800; margin-top: 1rem; display: inline-block; }
+.school-start {
+  display: inline-block; margin-top: 1rem;
+  background: var(--grad-violet-blue); color: #fff; font-weight: 800;
+  padding: 0.7rem 1.6rem; border-radius: 999px;
+  box-shadow: 0 8px 24px rgba(99, 102, 241, 0.4);
+}
+.school-featured:hover .school-start { filter: brightness(1.1); }
 .school-featured img.hero-side { width: 230px; border-radius: 16px; }
 .school-grid {
   display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.2rem; margin-top: 1.4rem;
