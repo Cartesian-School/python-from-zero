@@ -50,6 +50,9 @@ UI_STRINGS = read_json(MANIFEST_DIR / 'ui_strings.json')
 # 'home' route variants on their own subpages. Root '/' serves the PL school
 # index with canonical /pl/index.html.
 SCHOOL_HOME_PATHS = {'ru': '/ru/index.html', 'pl': '/pl/index.html', 'en': '/en/index.html'}
+# Separate "About the school" pages, rendered from the same home JSON files.
+SCHOOL_ABOUT_PATHS = {'ru': '/ru/o-shkole/index.html', 'pl': '/pl/o-szkole/index.html',
+                      'en': '/en/about-school/index.html'}
 
 TERMINOLOGY = read_json(MANIFEST_DIR / 'pl_terminology.json')
 TERMINOLOGY_EN = read_json(MANIFEST_DIR / 'en_terminology.json')
@@ -178,7 +181,7 @@ class Routes:
             return path in self.available(page_id).values()
         if path == '/index.html':
             return False  # root duplicate of /pl/index.html (canonical there)
-        if path in SCHOOL_HOME_PATHS.values():
+        if path in SCHOOL_HOME_PATHS.values() or path in SCHOOL_ABOUT_PATHS.values():
             return True
         if not any(meta['prefix'] and path.startswith(meta['prefix'] + '/')
                    for meta in LOCALES.values()):
@@ -188,6 +191,8 @@ class Routes:
     def alternates(self, path: str) -> dict[str, str]:
         if path in SCHOOL_HOME_PATHS.values() or path == '/index.html':
             return {**SCHOOL_HOME_PATHS, 'x-default': '/index.html'}
+        if path in SCHOOL_ABOUT_PATHS.values():
+            return {**SCHOOL_ABOUT_PATHS, 'x-default': SCHOOL_ABOUT_PATHS['pl']}
         page_id = self.by_path.get(path)
         if page_id is None:
             return {}

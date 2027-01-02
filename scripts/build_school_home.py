@@ -9,6 +9,8 @@ Outputs:
   site/ru/index.html       (RU)
   site/pl/index.html       (PL)
   site/en/index.html       (EN)
+  site/pl/o-szkole/index.html, site/en/about-school/index.html,
+  site/ru/o-shkole/index.html  (separate "About the school" pages)
 
 The Python course homepages live on their own subpages
 (/ru/python-s-nulya/, /pl/python-od-zera/, /en/python-from-scratch/);
@@ -30,6 +32,12 @@ HOME_JSON = ROOT / "manifest" / "i18n" / "home"
 
 SCHOOL_PATHS = {"ru": "/ru/", "pl": "/pl/", "en": "/en/"}
 SCHOOL_FILES = {"ru": "ru/index.html", "pl": "pl/index.html", "en": "en/index.html"}
+ABOUT_PATHS = {"ru": "/ru/o-shkole/", "pl": "/pl/o-szkole/", "en": "/en/about-school/"}
+ABOUT_FILES = {
+    "ru": "ru/o-shkole/index.html",
+    "pl": "pl/o-szkole/index.html",
+    "en": "en/about-school/index.html",
+}
 COURSE_PATHS = {
     "ru": "/ru/python-s-nulya/index.html",
     "pl": "/pl/python-od-zera/index.html",
@@ -64,16 +72,42 @@ def _icon(name: str) -> str:
     )
 
 
-def _langs(locale: str) -> str:
+def _langs(locale: str, paths: dict = SCHOOL_PATHS) -> str:
     parts = []
     for code in ("pl", "en", "ru"):
         if code == locale:
             parts.append(f'<span lang="{code}" aria-current="true">{LABELS[code]}</span>')
         else:
             parts.append(
-                f'<a lang="{code}" hreflang="{code}" href="{SCHOOL_PATHS[code]}">{LABELS[code]}</a>'
+                f'<a lang="{code}" hreflang="{code}" href="{paths[code]}">{LABELS[code]}</a>'
             )
     return '<nav class="school-langs" aria-label="Language">' + "".join(parts) + "</nav>"
+
+
+def _header(locale: str, data: dict, *, about_page: bool = False) -> str:
+    e = html.escape
+    courses_href = f"{SCHOOL_PATHS[locale]}#kursy" if about_page else "#kursy"
+    about_current = ' aria-current="page"' if about_page else ""
+    langs = _langs(locale, ABOUT_PATHS if about_page else SCHOOL_PATHS)
+    return f"""<header class="school-header">
+  <a class="school-brand" href="{SCHOOL_PATHS[locale]}">
+    <img src="/assets/img/logo-sphere.png" alt="Cartesian School" />
+    <span><span class="school-brand-name">Cartesian <span class="school-word">School</span></span>
+    <span class="school-brand-sub">{e(data['brand_subtitle'])}</span></span>
+  </a>
+  <nav class="school-nav">
+    <a href="{courses_href}">{e(data['nav']['courses'])}</a>
+    <a href="{ABOUT_PATHS[locale]}"{about_current}>{e(data['nav']['about'])}</a>
+    <a href="{AUTHOR_PATHS[locale]}">{e(data['nav']['author'])}</a>
+  </nav>
+  {langs}
+</header>"""
+
+
+def _footer(data: dict) -> str:
+    return f"""<footer class="school-footer">
+  <p>{html.escape(data['footer']['copyright'])}</p>
+</footer>"""
 
 
 def render(locale: str, data: dict) -> str:
@@ -112,19 +146,7 @@ def render(locale: str, data: dict) -> str:
 <link rel="stylesheet" href="/assets/css/school-home.css" />
 </head>
 <body>
-<header class="school-header">
-  <a class="school-brand" href="{SCHOOL_PATHS[locale]}">
-    <img src="/assets/img/logo-sphere.png" alt="Cartesian School" />
-    <span><span class="school-brand-name">Cartesian <span class="school-word">School</span></span>
-    <span class="school-brand-sub">{e(data['brand_subtitle'])}</span></span>
-  </a>
-  <nav class="school-nav">
-    <a href="#kursy">{e(data['nav']['courses'])}</a>
-    <a href="#o-szkole">{e(data['nav']['about'])}</a>
-    <a href="{AUTHOR_PATHS[locale]}">{e(data['nav']['author'])}</a>
-  </nav>
-  {_langs(locale)}
-</header>
+{_header(locale, data)}
 <main class="school-main">
   <section class="school-hero">
     <div>
@@ -155,22 +177,56 @@ def render(locale: str, data: dict) -> str:
     </a>
     <div class="school-grid">{cards}</div>
   </section>
-  <section class="school-section" id="o-szkole">
-    <h2>{e(data['about']['title'])}</h2>
-    <p>{e(data['about']['text'])}</p>
-    <div class="school-contact">
-      <h3>{e(data['footer']['contact_title'])}</h3>
-      <p>{e(data['footer']['company'])}<br />
-      {e(data['footer']['address'])}<br />
-      {e(data['footer']['nip'])} · {e(data['footer']['regon'])}<br />
-      <a href="mailto:{e(data['footer']['email'])}">{e(data['footer']['email'])}</a><br />
-      <a href="tel:+48696200390">{e(data['footer']['phone'])}</a></p>
+</main>
+{_footer(data)}
+</body>
+</html>
+"""
+
+
+def render_about(locale: str, data: dict) -> str:
+    e = html.escape
+    about = data["about"]
+    footer = data["footer"]
+    words = about["title"].rsplit(" ", 1)
+    title = (
+        e(words[0]) + f' <span class="school-word">{e(words[1])}</span>'
+        if len(words) > 1 else e(about["title"])
+    )
+    return f"""<!DOCTYPE html>
+<html lang="{locale}">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{e(about['meta_title'])}</title>
+<meta name="description" content="{e(about['meta_description'])}" />
+<link rel="icon" href="/assets/img/logo-sphere.png" />
+<link rel="stylesheet" href="/assets/css/school-home.css" />
+</head>
+<body>
+{_header(locale, data, about_page=True)}
+<main class="school-main">
+  <section class="about-hero">
+    <div>
+      <span class="school-badge">✦ Cartesian School</span>
+      <h1>{title}</h1>
+      <p class="about-lead">{e(about['text'])}</p>
+      <a class="school-cta" href="{SCHOOL_PATHS[locale]}#kursy">{e(data['hero']['cta'])} →</a>
+    </div>
+    <img class="about-logo" src="/assets/img/logo-sphere.png" alt="Cartesian School" />
+  </section>
+  <section class="about-contact-card">
+    <h2>{e(footer['contact_title'])}</h2>
+    <p class="about-company">{e(footer['company'])}</p>
+    <p>{e(footer['address'])}<br />
+    {e(footer['nip'])} · {e(footer['regon'])}</p>
+    <div class="about-contact-actions">
+      <a class="school-cta" href="mailto:{e(footer['email'])}">{e(footer['email'])}</a>
+      <a class="about-phone" href="tel:+48696200390">{e(footer['phone'])}</a>
     </div>
   </section>
 </main>
-<footer class="school-footer">
-  <p>{e(data['footer']['copyright'])}</p>
-</footer>
+{_footer(data)}
 </body>
 </html>
 """
@@ -185,6 +241,10 @@ def build(locales: tuple[str, ...] = ("ru", "pl", "en")) -> list[Path]:
         target.parent.mkdir(parents=True, exist_ok=True)
         target.write_text(page, encoding="utf-8")
         written.append(target)
+        about_target = SITE / ABOUT_FILES[locale]
+        about_target.parent.mkdir(parents=True, exist_ok=True)
+        about_target.write_text(render_about(locale, data), encoding="utf-8")
+        written.append(about_target)
         if locale == "pl":
             root = SITE / "index.html"
             root.write_text(page, encoding="utf-8")

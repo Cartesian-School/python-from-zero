@@ -94,7 +94,8 @@ body::after {
 }
 .school-nav { display: flex; gap: 1.8rem; margin-left: auto; }
 .school-nav a { text-decoration: none; font-weight: 600; padding-bottom: 0.2rem; }
-.school-nav a:first-child { border-bottom: 3px solid var(--yellow); }
+.school-nav:not(:has(a[aria-current="page"])) a:first-child,
+.school-nav a[aria-current="page"] { border-bottom: 3px solid var(--yellow); }
 .school-nav a:hover { color: var(--yellow); }
 .school-langs {
   display: flex; gap: 0.15rem; align-items: center;
@@ -220,10 +221,49 @@ body::after {
 .school-contact p { line-height: 1.6; margin: 0 0 1rem; }
 .school-contact a { color: var(--yellow); font-weight: 700; }
 img { max-width: 100%; }
+/* Separate "About the school" page (Siergej, 2027-01-02): designer layout
+   in the homepage style — gradient title word, glowing sphere, elegant
+   contact card with gradient actions. */
+.about-hero {
+  display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 2.5rem;
+  align-items: center; padding: 3.4rem 0 2.4rem;
+}
+.about-hero h1 { font-size: clamp(2.6rem, 6vw, 4.2rem); line-height: 1.04; margin: 1rem 0; font-weight: 900; }
+.about-hero h1 .school-word {
+  background: var(--grad-violet-blue);
+  -webkit-background-clip: text; background-clip: text;
+  -webkit-text-fill-color: transparent; color: transparent;
+}
+.about-lead { font-size: 1.18rem; line-height: 1.75; color: var(--muted); max-width: 42rem; margin: 0; }
+.about-logo {
+  width: min(100%, 380px); justify-self: center;
+  filter: drop-shadow(0 24px 55px rgba(99, 102, 241, 0.45));
+}
+.about-contact-card {
+  max-width: 46rem; margin: 1rem 0 1.5rem; padding: 2rem 2.2rem;
+  border: 1px solid var(--line); border-radius: 22px;
+  background:
+    linear-gradient(120deg, rgba(124, 58, 237, 0.16), rgba(56, 189, 248, 0.08) 60%),
+    var(--card);
+  box-shadow: 0 24px 55px rgba(0, 0, 0, 0.45);
+}
+.about-contact-card h2 { font-size: 1.9rem; margin: 0 0 0.8rem; }
+.about-contact-card p { color: var(--muted); font-size: 1.05rem; line-height: 1.65; margin: 0 0 0.6rem; }
+.about-contact-card .about-company { color: var(--text); font-weight: 800; font-size: 1.15rem; }
+.about-contact-actions { display: flex; flex-wrap: wrap; gap: 0.9rem; align-items: center; margin-top: 1.3rem; }
+.about-contact-actions .school-cta { margin-top: 0; overflow-wrap: anywhere; }
+.about-phone {
+  font-weight: 800; text-decoration: none; color: #fff;
+  border: 1px solid var(--line); border-radius: 999px; padding: 0.8rem 1.5rem;
+  background: rgba(20, 36, 96, 0.5);
+}
+.about-phone:hover { border-color: #38bdf8; }
+.about-phone:focus-visible { outline: 3px solid #38bdf8; outline-offset: 3px; }
 @media (max-width: 900px) {
   /* Two-row header is taller: give anchored sections more clearance. */
   .school-main section[id] { scroll-margin-top: 10rem; }
-  .school-hero { grid-template-columns: 1fr; }
+  .school-hero, .about-hero { grid-template-columns: 1fr; }
+  .about-logo { width: min(72vw, 300px); }
   .school-grid { grid-template-columns: repeat(2, 1fr); }
   .school-featured { grid-template-columns: auto 1fr; }
   .school-featured img.hero-side { display: none; }
@@ -261,4 +301,8 @@ img { max-width: 100%; }
   .school-courses-head h2, .school-section h2 { font-size: 1.75rem; }
   .school-points { gap: 0.6rem 1rem; }
   .school-section { margin-top: 2.4rem; }
+  .about-hero { padding: 2rem 0 1.4rem; gap: 1.4rem; }
+  .about-lead { font-size: 1.05rem; line-height: 1.65; }
+  .about-contact-card { padding: 1.4rem 1.15rem; border-radius: 18px; }
+  .about-contact-actions .school-cta, .about-phone { width: 100%; text-align: center; }
 }
