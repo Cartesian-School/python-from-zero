@@ -6,7 +6,7 @@ var endpoint=window.PUSZEK_ENDPOINT||(script&&script.dataset&&script.dataset.end
 // Cloudflare Turnstile (człowiek/bot): Site Key jest publiczny. Wpisz go tu
 // albo ustaw window.PUSZEK_TURNSTILE_SITEKEY / data-turnstile-sitekey.
 // Pusty = Turnstile wyłączony, czat działa jak dotychczas.
-var TURNSTILE_SITEKEY="";
+var TURNSTILE_SITEKEY="0x4AAAAAAHN2iZm3K1rAZXU1";
 var turnstileSitekey=window.PUSZEK_TURNSTILE_SITEKEY||(script&&script.dataset&&script.dataset.turnstileSitekey)||TURNSTILE_SITEKEY;
 var lang=(document.documentElement.lang||"pl").slice(0,2);
 if(!["pl","en","ru"].includes(lang))lang="pl";
