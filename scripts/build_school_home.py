@@ -104,9 +104,38 @@ def _header(locale: str, data: dict, *, about_page: bool = False) -> str:
 </header>"""
 
 
+# Social links given by Siergej (2027-01-02), shown as icons above the
+# copyright line in the footer of the school index and the About page.
+SOCIAL_LINKS = (
+    ("Facebook", "https://www.facebook.com/share/1Ce3Ehx8AV/",
+     '<path d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.7c0-.9.3-1.6 1.7-1.6h1.5V4.2c-.3 0-1.2-.1-2.3-.1-2.3 0-3.9 1.4-3.9 4v2.7H7.8V14h2.7v8z"/>'),
+    ("Instagram", "https://www.instagram.com/cartesian.school/",
+     '<rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+     '<circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/>'
+     '<circle cx="17.2" cy="6.8" r="1.1"/>'),
+    ("GitHub", "https://github.com/Cartesian-School",
+     '<path d="M12 2a10 10 0 0 0-3.2 19.5c.5.1.7-.2.7-.5v-1.7c-2.8.6-3.4-1.3-3.4-1.3-.4-1.2-1.1-1.5-1.1-1.5-.9-.6.1-.6.1-.6 1 .1 1.5 1 1.5 1 .9 1.6 2.4 1.1 3 .9.1-.7.4-1.1.6-1.4-2.2-.2-4.6-1.1-4.6-4.9 0-1.1.4-2 1-2.7-.1-.2-.4-1.2.1-2.6 0 0 .8-.3 2.7 1a9.4 9.4 0 0 1 5 0c1.9-1.3 2.7-1 2.7-1 .5 1.4.2 2.4.1 2.6.6.7 1 1.6 1 2.7 0 3.8-2.4 4.7-4.6 4.9.4.3.7.9.7 1.9V21c0 .3.2.6.7.5A10 10 0 0 0 12 2z"/>'),
+    ("WhatsApp", "https://wa.me/48696200390",
+     '<path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/>'
+     '<path d="M8.8 7.6c.2-.5.5-.5.8-.5h.6c.2 0 .4 0 .6.5l.8 1.9c.1.2 0 .5-.1.7l-.6.7c.7 1.4 1.9 2.6 3.3 3.3l.7-.6c.2-.1.5-.2.7-.1l1.9.8c.5.2.5.4.5.6v.6c0 .3 0 .6-.5.8-3.6 1.4-9.5-4.5-8.1-8.1.1-.3.2-.5.4-.6z"/>'),
+    ("LinkedIn", "https://www.linkedin.com/company/cartesian-school/",
+     '<path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-1 1.8-2 3.8-2 4 0 4.8 2.7 4.8 6.1V21h-4v-5.5c0-1.3 0-3-1.9-3s-2.1 1.4-2.1 2.9V21H9z"/>'),
+    ("YouTube", "https://www.youtube.com/@CS-CartesianSchool",
+     '<path d="M23 12s0-3.9-.5-5.6a2.9 2.9 0 0 0-2-2C18.6 4 12 4 12 4s-6.6 0-8.5.4a2.9 2.9 0 0 0-2 2C1 8.1 1 12 1 12s0 3.9.5 5.6a2.9 2.9 0 0 0 2 2c1.9.4 8.5.4 8.5.4s6.6 0 8.5-.4a2.9 2.9 0 0 0 2-2c.5-1.7.5-5.6.5-5.6zM9.8 15.5v-7l6 3.5z"/>'),
+)
+
+
 def _footer(data: dict) -> str:
+    e = html.escape
+    links = "".join(
+        f'<a class="school-social-link" href="{url}" target="_blank" rel="noopener" '
+        f'aria-label="{name}" title="{name}">'
+        f'<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">{icon}</svg></a>'
+        for name, url, icon in SOCIAL_LINKS
+    )
     return f"""<footer class="school-footer">
-  <p>{html.escape(data['footer']['copyright'])}</p>
+  <nav class="school-social" aria-label="{e(data['footer']['social_label'])}">{links}</nav>
+  <p>{e(data['footer']['copyright'])}</p>
 </footer>"""
 
 
@@ -125,14 +154,24 @@ def render(locale: str, data: dict) -> str:
         + "</div>"
         for s in data["stats"]
     )
-    cards = "".join(
-        f'<article class="school-card" style="--accent:{e(c["accent"])}">'
-        f'<div class="school-card-top"><div class="school-icon">{_icon(c["icon"])}</div>'
-        f'<span class="school-soon">{e(data["soon"])}</span></div>'
-        f"<h3>{e(c['title'])}</h3><p>{e(c['description'])}</p>"
-        f'<span class="soon-link">{e(data["soon"])} →</span></article>'
-        for c in data["courses"]
-    )
+    def card(c: dict) -> str:
+        # Siergej's artwork (2027-01-02) as a card header where it fits the
+        # topic; cards without an image keep their stroke icon.
+        image = (
+            f'<img class="school-card-img" src="/assets/img/courses/{e(c["image"])}" '
+            f'alt="{e(c["image_alt"])}" loading="lazy" />'
+            if c.get("image") else ""
+        )
+        return (
+            f'<article class="school-card{" has-img" if image else ""}" style="--accent:{e(c["accent"])}">'
+            + image
+            + f'<div class="school-card-top"><div class="school-icon">{_icon(c["icon"])}</div>'
+            f'<span class="school-soon">{e(data["soon"])}</span></div>'
+            f"<h3>{e(c['title'])}</h3><p>{e(c['description'])}</p>"
+            f'<span class="soon-link">{e(data["soon"])} →</span></article>'
+        )
+
+    cards = "".join(card(c) for c in data["courses"])
     points = "".join(f"<span>{e(p)}</span>" for p in hero["points"])
     meta = "".join(f"<span>{e(m)}</span>" for m in featured["meta"])
     return f"""<!DOCTYPE html>
@@ -193,6 +232,14 @@ def render_about(locale: str, data: dict) -> str:
         e(words[0]) + f' <span class="school-word">{e(words[1])}</span>'
         if len(words) > 1 else e(about["title"])
     )
+    # Gallery of the school directions using Siergej's artwork (2027-01-02),
+    # captioned with the matching course titles.
+    gallery = "".join(
+        f'<figure class="about-gallery-item">'
+        f'<img src="/assets/img/courses/{e(c["image"])}" alt="{e(c["image_alt"])}" loading="lazy" />'
+        f"<figcaption>{e(c['title'])}</figcaption></figure>"
+        for c in data["courses"] if c.get("image")
+    )
     return f"""<!DOCTYPE html>
 <html lang="{locale}">
 <head>
@@ -214,6 +261,10 @@ def render_about(locale: str, data: dict) -> str:
       <a class="school-cta" href="{SCHOOL_PATHS[locale]}#kursy">{e(data['hero']['cta'])} →</a>
     </div>
     <img class="about-logo" src="/assets/img/logo-sphere.png" alt="Cartesian School" />
+  </section>
+  <section class="about-gallery">
+    <h2>{e(about['gallery_title'])}</h2>
+    <div class="about-gallery-grid">{gallery}</div>
   </section>
   <section class="about-contact-card">
     <h2>{e(footer['contact_title'])}</h2>
